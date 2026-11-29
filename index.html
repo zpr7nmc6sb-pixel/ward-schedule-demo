@@ -1,0 +1,702 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>病棟週間業務分担表｜修正版 Ver.1.1</title><style>
+:root{font-family:'Yu Gothic','Meiryo',system-ui,sans-serif;color:#223247;background:#f3f6fa}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1200px;margin:0 auto;padding:25px 18px}header{background:#193b56;color:white;padding:24px;border-radius:16px;margin-bottom:16px}header h1{font-size:23px;margin:0 0 8px}header p{margin:0;color:#cbdde9;font-size:13px}.panel{background:white;border:1px solid #dbe3ec;border-radius:14px;padding:18px;margin-bottom:15px;box-shadow:0 2px 12px #1a3c5009}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}button,select,input{font:inherit}button{border:1px solid #bdd0df;border-radius:8px;padding:9px 12px;background:white;color:#1f4d68;cursor:pointer}button:hover{background:#e9f3f9}button.primary{background:#235e87;color:white;border-color:#235e87}button.primary:hover{background:#1b4c70}button:disabled{opacity:.4;cursor:not-allowed}.notice{font-size:12px;color:#596879;line-height:1.65}.tags{display:flex;gap:8px;flex-wrap:wrap}.tag{font-size:12px;border:1px solid #b8c9d6;border-radius:7px;padding:5px 8px}.chip{border-radius:9px;padding:8px 11px;border:1px solid #cbd9e4;background:#f5f8fc;color:#334a5e}.chip.sel{background:#237a8d;color:#fff;border-color:#237a8d}.chip.shared{background:#e8a43a;color:#30230d;border-color:#e8a43a}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px}.card{border:1px solid #dce6ed;border-radius:12px;padding:13px;background:#fff}.card h3{margin:0 0 8px;font-size:15px}.sub{color:#637387;font-size:12px}.day{display:flex;gap:5px;flex-wrap:wrap}.day button.active{background:#244d70;color:white}.assign{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:8px 0;border-bottom:1px solid #edf1f5;font-size:13px}.assign select{max-width:115px;padding:6px;border-radius:7px;border:1px solid #bcccd8}.rooms{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.divider{height:1px;background:#dfe8f0;margin:15px 0}.splitrow{display:grid;grid-template-columns:90px 1fr 1fr;gap:9px;align-items:center;margin:9px 0}.splitrow select{width:100%;min-width:0;padding:8px;border:1px solid #cbd8e2;border-radius:7px}.stafflist{display:flex;flex-wrap:wrap;gap:9px;margin-top:9px}.staffitem{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #dce6ed;border-radius:9px;background:#f8fbff;font-size:13px}.staffitem select{padding:6px;border:1px solid #cbd8e2;border-radius:7px}.teamblock{border:1px solid #dde8f0;border-radius:12px;padding:12px;margin:12px 0;background:#fbfdff}.teamblock h4{margin:0;font-size:14px;display:flex;align-items:center;justify-content:space-between}.teamblock .stafflist{display:flex;flex-direction:column;gap:7px;margin-top:10px}.staffitem{justify-content:space-between;flex-wrap:wrap}.staffitem .staffname{flex:1;min-width:125px}.staffitem .orderbuttons{display:flex;gap:5px}.staffitem .orderbuttons button{padding:5px 9px;min-width:32px}.staffitem select{max-width:145px}.teamblock.free{background:#fafafa;border-color:#dee2e7}.teamblock.free h4{color:#616b77}.staffitem:focus-within{outline:2px solid #b4d9eb}.teamcount{color:#5e7181;font-weight:normal;font-size:12px}.managerrow{border:1px solid #cbdde8;border-radius:12px;background:#f5f9fc;padding:14px;margin:15px 0}.managerrow h3{font-size:15px;margin:0 0 10px}.managerrow label{font-size:13px}.managerrow select{padding:7px;border-radius:7px;border:1px solid #cbd8e2;max-width:100%}.managerrow .toolbar{margin:8px 0}.owner{font-weight:700;color:#245874;white-space:nowrap;background:#eaf4f9;border-radius:7px;padding:5px 9px}.groupunit{padding:10px 0 15px;border-bottom:1px solid #e6edf3}.groupunit:last-child{border-bottom:0}.groupunit .assign{border-bottom:0;padding:0}.smallselect{padding:6px 8px;border:1px solid #cbd8e2;border-radius:7px}.warning{border-left:4px solid #c48225;background:#fff8ea;padding:12px;margin:12px 0;font-size:13px}h2{font-size:17px;margin:0 0 10px}.small{font-size:12px}a{color:#165a87}.pill{display:inline-block;font-size:11px;border-radius:40px;background:#e4f1f7;color:#215372;padding:4px 9px}@media(max-width:500px){.wrap{padding:10px}.splitrow{grid-template-columns:1fr}.toolbar{align-items:stretch}}
+
+/* Ver.1.0 additions — STEP1 matches STEP2-5 typography */
+.step1tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0}
+.step1tools select{min-width:300px;max-width:100%;border:1px solid #c5d5e1;border-radius:8px;padding:9px 10px;background:white;color:#223247}
+#prevWeek,#nextWeek{font-weight:700;background:#eaf3fa;white-space:nowrap}#prevWeek:hover,#nextWeek:hover{background:#d8e9f7}.step1tools select{flex:1;min-width:240px;max-width:480px}.imagearea{margin:14px 0;background:#f7faff;border:1px dashed #adc5d7;border-radius:12px;padding:14px}
+.imagelist{margin:9px 0 0;display:flex;gap:7px;flex-wrap:wrap}
+.imageitem{display:flex;align-items:center;gap:7px;border:1px solid #d1dce5;padding:6px 10px;border-radius:9px;background:#fff;font-size:12px}
+.imageitem button{padding:2px 7px}
+.teamtwocol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.teamtwocol .teamblock{margin:12px 0}
+.teamtwocol .staffitem{flex-wrap:nowrap;gap:6px;min-width:0}
+.teamtwocol .staffitem .staffname{min-width:0;flex:1;white-space:nowrap}
+.teamtwocol .staffitem select{max-width:125px;flex:0 0 125px;min-width:0}
+.teamtwocol .staffitem .orderbuttons{flex:0 0 auto}
+.teamtwocol .staffitem .orderbuttons button{min-width:30px;padding:6px 8px}
+.projectactions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.projectaction{border:1px solid #dce6ed;border-radius:12px;padding:15px;background:#f8fbfe}
+.projectaction h3{font-size:15px;margin:0 0 8px}
+.projectaction .notice{min-height:45px}
+.projectaction button{margin-top:8px}
+.safebox{border-left:4px solid #437f9d;background:#f1f8fd;padding:10px 12px;margin:12px 0;font-size:12px}
+/* A/Bチームは画面幅に関係なく左右2列。狭い画面はこの領域だけ横スクロール。 */
+.teamtwocol-scroll{width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.teamtwocol{min-width:810px;grid-template-columns:repeat(2,minmax(390px,1fr))}
+@media(min-width:810px){.teamtwocol{min-width:0}}
+@media(max-width:650px){.projectactions{grid-template-columns:1fr}.step1tools select{min-width:0;width:100%}}
+
+/* Ver.1.0: A・Bチーム左右固定、横スクロールなし */
+.teamtwocol-scroll{width:100%;overflow:visible;overscroll-behavior:auto}
+.teamtwocol{width:100%;min-width:0!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.teamtwocol .teamblock{min-width:0;margin:9px 0;padding:10px}
+.teamtwocol .stafflist{width:100%}
+.teamtwocol .staffitem{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 108px auto;align-items:center;gap:5px;padding:7px 8px;flex-wrap:nowrap}
+.teamtwocol .staffitem .staffname{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+.teamtwocol .staffitem .staffname strong{white-space:nowrap}
+.teamtwocol .staffitem select{width:108px;min-width:0;max-width:108px;flex:initial;padding:6px 3px;font-size:12px}
+.teamtwocol .staffitem .orderbuttons{display:flex;gap:3px}
+.teamtwocol .staffitem .orderbuttons button{min-width:27px;padding:6px 6px}
+#inherit.inherit-button{background:#175a8b;color:#fff;border:2px solid #175a8b;padding:13px 19px;font-size:15px;font-weight:700;box-shadow:0 3px 8px #174c7029;transition:background .15s,border-color .15s}
+#inherit.inherit-button:hover:not(:disabled){background:#0f466f}
+#inherit.inherit-button.inherited{background:#18754b;border-color:#18754b;color:#fff}
+#inherit.inherit-button.inherited:hover:not(:disabled){background:#105b39}
+#inherit.inherit-button:disabled{background:#e8edf2;color:#677b8e;border-color:#e8edf2;box-shadow:none;opacity:1}
+@media(max-width:880px){
+ .teamtwocol{gap:8px}.teamtwocol .teamblock{padding:8px}
+ .teamtwocol .staffitem{grid-template-columns:minmax(0,1fr) auto;row-gap:5px}
+ .teamtwocol .staffitem .staffname{grid-column:1/-1;white-space:normal}
+ .teamtwocol .staffitem select{grid-column:1;width:105px;max-width:105px}
+ .teamtwocol .staffitem .orderbuttons{grid-column:2;justify-self:end}
+}
+@media(max-width:430px){.teamtwocol{gap:6px}.teamtwocol .teamblock{padding:6px}.teamtwocol .staffitem{padding:6px 4px}.teamtwocol .staffitem select{width:92px;max-width:92px}.teamtwocol .staffitem .orderbuttons button{min-width:24px;padding:5px 4px}}
+
+/* Ver.1.0：病室グループの自動引き継ぎ（初期設定ON、編集時のみ解除） */
+.inherit-check{display:inline-flex;align-items:center;gap:11px;max-width:100%;background:#e5f5ec;color:#17613f;border:2px solid #27815a;border-radius:11px;box-shadow:0 2px 8px #174c7020;padding:13px 17px;font-size:15px;font-weight:700;cursor:pointer;line-height:1.5}
+.inherit-check input{accent-color:#178052;width:21px;height:21px;flex-shrink:0;cursor:pointer;margin:0}
+.inherit-check.manual{background:#eaf3fb;color:#165987;border-color:#2c79a6}
+.inherit-check.manual input{accent-color:#246691}
+.chip:disabled{opacity:1;cursor:not-allowed}
+.chip:disabled:hover{filter:none}
+
+/* Ver.1.1: iPad / Safari touch-friendly browser layout */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,select,input{touch-action:manipulation}
+button{min-height:40px;-webkit-tap-highlight-color:transparent}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #68a9d7;outline-offset:2px}
+#days button{min-width:84px;min-height:45px}
+.rooms button{min-height:42px;min-width:55px}
+#pickImages,#generate,#saveProject,#exportXlsx{min-height:46px}
+#imageInput,#restoreInput{display:none}
+.mobile-help{background:#f4f9fc;border:1px solid #cbdfea;padding:12px 14px;border-radius:10px;margin:10px 0;line-height:1.65;font-size:12px;color:#37576b}
+.mobile-help summary{cursor:pointer;font-weight:700;min-height:24px}
+@media (pointer:coarse){.orderbuttons button{min-height:43px;min-width:38px!important}.staffitem select{min-height:43px}.inherit-check{min-height:52px}.smallselect{min-height:43px}}
+@media (max-width:900px){
+ .wrap{padding:14px 12px}.panel{padding:13px;margin-bottom:12px}
+ .step1tools{gap:8px}.step1tools label{width:100%}
+ .step1tools select{order:2;min-width:0;max-width:none;flex:1 1 100%;width:100%;min-height:44px}
+ #prevWeek{order:3;flex:1 1 42%}#nextWeek{order:4;flex:1 1 42%}#generate{order:5;flex:1 1 100%}
+ .teamtwocol{gap:10px}
+ .teamtwocol .staffitem{grid-template-columns:minmax(0,1fr) auto;gap:6px}
+ .teamtwocol .staffitem .staffname{grid-column:1/-1}
+ .teamtwocol .staffitem select{grid-column:1;max-width:125px;width:100%;font-size:14px}
+ .teamtwocol .staffitem .orderbuttons{grid-column:2}
+ .teamtwocol .staffitem .orderbuttons button{min-width:36px;padding:7px}
+ .projectaction .notice{min-height:0}
+}
+@media (max-width:560px){
+ header{padding:18px 14px}header h1{font-size:20px}
+ .teamtwocol{grid-template-columns:1fr;gap:0}
+ .teamtwocol .staffitem{grid-template-columns:minmax(0,1fr) 100px auto}
+ .teamtwocol .staffitem .staffname{grid-column:auto}
+ .teamtwocol .staffitem select{grid-column:auto;max-width:100px}
+ .teamtwocol .staffitem .orderbuttons{grid-column:auto}
+ .projectactions{grid-template-columns:1fr}
+}
+@media (max-width:380px){
+ .teamtwocol .staffitem{grid-template-columns:minmax(0,1fr) auto}
+ .teamtwocol .staffitem .staffname{grid-column:1/-1}
+ .teamtwocol .staffitem select{grid-column:1}
+ .teamtwocol .staffitem .orderbuttons{grid-column:2}
+}
+</style></head><body><div class="wrap"><header><h1>病棟週間業務分担表 作成アプリ</h1><p>7階病棟・仮IDによる操作試作 Ver.1.1 ｜ データはこの画面内で処理 ／ OCR未搭載</p></header>
+<section class="panel" id="step1"><h2>STEP 1　勤務表の読み込み・作成週の選択</h2>
+<details class="mobile-help"><summary>iPadで試すときの開き方</summary>サイボウズなどの添付ファイルプレビューでは、一部の機能が動作しないことがあります。iPadではSafariから開けるWebページとして院内の承認済み環境に配置する方法を想定しています。現段階では、WindowsのEdgeまたはChromeでの動作確認が確実です。※OCRは未搭載です。</details>
+<div class="imagearea"><strong>勤務表画像を追加（複数枚対応）</strong><p class="notice">PNG・JPGなどの画像を1枚または複数枚選択できます。月をまたぐ週は前後の月の勤務表を追加してください。<strong>※画像OCRはまだ未搭載で、追加した画像からの勤務判定は行いません。</strong></p>
+<div class="toolbar"><button type="button" id="pickImages">＋ 勤務表画像を選択・追加</button><input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden><span id="imageCount" class="notice">画像：0枚</span></div>
+<div class="imagelist" id="imageList"></div></div>
+<div class="step1tools"><label for="weekSelect"><strong>作成する週：</strong></label><button type="button" id="prevWeek" aria-label="前の週を選ぶ">◀ 前の週</button><select id="weekSelect" aria-label="作成する週（月曜から日曜）"></select><button type="button" id="nextWeek" aria-label="次の週を選ぶ">次の週 ▶</button><button type="button" class="primary" id="generate">選択した週を仮データで作成・再作成</button></div>
+<div id="weekInfo" class="notice"></div><p class="notice" style="margin:6px 0 0">仮データ作成後も「前の週」「次の週」または一覧から選び直せます。週を戻しても、この画面を開いている間は変更内容が残ります。病室グループは前の作成済み日から自動で引き継ぎます。</p><p class="notice">現在は仮の職員17人（A8人・B9人）と看護師長M01で勤務を再現。主任は仮にA01としています。実名・患者情報は使用していません。</p>
+<div class="toolbar"><label for="chiefMaster" class="small">主任の仮ID：</label><select id="chiefMaster" class="smallselect" aria-label="主任に設定する職員"></select><span class="notice">※試作用。実運用では職員マスターから判定します。</span></div></section>
+<section class="panel"><h2>STEP 2　日付を選択して担当を確認・修正</h2><div class="day" id="days"></div><div id="status" class="notice" style="margin-top:10px"></div></section>
+<section class="panel"><h2>STEP 3　病室グループと職員の割り振り</h2>
+<div class="managerrow" style="margin-top:0"><h3>当日の管理者・責任者</h3><div class="toolbar"><label for="managerShift">看護師長 M01（仮勤務データ）：</label><select id="managerShift" aria-label="看護師長の当日の出勤状況"><option value="yes">出勤</option><option value="no">不在</option></select></div><div id="leaderArea"></div><p class="notice" style="margin-bottom:0">看護師長が出勤なら管理者、不在なら出勤中の主任が責任者。両者とも不在なら当日の日勤者から選びます。看護師長は病室担当に含めません。</p></div>
+<div id="teamMoves"></div><div class="divider"></div><div id="assignments" class="grid"></div><div class="warning" id="warning" style="display:none"></div>
+<div class="divider"></div><div class="toolbar"><label id="inheritControl" class="inherit-check"><input type="checkbox" id="inherit" checked><span id="inheritText">✓ 前日の病室グループを引き継ぎました</span></label></div><p id="inheritDetail" class="notice" style="margin-top:7px"></p><p class="notice">引き継ぎを解除した日だけ病室ボタンを編集できます。病室ボタンは選択すると色が変わります。青緑＝1人担当、橙＝2人担当。前日の病室グループを引き継ぐと、その日の人数に合わせて必要な分割・統合を行います。担当職員は上のチーム別の並び順（1番目→グループ1、2番目→グループ2…）と連動します。↑↓で並び替えが可能です。</p></section>
+<section class="panel"><h2>STEP 4　2人担当の病室だけ分担範囲を選択</h2><div id="splits"></div></section>
+<section class="panel" id="step5"><h2>STEP 5　保存・Excel出力</h2>
+<div class="projectactions"><div class="projectaction"><h3>編集内容を保存</h3><p class="notice">チーム配置・職員順・責任者・病室グループと、作成済みの各週の内容を編集再開用のJSONファイルに保存します。</p><button id="saveProject" class="primary">保存する</button></div>
+<div class="projectaction"><h3>Excel形式で出力</h3><p class="notice">選択中の1週間の分担表を、院内様式のExcel（.xlsx）ファイルで出力します。</p><button id="exportXlsx" class="primary">Excel出力する</button></div></div>
+<div class="toolbar"><button id="restoreProject">保存データを読み込む（続きから編集）</button><input type="file" id="restoreInput" accept=".json,application/json" hidden><span id="saveStatus" class="notice">未保存の変更がある場合は「保存する」で編集用ファイルを保存してください。</span></div>
+<div class="safebox">ファイルは使用中の端末のダウンロード先などに保存されます。編集を再開するときは、保存したJSONファイルを「保存データを読み込む」から開いてください。勤務表画像そのものは保存ファイルに含まれません。</div>
+<p class="notice">※Excel出力は共有された院内の週間分担表様式を使用します。現在は仮勤務データを使用しており、予定欄・夜勤助手欄など未入力の項目があります。A・Bチームは各5枠まで出力できます。</p></section>
+<section class="panel"><h2>勤務履歴を考慮した配置ルール</h2><p class="notice">自動生成時は、同じ病室グループを特定の職員が繰り返し担当しないよう過去の日の担当履歴を参考に職員の並び順を決めます。ステップ3でチームを変更したり↑↓で順番を変更すると、その日の担当グループに即座に反映されます。フリー配置の職員に病室は割り当てません。出勤人数に合わせて病室グループを分割・統合します。公平性を保証する最適化ではなく、試作版の簡易ローテーションです。</p><p class="notice">今後追加するもの：院内PCでのローカルOCR、勤務記号の判定、勤務表とマスタの突合、不確実箇所の警告、他病棟の設定切り替え。</p></section></div>
+<script>
+'use strict';
+// 7階の病室は設定データとして保持。ここでは仮IDのみを扱い、実名は含めない。
+const A=['717','718','719A','719B','720','721','722'];
+const B=['701','702','703','704','705','706','707','708','710','712','713','714','715'];
+const staff=[
+  ...Array.from({length:8},(_,i)=>({id:`A${String(i+1).padStart(2,'0')}`,team:'A'})),
+  ...Array.from({length:9},(_,i)=>({id:`B${String(i+1).padStart(2,'0')}`,team:'B'}))
+];
+const roomSets={A,B};
+const roles={manager:'M01',chief:'A01'}; // 主任A01は仮設定。実際の主任を意味しない。
+const baseGroups={
+  A:[['717','718'],['719A','719B'],['720','721','722']],
+  B:[['701','702','703'],['704','705','706'],['707','708','710'],['712','713','714','715']]
+};
+const days=['月','火','水','木','金','土','日'];
+let current=0,week=[],dirty=false;
+// 週を行き来しても当日の変更を失わないよう、開いている間だけ週単位で保持。
+const weekDrafts=new Map();
+let uploadedImages=[];
+// 月曜日始まりの週を選択。日付の変換ではUTCとローカルを混ぜない。
+function isoDate(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function parseIso(v){const [y,m,d]=String(v).split('-').map(Number);return new Date(y,m-1,d,12)}
+function addDays(v,n){const d=parseIso(v);d.setDate(d.getDate()+n);return isoDate(d)}
+function mondayOf(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate(),12);x.setDate(x.getDate()-((x.getDay()+6)%7));return isoDate(x)}
+const todayMonday=mondayOf(new Date());
+let weekStart=addDays(todayMonday,7);
+function weekLabel(s){const e=addDays(s,6),a=parseIso(s),b=parseIso(e);const aYear=a.getFullYear(),bYear=b.getFullYear();return `${aYear}年${a.getMonth()+1}月${a.getDate()}日（月）〜${bYear===aYear?'':bYear+'年'}${b.getMonth()+1}月${b.getDate()}日（日）`}
+function shortDate(s){const d=parseIso(s);return `${d.getMonth()+1}/${d.getDate()}`}
+function renderWeeks(){
+ const sel=document.getElementById('weekSelect');let opts=[];
+ // 長過ぎる候補一覧は操作しにくいので、選択中の週を中心に前後26週を表示。
+ // それ以外の週へは「前の週」「次の週」ボタンで移動できる。
+ for(let n=-26;n<=26;n++){
+  const start=addDays(weekStart,n*7);
+  opts.push(`<option value="${start}" ${n===0?'selected':''}>${weekLabel(start)}</option>`)
+ }
+ sel.innerHTML=opts.join('');sel.value=weekStart;
+ const end=addDays(weekStart,6),cross=parseIso(weekStart).getMonth()!==parseIso(end).getMonth()||parseIso(weekStart).getFullYear()!==parseIso(end).getFullYear();
+ document.getElementById('weekInfo').innerHTML=`<strong>対象期間：${weekLabel(weekStart)}</strong>${cross?'　<span class="pill">月またぎの週</span>':''}<br>月曜日から日曜日までの7日間です。週はいつでも選び直せます。変更内容はこの画面を開いている間、週ごとに一時保持されます。画像を追加しても、現在はOCRでの読み取りは行いません。`;
+}
+function renderImages(){
+ document.getElementById('imageCount').textContent=`画像：${uploadedImages.length}枚（OCR未搭載）`;
+ document.getElementById('imageList').innerHTML=uploadedImages.map((f,i)=>`<div class="imageitem"><span>📄 ${escapeHtml(f.name)}</span><button type="button" data-removeimage="${i}" aria-label="${escapeHtml(f.name)}を外す">×</button></div>`).join('');
+}
+function markDirty(){dirty=true;document.getElementById('saveStatus').textContent='変更があります。必要に応じて編集用データを保存してください。'}
+function deep(x){return JSON.parse(JSON.stringify(x))}
+// 病室番号は数値の昇順。719A→719Bなどは英字の昇順。
+const roomCollator=new Intl.Collator('ja',{numeric:true,sensitivity:'base'});
+function sortRooms(rooms){return [...rooms].sort((a,b)=>roomCollator.compare(a,b))}
+function sortAllGroups(groups){return {A:(groups.A||[]).map(sortRooms),B:(groups.B||[]).map(sortRooms)}}
+// 週ごとの編集中データを集約。現在の週は常に最新の編集内容を使用。
+function allDrafts(){
+ const entries=new Map(weekDrafts);
+ entries.set(weekStart,{week,current,dirty});
+ return [...entries.entries()].sort((a,b)=>a[0].localeCompare(b[0]));
+}
+function latestPastDay(date){
+ let best=null;
+ for(const [start,draft] of allDrafts())for(const w of draft.week||[]){
+  if(w.date<date&&(!best||w.date>best.date)&&w.groups)best=w;
+ }
+ return best;
+}
+function setOwnersFor(w){
+ w.owners={};
+ for(const t of ['A','B'])w.groups[t].forEach((_,i)=>{w.owners[t+':'+i]=w.active[t][i]?.id||''});
+}
+// 月曜・週越えも一連の日付順に処理。手動変更した日（OFF）は保護し、
+// それ以降の引き継ぎONの日だけグループ構成を自動更新する。
+function refreshInheritance(){
+ const carried={A:deep(baseGroups.A),B:deep(baseGroups.B)};
+ let previous=null;
+ for(const [start,draft] of allDrafts()){
+  for(const w of draft.week){
+   w.inherited=w.inherited!==false;
+   w.groupEdited=!!w.groupEdited;
+   w.splitCustomized=!!w.splitCustomized;
+   if(w.inherited){
+    w.groups={A:fitGroups(carried.A,w.active.A.length),B:fitGroups(carried.B,w.active.B.length)};
+    if(!w.splitCustomized)w.splits=previous?deep(previous.splits):{};
+   }
+   w.groups=sortAllGroups(w.groups);
+   for(const t of ['A','B']){
+    if(w.groups[t].length&&w.groups[t].some(g=>g.length))carried[t]=deep(w.groups[t]);
+   }
+   setOwnersFor(w);
+   previous=w;
+  }
+  if(start!==weekStart)weekDrafts.set(start,draft);
+ }
+}
+function shifts(d){return {
+  A:staff.filter(s=>s.team==='A').filter((_,i)=>(i+d*2)%7!==0).slice(0,3+d%2),
+  B:staff.filter(s=>s.team==='B').filter((_,i)=>(i+d*3)%8!==0).slice(0,3+(d+1)%2),
+  free:[]
+}}
+// 人数が増減したとき、既存のグループ分けを可能な限り残しながら分割・統合。
+function fitGroups(groups,target){
+  let g=deep(groups||[]);
+  if(target<=0)return [];
+  while(g.length>target){
+    let at=0,best=Infinity;
+    for(let i=0;i<g.length-1;i++){
+      const count=new Set([...g[i],...g[i+1]]).size;
+      if(count<best){best=count;at=i}
+    }
+    g.splice(at,2,[...new Set([...g[at],...g[at+1]])]);
+  }
+  while(g.length<target){
+    let at=-1,max=1;
+    for(let i=0;i<g.length;i++)if(g[i].length>max){max=g[i].length;at=i}
+    if(at===-1){g.push([]);continue}
+    const cut=Math.ceil(g[at].length/2);
+    const right=g[at].splice(cut);
+    g.splice(at+1,0,right);
+  }
+  return g.map(sortRooms);
+}
+function init(){
+  // 試作の看護師長出勤パターン。月曜は師長・主任とも不在を試せる。
+  const managerPattern=[false,true,true,false,true,true,false];
+  week=days.map((day,d)=>({day,date:addDays(weekStart,d),active:shifts(d),groups:{A:[],B:[]},owners:{},splits:{},managerOn:managerPattern[d],leaderChoice:'',inherited:true,groupEdited:false,splitCustomized:false,
+    night:[`A${String((d+4)%8+1).padStart(2,'0')}`,`B${String((d+5)%9+1).padStart(2,'0')}`]}));
+  current=0;generateAll();
+}
+function dayStaff(w){return [...w.active.A,...w.active.B,...w.active.free]}
+function dailyLeader(w){
+  if(w.managerOn)return {role:'管理者',id:roles.manager,reason:'看護師長が出勤'};
+  if(dayStaff(w).some(s=>s.id===roles.chief))return {role:'責任者',id:roles.chief,reason:'主任が出勤'};
+  const eligible=dayStaff(w).some(s=>s.id===w.leaderChoice);
+  return {role:'責任者',id:eligible?w.leaderChoice:'',reason:'看護師長・主任が不在'};
+}
+function effectiveSplit(w,t,r){
+  const owners=w.groups[t].map((g,i)=>g.includes(r)?w.owners[t+':'+i]:null).filter(x=>x!==null);
+  if(owners.length!==2)return null;
+  const setting=w.splits[t+':'+r]||{};
+  return {mode:setting.mode==='side'?'side':'hall',first:owners.includes(setting.first)?setting.first:owners[0]};
+}
+
+function historicalScore(id,group,d){
+  let score=0;
+  for(let j=0;j<d;j++){
+    let day=week[j];
+    for(const t of ['A','B'])day.groups[t].forEach((prior,i)=>{
+      if(day.owners[t+':'+i]!==id)return;
+      const overlap=group.filter(room=>prior.includes(room)).length;
+      if(overlap)score+=overlap*(j===d-1?18:Math.max(2,8-(d-j)));
+      score+=0.1;
+    });
+  }
+  return score;
+}
+// 職員の一覧順＝病室グループの担当順。プルダウンで別の担当者を選ぶ必要はない。
+function applyOwnersFromOrder(d){setOwnersFor(week[d])}
+// 週の初回自動生成時だけ、直近の担当歴を参考に職員一覧の順番を並べる。
+function rotateByHistory(d){
+  const w=week[d];
+  for(const t of ['A','B']){
+    const remaining=[...w.active[t]],ordered=[];
+    for(const group of w.groups[t]){
+      if(!remaining.length)break;
+      remaining.sort((a,b)=>{
+        const diff=historicalScore(a.id,group,d)-historicalScore(b.id,group,d);
+        if(diff)return diff;
+        return a.id.localeCompare(b.id,'ja');
+      });
+      ordered.push(remaining.shift());
+    }
+    w.active[t]=[...ordered,...remaining];
+  }
+  applyOwnersFromOrder(d);
+}
+function generateAll(){
+  // 前週の日曜日があれば月曜日へ引き継ぐ。なければ過去の最新日、最後は仮の初期グループ。
+  refreshInheritance();
+  for(let d=0;d<7;d++)rotateByHistory(d);
+  refreshInheritance();
+  render();
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderTeamMoves(){
+ const w=week[current];
+ let markup='<h3 style="font-size:15px;margin:0 0 7px">当日のチーム配置を変更</h3><p class="notice">配置先を変更すると、そのチームの一覧へ自動移動します。↑↓はチーム内の順番変更です。各曜日ごとに設定できます。</p>';
+ function block(t,label){
+   const people=w.active[t];
+   let out=`<div class="teamblock ${t==='free'?'free':''}"><h4>${label} <span class="teamcount">${people.length}名${t==='free'?'（出勤・病室担当なし）':''}</span></h4><div class="stafflist">`;
+   if(!people.length)out+='<div class="notice">配置職員なし</div>';
+   people.forEach((s,i)=>{
+     out+=`<div class="staffitem"><div class="staffname"><strong>${escapeHtml(s.id)}</strong> <span class="sub">基本所属：${escapeHtml(s.team)}</span></div><select aria-label="${escapeHtml(s.id)}の当日配置先" data-movestaff="${escapeHtml(s.id)}"><option value="A" ${t==='A'?'selected':''}>Aチーム</option><option value="B" ${t==='B'?'selected':''}>Bチーム</option><option value="free" ${t==='free'?'selected':''}>フリー</option></select><div class="orderbuttons"><button title="上へ移動" aria-label="${escapeHtml(s.id)}を上へ" data-reorder="${t}|${i}|-1" ${i===0?'disabled':''}>↑</button><button title="下へ移動" aria-label="${escapeHtml(s.id)}を下へ" data-reorder="${t}|${i}|1" ${i===people.length-1?'disabled':''}>↓</button></div></div>`;
+   });
+   return out+'</div></div>';
+ }
+ markup+='<div class="teamtwocol-scroll"><div class="teamtwocol">'+block('A','Aチーム')+block('B','Bチーム')+'</div></div>'+block('free','フリー');
+ document.getElementById('teamMoves').innerHTML=markup;
+}
+function renderLeader(){
+  const w=week[current],person=dailyLeader(w);
+  const m=document.getElementById('managerShift');m.value=w.managerOn?'yes':'no';
+  const area=document.getElementById('leaderArea');
+  if(w.managerOn||dayStaff(w).some(s=>s.id===roles.chief)){
+    area.innerHTML=`<div class="toolbar"><strong>${person.role}：${escapeHtml(person.id)}</strong><span class="notice">${escapeHtml(person.reason)}のため自動設定</span></div>`;
+  }else{
+    area.innerHTML=`<div class="toolbar"><label for="dailyLeader"><strong>当日の日勤責任者を選択：</strong></label><select id="dailyLeader" aria-label="日勤責任者"><option value="">選択してください</option>${dayStaff(w).map(s=>`<option value="${escapeHtml(s.id)}" ${w.leaderChoice===s.id?'selected':''}>${escapeHtml(s.id)}</option>`).join('')}</select></div><div class="notice">看護師長・主任ともに不在です。病室担当・フリーの職員から選択できます。</div>`;
+  }
+}
+function renderChiefMaster(){
+  document.getElementById('chiefMaster').innerHTML=staff.map(s=>`<option value="${escapeHtml(s.id)}" ${s.id===roles.chief?'selected':''}>${escapeHtml(s.id)}</option>`).join('');
+}
+
+function render(){
+  document.getElementById('days').innerHTML=days.map((day,i)=>`<button class="${i===current?'active':''}" data-day="${i}">${shortDate(week[i].date)}（${day}）</button>`).join('');
+  const w=week[current];
+  const leader=dailyLeader(w);
+  document.getElementById('status').textContent=`${w.day}曜日：Aチーム ${w.active.A.length}名 ／ Bチーム ${w.active.B.length}名 ／ フリー ${w.active.free.length}名　｜　${leader.role}：${leader.id||'未選択'}　｜　夜勤欄（仮）：${w.night.join('・')}`;
+  const inheritCheckbox=document.getElementById('inherit');
+  inheritCheckbox.checked=w.inherited!==false;
+  document.getElementById('inheritControl').classList.toggle('manual',!inheritCheckbox.checked);
+  const prior=latestPastDay(w.date);
+  const source=prior?(prior.date===addDays(w.date,-1)?'前日':`直近の作成済み日（${shortDate(prior.date)}）`):'';
+  document.getElementById('inheritText').textContent=w.inherited?(prior?`✓ ${source}の病室グループを引き継ぎました`:'✓ 初期の病室グループを使用中（過去データなし）'):'病室グループの引き継ぎを解除（手動編集）';
+  document.getElementById('inheritDetail').textContent=w.inherited?'チェックを外すと、その日だけ病室グループの組み合わせを変更できます。担当職員の並び替えは引き継ぎONでも可能です。':'病室ボタンでグループを自由に編集できます。チェックを入れると、前のデータから引き継ぎ直します。';
+  renderTeamMoves();
+  renderLeader();
+  let out='';
+  for(const t of ['A','B']){
+    out+=`<div class="card"><h3>${t}チーム</h3>`;
+    w.groups[t].forEach((group,ix)=>{
+      const key=t+':'+ix,owner=w.owners[key]||'';
+      out+=`<div class="groupunit"><div class="assign"><div><strong>グループ ${ix+1}</strong><div class="sub">${sortRooms(group).join('・')||'病室未設定'}</div></div><span class="owner">担当：${escapeHtml(owner||'未設定')}</span></div><div class="rooms">${roomSets[t].map(r=>{
+        const count=w.groups[t].filter(g=>g.includes(r)).length;
+        return `<button class="chip ${group.includes(r)?count>=2?'shared':'sel':''}" data-room="${key}|${r}" ${w.inherited?'disabled aria-label="引き継ぎONのため編集できません"':''} title="${w.inherited?'チェックを外すと編集できます':'クリックで追加・解除'}">${r}${count>=2?' ×2':''}</button>`;
+      }).join('')}</div></div>`;
+    });
+    out+='</div>';
+  }
+  document.getElementById('assignments').innerHTML=out;
+  renderSplit();
+  let errs=[];
+  if(!dailyLeader(w).id)errs.push('当日の日勤責任者を選択してください');
+  for(const t of ['A','B']){
+    if(!w.active[t].length)errs.push(`${t}チーム：配置職員がいません`);
+    for(const r of roomSets[t]){
+      const count=w.groups[t].filter(g=>g.includes(r)).length;
+      if(count===0)errs.push(`${r}号室：未割当`);
+      if(count>2)errs.push(`${r}号室：3グループ以上に重複`);
+    }
+    for(let i=0;i<w.groups[t].length;i++){
+      if(!w.groups[t][i].length)errs.push(`${t}グループ${i+1}：病室未設定`);
+    }
+  }
+  const warn=document.getElementById('warning');warn.style.display=errs.length?'block':'none';warn.textContent=errs.length?'確認が必要：'+errs.join(' ／ '):'';
+}
+function renderSplit(){
+  const w=week[current],shared=[];
+  for(const t of ['A','B'])for(const r of roomSets[t]){
+    const owners=w.groups[t].map((g,i)=>g.includes(r)?w.owners[t+':'+i]:null).filter(x=>x!==null);
+    if(owners.length===2)shared.push({t,r,owners});
+  }
+  const el=document.getElementById('splits');
+  if(!shared.length){el.innerHTML='<p class="notice">この日に2人担当の病室はありません。上の病室ボタンで同じ病室を別グループにも追加すると、ここに表示されます。</p>';return}
+  el.innerHTML=shared.map(z=>{
+    const k=z.t+':'+z.r,setting=effectiveSplit(w,z.t,z.r);
+    const first=setting.first;
+    const firstSide=setting.mode==='side'?'左側':'廊下側';
+    const secondSide=setting.mode==='side'?'右側':'窓側';
+    const options=[...new Set(z.owners)].map(o=>`<option value="${escapeHtml(o)}" ${first===o?'selected':''}>${escapeHtml(o||'未設定')}</option>`).join('');
+    const warning=(z.owners[0]===z.owners[1]||z.owners.some(x=>!x))?'<div class="notice" style="color:#a05b11">※別々の担当職員を2人選択してください。</div>':'';
+    return `<div class="card"><strong>${z.r}号室　（${z.t}チーム）</strong><div class="splitrow"><label for="mode-${k}">分担方法</label><select id="mode-${k}" data-splitmode="${k}"><option value="hall" ${setting.mode==='hall'?'selected':''}>廊下側／窓側</option><option value="side" ${setting.mode==='side'?'selected':''}>左側／右側</option></select><select aria-label="${firstSide}を担当する職員" data-first="${k}">${options}</select></div><div class="notice">選択された職員は「${firstSide}」を担当する。もう1人の職員は「${secondSide}」を担当する。</div>${warning}</div>`;
+  }).join('');
+}
+function findPlacement(w,id){
+  return ['A','B','free'].find(t=>w.active[t].some(s=>s.id===id));
+}
+function moveStaff(id,to){
+  if(!['A','B','free'].includes(to))return;
+  const w=week[current],from=findPlacement(w,id);
+  if(!from||from===to)return;
+  const person=w.active[from].find(s=>s.id===id);
+  if(!person)return;
+  w.active[from]=w.active[from].filter(s=>s.id!==id);
+  w.active[to].push(person); // 移動先の末尾へ。職員IDでの並べ替えはしない。
+  if(!w.inherited){
+   for(const t of ['A','B']){
+    const baseline=w.groups[t].length?w.groups[t]:baseGroups[t];
+    w.groups[t]=fitGroups(baseline,w.active[t].length);
+   }
+  }
+  // 表示順がそのまま担当グループ順になる。引き継ぎON/OFFは変更しない。
+  refreshInheritance();
+  markDirty();render();
+}
+function reorderStaff(team,index,dir){
+  const w=week[current];
+  if(!['A','B','free'].includes(team))return;
+  const people=w.active[team],other=index+dir;
+  if(index<0||other<0||index>=people.length||other>=people.length)return;
+  [people[index],people[other]]=[people[other],people[index]];
+  applyOwnersFromOrder(current);
+  markDirty();render();
+}
+document.addEventListener('click',ev=>{
+  const el=ev.target.closest('button');if(!el)return;
+  if(el.dataset.day!==undefined){current=+el.dataset.day;render();return}
+  if(el.dataset.reorder){const [team,index,dir]=el.dataset.reorder.split('|');reorderStaff(team,Number(index),Number(dir));return}
+  if(el.dataset.room){
+    const [key,room]=el.dataset.room.split('|'),w=week[current],t=key[0],ix=+key.split(':')[1],g=w.groups[t][ix];
+    if(w.inherited){alert('病室グループを変更するには、下の「引き継ぐ」のチェックを外してください。');return}
+    const was=g.includes(room);
+    if(!was&&w.groups[t].filter(x=>x.includes(room)).length>=2){alert('同じ病室は最大2グループまでです');return}
+    w.groups[t][ix]=sortRooms(was?g.filter(x=>x!==room):[...g,room]);
+    w.groupEdited=true;
+    refreshInheritance();markDirty();render();
+  }
+});
+document.addEventListener('change',ev=>{
+  const el=ev.target;
+  if(el.dataset.movestaff){moveStaff(el.dataset.movestaff,el.value);return}
+  if(el.id==='chiefMaster'){roles.chief=el.value;markDirty();render();return}
+  if(el.id==='managerShift'){week[current].managerOn=el.value==='yes';markDirty();render();return}
+  if(el.id==='dailyLeader'){week[current].leaderChoice=el.value;markDirty();render();return}
+  if(el.dataset.splitmode){const k=el.dataset.splitmode;week[current].splits[k]={...(week[current].splits[k]||{}),mode:el.value};week[current].splitCustomized=true;refreshInheritance();markDirty();renderSplit();return}
+  if(el.dataset.first){const k=el.dataset.first;week[current].splits[k]={...(week[current].splits[k]||{}),first:el.value};week[current].splitCustomized=true;refreshInheritance();markDirty();renderSplit()}
+});
+document.getElementById('generate').onclick=()=>{
+ // 再作成は選択中の週だけ。別の週の仮データは消さない。
+ if(dirty&&!confirm('現在選択している週の配置内容を仮データで作り直します。よろしいですか？'))return;
+ init();dirty=true;
+ weekDrafts.set(weekStart,{week:deep(week),current,dirty});
+ renderWeeks();
+ document.getElementById('saveStatus').textContent='選択中の週の仮データを作成しました。週はいつでも選び直せます。';
+};
+document.getElementById('inherit').addEventListener('change',e=>{
+ const w=week[current],enable=e.target.checked;
+ if(enable&&w.groupEdited){
+  if(!confirm('この日の手動編集した病室グループは、前のデータから引き継いだ内容に置き換わります。よろしいですか？')){e.target.checked=false;return}
+ }
+ w.inherited=enable;
+ if(enable){w.groupEdited=false;w.splitCustomized=false}
+ refreshInheritance();markDirty();render();
+});
+function chooseWeek(chosen){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(chosen)||chosen===weekStart)return;
+ // 移動前の週の状態を記録。戻ったときはその状態を復元する。
+ weekDrafts.set(weekStart,{week:deep(week),current,dirty});
+ weekStart=chosen;
+ if(weekDrafts.has(chosen)){
+  const draft=weekDrafts.get(chosen);
+  week=deep(draft.week);current=draft.current;dirty=draft.dirty;
+  refreshInheritance();render();
+ }else{
+  init();dirty=false;
+ }
+ renderWeeks();
+ document.getElementById('saveStatus').textContent='作成する週を変更しました。元の週へ戻ると、その週の編集内容が復元されます（画面を閉じる前にSTEP 5で保存してください）。';
+}
+document.getElementById('weekSelect').addEventListener('change',e=>chooseWeek(e.target.value));
+document.getElementById('prevWeek').addEventListener('click',()=>chooseWeek(addDays(weekStart,-7)));
+document.getElementById('nextWeek').addEventListener('click',()=>chooseWeek(addDays(weekStart,7)));
+document.getElementById('pickImages').onclick=()=>document.getElementById('imageInput').click();
+document.getElementById('imageInput').addEventListener('change',e=>{
+ const additions=[...e.target.files].filter(f=>/^image\/(png|jpeg|webp)$/.test(f.type));
+ if([...e.target.files].length!==additions.length)alert('PNG、JPG、WebP形式の画像を選択してください。');
+ uploadedImages.push(...additions);renderImages();e.target.value='';
+});
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button[data-removeimage]');if(!el)return;
+ uploadedImages.splice(Number(el.dataset.removeimage),1);renderImages();
+});
+function downloadBlob(blob,name){
+ const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
+}
+document.getElementById('saveProject').onclick=()=>{
+ const data={app:'病棟週間業務分担表',schema:3,weekStart,roles:{...roles},current,week:deep(week),weeks:Object.fromEntries(allDrafts().map(([start,draft])=>[start,deep(draft.week)])),imageNames:uploadedImages.map(x=>x.name),savedAt:new Date().toISOString()};
+ downloadBlob(new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'}),`病棟分担表_保存データ_${weekStart}.json`);
+ dirty=false;document.getElementById('saveStatus').textContent='編集用JSONをダウンロードしました。ファイルを保管してください。';
+};
+document.getElementById('restoreProject').onclick=()=>document.getElementById('restoreInput').click();
+document.getElementById('restoreInput').addEventListener('change',async e=>{
+ const file=e.target.files?.[0];e.target.value='';if(!file)return;
+ if(dirty&&!confirm('現在の変更を保存せず、読み込むファイルで置き換えますか？'))return;
+ try{
+  const data=JSON.parse(file.text ? await file.text() : await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsText(file,'utf-8') }));
+  if(data.app!=='病棟週間業務分担表'||![2,3].includes(data.schema)||!/^\d{4}-\d{2}-\d{2}$/.test(data.weekStart))throw Error('保存形式が違います');
+  const all=data.schema===3&&data.weeks&&typeof data.weeks==='object'?data.weeks:{[data.weekStart]:data.week};
+  if(!all[data.weekStart])all[data.weekStart]=data.week;
+  const ids=new Set(staff.map(s=>s.id));
+  const checked=new Map();
+  for(const [start,daysData] of Object.entries(all)){
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(start)||!Array.isArray(daysData)||daysData.length!==7)throw Error('週のデータに問題があります');
+   const weekCopy=deep(daysData);
+   for(let i=0;i<7;i++){
+    const w=weekCopy[i];
+    if(!w||!w.active||!w.groups||!w.owners||!w.splits||!['A','B'].every(t=>Array.isArray(w.active[t])&&Array.isArray(w.groups[t]))||!Array.isArray(w.active.free))throw Error('配置データが不完全です');
+    const persons=[...w.active.A,...w.active.B,...w.active.free];
+    if(persons.some(x=>!x||!ids.has(x.id))||new Set(persons.map(x=>x.id)).size!==persons.length)throw Error('職員IDに問題があります');
+    if(['A','B'].some(t=>w.groups[t].some(g=>!Array.isArray(g)||g.some(r=>!roomSets[t].includes(r)))))throw Error('病室データに問題があります');
+    w.day=days[i];w.date=addDays(start,i);
+    // 旧Ver.0.9の手動編集内容を守るため、旧形式で読み込む日は引き継ぎをOFFにする。
+    if(data.schema===2)w.inherited=false;
+   }
+   checked.set(start,weekCopy);
+  }
+  weekDrafts.clear();
+  for(const [start,weekData] of checked)weekDrafts.set(start,{week:weekData,current:0,dirty:false});
+  weekStart=data.weekStart;week=weekDrafts.get(weekStart).week;
+  current=Math.min(6,Math.max(0,Number(data.current)||0));
+  roles.chief=ids.has(data.roles?.chief)?data.roles.chief:'A01';
+  uploadedImages=[];dirty=false;
+  refreshInheritance();renderWeeks();renderChiefMaster();renderImages();render();
+  document.getElementById('saveStatus').textContent=`${file.name} を読み込みました。必要に応じて画像ファイルを追加してください。`;
+ }catch(err){alert('保存データを読み込めませんでした：'+err.message)}
+});
+// XLSXファイルをブラウザ内だけで生成する（外部ライブラリ・外部通信なし）。
+function xml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]))}
+function excelCol(n){let s='';for(n++;n>0;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;return s}
+const C=(v,style=0)=>({v:String(v??''),style});
+function sheetXml(rows,widths,merges=[]){
+ const cols=widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('');
+ const xmlRows=rows.map((r,idx)=>{const h=idx===0?37:idx===1?28:idx===3?32:idx>3?43:22;
+  const cells=r.map((cell,j)=>cell==null?'':`<c r="${excelCol(j)}${idx+1}" s="${cell.style||0}" t="inlineStr"><is><t xml:space="preserve">${xml(cell.v)}</t></is></c>`).join('');
+  return `<row r="${idx+1}" ht="${h}" customHeight="1">${cells}</row>`;
+ }).join('');
+ const merged=merges.length?`<mergeCells count="${merges.length}">${merges.map(x=>`<mergeCell ref="${x}"/>`).join('')}</mergeCells>`:'';
+ return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="4" topLeftCell="A5" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="17"/><cols>${cols}</cols><sheetData>${xmlRows}</sheetData>${merged}<pageMargins left="0.3" right="0.3" top="0.4" bottom="0.4" header="0.2" footer="0.2"/></worksheet>`;
+}
+function workbookSheets(){
+ const head=['項目','グループ',...week.map(w=>`${shortDate(w.date)}（${w.day}）`)];
+ const overview=[ [C('7階病棟　週間業務分担表（試作）',1)], [C(weekLabel(weekStart),2)], [],head.map(x=>C(x,3)) ];
+ overview.push([C('管理者・責任者',4),C(''),...week.map(w=>{const l=dailyLeader(w);return C(`${l.role}：${l.id||'未選択'}`,4)})]);
+ for(const t of ['A','B']){
+  const n=Math.max(...week.map(w=>w.groups[t].length));
+  for(let i=0;i<n;i++)overview.push([C(`${t}チーム`,t==='A'?5:6),C(`グループ ${i+1}`,t==='A'?5:6),...week.map(w=>w.groups[t][i]?C(`${w.owners[t+':'+i]||'未設定'}\n${w.groups[t][i].join('・')||'病室未設定'}`,t==='A'?5:6):C('—'))]);
+ }
+ overview.push([C('フリー',7),C(''),...week.map(w=>C(w.active.free.map(s=>s.id).join('・')||'—',7))]);
+ overview.push([C('夜勤（仮）',4),C(''),...week.map(w=>C(w.night.join('・'),4))]);
+ const detail=[[C('病室分担詳細',1)], [C(weekLabel(weekStart),2)], [],['日付','曜日','チーム','グループ','担当職員','担当病室','2人担当の分担','管理者／責任者'].map(x=>C(x,3))];
+ for(const w of week){const leader=dailyLeader(w);for(const t of ['A','B'])for(let i=0;i<w.groups[t].length;i++){
+  const rooms=w.groups[t][i];const sides=rooms.map(r=>{const s=effectiveSplit(w,t,r);return s?`${r}:${s.mode==='side'?'左側／右側':'廊下側／窓側'}（${s.mode==='side'?'左側':'廊下側'}：${s.first||'未設定'}）`:''}).filter(Boolean).join(' / ');
+  const sty=t==='A'?5:6;
+  detail.push([C(w.date),C(w.day),C(`${t}チーム`,sty),C(`${i+1}`,sty),C(w.owners[t+':'+i]||'未設定',sty),C(rooms.join('・'),sty),C(sides),C(`${leader.role}：${leader.id||'未選択'}`)]);
+ }
+ for(const s of w.active.free)detail.push([C(w.date),C(w.day),C('フリー',7),C(''),C(s.id,7),C(''),C(''),C(`${leader.role}：${leader.id||'未選択'}`)]);
+ }
+ return [sheetXml(overview,[18,15,37,37,37,37,37,37,37],['A1:I1','A2:I2']),sheetXml(detail,[15,9,14,11,16,31,53,22],['A1:H1','A2:H2'])];
+}
+const stylesXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="3"><font><sz val="11"/><name val="Yu Gothic"/></font><font><b/><sz val="16"/><color rgb="FFFFFFFF"/><name val="Yu Gothic"/></font><font><b/><sz val="11"/><color rgb="FF223247"/><name val="Yu Gothic"/></font></fonts><fills count="8"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF193B56"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDCEAF4"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFF1D6"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE8F4FB"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE7F5EC"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEDEFF2"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFD6E0E8"/></left><right style="thin"><color rgb="FFD6E0E8"/></right><top style="thin"><color rgb="FFD6E0E8"/></top><bottom style="thin"><color rgb="FFD6E0E8"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="8"><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0"><alignment vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="3" borderId="0" xfId="0"><alignment vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="2" fillId="4" borderId="1" xfId="0"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="5" borderId="1" xfId="0"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="6" borderId="1" xfId="0"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="7" borderId="1" xfId="0"><alignment vertical="center" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+const utf8=new TextEncoder();
+const crcTable=(()=>{let t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let j=0;j<8;j++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);t[n]=c>>>0}return t})();
+function crc32(buf){let c=0xFFFFFFFF;for(const x of buf)c=crcTable[(c^x)&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function put16(v,o,x){new DataView(v.buffer).setUint16(o,x,true)}
+function put32(v,o,x){new DataView(v.buffer).setUint32(o,x,true)}
+function makeZip(entries){
+ const local=[],central=[];let offset=0,centralSize=0;
+ for(const [name,content] of entries){
+  const nm=utf8.encode(name),data=content instanceof Uint8Array?content:utf8.encode(content),crc=crc32(data);
+  const head=new Uint8Array(30);put32(head,0,0x04034b50);put16(head,4,20);put16(head,6,0x0800);put16(head,8,0);put32(head,14,crc);put32(head,18,data.length);put32(head,22,data.length);put16(head,26,nm.length);
+  local.push(head,nm,data);
+  const cd=new Uint8Array(46);put32(cd,0,0x02014b50);put16(cd,4,20);put16(cd,6,20);put16(cd,8,0x0800);put32(cd,16,crc);put32(cd,20,data.length);put32(cd,24,data.length);put16(cd,28,nm.length);put32(cd,42,offset);
+  central.push(cd,nm);centralSize+=cd.length+nm.length;offset+=head.length+nm.length+data.length;
+ }
+ const end=new Uint8Array(22);put32(end,0,0x06054b50);put16(end,8,entries.length);put16(end,10,entries.length);put32(end,12,centralSize);put32(end,16,offset);
+ return new Blob([...local,...central,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+// Ver.1.0: 実際の空欄Excel様式をアプリ内に保持し、元の罫線と結合セルを保存する。
+const hospitalTemplateParts=[["[Content_Types].xml","PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9InllcyI/Pg0KPFR5cGVzIHhtbG5zPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvcGFja2FnZS8yMDA2L2NvbnRlbnQtdHlwZXMiPjxEZWZhdWx0IEV4dGVuc2lvbj0iYmluIiBDb250ZW50VHlwZT0iYXBwbGljYXRpb24vdm5kLm9wZW54bWxmb3JtYXRzLW9mZmljZWRvY3VtZW50LnNwcmVhZHNoZWV0bWwucHJpbnRlclNldHRpbmdzIi8+PERlZmF1bHQgRXh0ZW5zaW9uPSJyZWxzIiBDb250ZW50VHlwZT0iYXBwbGljYXRpb24vdm5kLm9wZW54bWxmb3JtYXRzLXBhY2thZ2UucmVsYXRpb25zaGlwcyt4bWwiLz48RGVmYXVsdCBFeHRlbnNpb249InhtbCIgQ29udGVudFR5cGU9ImFwcGxpY2F0aW9uL3htbCIvPjxPdmVycmlkZSBQYXJ0TmFtZT0iL3hsL3dvcmtib29rLnhtbCIgQ29udGVudFR5cGU9ImFwcGxpY2F0aW9uL3ZuZC5vcGVueG1sZm9ybWF0cy1vZmZpY2Vkb2N1bWVudC5zcHJlYWRzaGVldG1sLnNoZWV0Lm1haW4reG1sIi8+PE92ZXJyaWRlIFBhcnROYW1lPSIveGwvd29ya3NoZWV0cy9zaGVldDEueG1sIiBDb250ZW50VHlwZT0iYXBwbGljYXRpb24vdm5kLm9wZW54bWxmb3JtYXRzLW9mZmljZWRvY3VtZW50LnNwcmVhZHNoZWV0bWwud29ya3NoZWV0K3htbCIvPjxPdmVycmlkZSBQYXJ0TmFtZT0iL3hsL3RoZW1lL3RoZW1lMS54bWwiIENvbnRlbnRUeXBlPSJhcHBsaWNhdGlvbi92bmQub3BlbnhtbGZvcm1hdHMtb2ZmaWNlZG9jdW1lbnQudGhlbWUreG1sIi8+PE92ZXJyaWRlIFBhcnROYW1lPSIveGwvc3R5bGVzLnhtbCIgQ29udGVudFR5cGU9ImFwcGxpY2F0aW9uL3ZuZC5vcGVueG1sZm9ybWF0cy1vZmZpY2Vkb2N1bWVudC5zcHJlYWRzaGVldG1sLnN0eWxlcyt4bWwiLz48T3ZlcnJpZGUgUGFydE5hbWU9Ii94bC9zaGFyZWRTdHJpbmdzLnhtbCIgQ29udGVudFR5cGU9ImFwcGxpY2F0aW9uL3ZuZC5vcGVueG1sZm9ybWF0cy1vZmZpY2Vkb2N1bWVudC5zcHJlYWRzaGVldG1sLnNoYXJlZFN0cmluZ3MreG1sIi8+PE92ZXJyaWRlIFBhcnROYW1lPSIvZG9jUHJvcHMvY29yZS54bWwiIENvbnRlbnRUeXBlPSJhcHBsaWNhdGlvbi92bmQub3BlbnhtbGZvcm1hdHMtcGFja2FnZS5jb3JlLXByb3BlcnRpZXMreG1sIi8+PE92ZXJyaWRlIFBhcnROYW1lPSIvZG9jUHJvcHMvYXBwLnhtbCIgQ29udGVudFR5cGU9ImFwcGxpY2F0aW9uL3ZuZC5vcGVueG1sZm9ybWF0cy1vZmZpY2Vkb2N1bWVudC5leHRlbmRlZC1wcm9wZXJ0aWVzK3htbCIvPjwvVHlwZXM+"],["_rels/.rels","PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9InllcyI/Pg0KPFJlbGF0aW9uc2hpcHMgeG1sbnM9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9wYWNrYWdlLzIwMDYvcmVsYXRpb25zaGlwcyI+PFJlbGF0aW9uc2hpcCBJZD0icklkMyIgVHlwZT0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL29mZmljZURvY3VtZW50LzIwMDYvcmVsYXRpb25zaGlwcy9leHRlbmRlZC1wcm9wZXJ0aWVzIiBUYXJnZXQ9ImRvY1Byb3BzL2FwcC54bWwiLz48UmVsYXRpb25zaGlwIElkPSJySWQyIiBUeXBlPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvcGFja2FnZS8yMDA2L3JlbGF0aW9uc2hpcHMvbWV0YWRhdGEvY29yZS1wcm9wZXJ0aWVzIiBUYXJnZXQ9ImRvY1Byb3BzL2NvcmUueG1sIi8+PFJlbGF0aW9uc2hpcCBJZD0icklkMSIgVHlwZT0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL29mZmljZURvY3VtZW50LzIwMDYvcmVsYXRpb25zaGlwcy9vZmZpY2VEb2N1bWVudCIgVGFyZ2V0PSJ4bC93b3JrYm9vay54bWwiLz48L1JlbGF0aW9uc2hpcHM+"],["xl/workbook.xml","PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9InllcyI/Pg0KPHdvcmtib29rIHhtbG5zPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvc3ByZWFkc2hlZXRtbC8yMDA2L21haW4iIHhtbG5zOnI9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9vZmZpY2VEb2N1bWVudC8yMDA2L3JlbGF0aW9uc2hpcHMiIHhtbG5zOm1jPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvbWFya3VwLWNvbXBhdGliaWxpdHkvMjAwNiIgbWM6SWdub3JhYmxlPSJ4MTUgeHIgeHI2IHhyMTAgeHIyIiB4bWxuczp4MTU9Imh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vb2ZmaWNlL3NwcmVhZHNoZWV0bWwvMjAxMC8xMS9tYWluIiB4bWxuczp4cj0iaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS9vZmZpY2Uvc3ByZWFkc2hlZXRtbC8yMDE0L3JldmlzaW9uIiB4bWxuczp4cjY9Imh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vb2ZmaWNlL3NwcmVhZHNoZWV0bWwvMjAxNi9yZXZpc2lvbjYiIHhtbG5zOnhyMTA9Imh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vb2ZmaWNlL3NwcmVhZHNoZWV0bWwvMjAxNi9yZXZpc2lvbjEwIiB4bWxuczp4cjI9Imh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vb2ZmaWNlL3NwcmVhZHNoZWV0bWwvMjAxNS9yZXZpc2lvbjIiPjxmaWxlVmVyc2lvbiBhcHBOYW1lPSJ4bCIgbGFzdEVkaXRlZD0iNyIgbG93ZXN0RWRpdGVkPSI2IiBydXBCdWlsZD0iMjkxMjciLz48d29ya2Jvb2tQci8+PG1jOkFsdGVybmF0ZUNvbnRlbnQgeG1sbnM6bWM9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9tYXJrdXAtY29tcGF0aWJpbGl0eS8yMDA2Ij48bWM6Q2hvaWNlIFJlcXVpcmVzPSJ4MTUiPjx4MTVhYzphYnNQYXRoIHVybD0iQzpcVXNlcnNcZGFpanVcRGVza3RvcFwiIHhtbG5zOngxNWFjPSJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL29mZmljZS9zcHJlYWRzaGVldG1sLzIwMTAvMTEvYWMiLz48L21jOkNob2ljZT48L21jOkFsdGVybmF0ZUNvbnRlbnQ+PHhyOnJldmlzaW9uUHRyIHJldklETGFzdFNhdmU9IjAiIGRvY3VtZW50SWQ9IjEzX25jcjoxX3s5RjU4OUUxNi00Rjg3LTRBQ0EtQjBENC1EQzg0RjNERTk1OTB9IiB4cjY6Y29hdXRoVmVyc2lvbkxhc3Q9IjQ3IiB4cjY6Y29hdXRoVmVyc2lvbk1heD0iNDciIHhyMTA6dWlkTGFzdFNhdmU9InswMDAwMDAwMC0wMDAwLTAwMDAtMDAwMC0wMDAwMDAwMDAwMDB9Ii8+PGJvb2tWaWV3cz48d29ya2Jvb2tWaWV3IHhXaW5kb3c9Ii0xMDgiIHlXaW5kb3c9Ii0xMDgiIHdpbmRvd1dpZHRoPSIyMzI1NiIgd2luZG93SGVpZ2h0PSIxMjQ1NiIgeHIyOnVpZD0iezAwMDAwMDAwLTAwMEQtMDAwMC1GRkZGLUZGRkYwMDAwMDAwMH0iLz48L2Jvb2tWaWV3cz48c2hlZXRzPjxzaGVldCBuYW1lPSJTaGVldDEiIHNoZWV0SWQ9IjEiIHI6aWQ9InJJZDEiLz48L3NoZWV0cz48ZGVmaW5lZE5hbWVzPjxkZWZpbmVkTmFtZSBuYW1lPSJfeGxubS5QcmludF9BcmVhIiBsb2NhbFNoZWV0SWQ9IjAiPlNoZWV0MSEkQSQxOiRPJDMxPC9kZWZpbmVkTmFtZT48L2RlZmluZWROYW1lcz48Y2FsY1ByIGNhbGNJZD0iMTUyNTExIi8+PGV4dExzdD48ZXh0IHVyaT0iezE0MEE3MDk0LTBFMzUtNDg5Mi04NDMyLUM0RDJFNTdFREVCNX0iIHhtbG5zOngxNT0iaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS9vZmZpY2Uvc3ByZWFkc2hlZXRtbC8yMDEwLzExL21haW4iPjx4MTU6d29ya2Jvb2tQciBjaGFydFRyYWNraW5nUmVmQmFzZT0iMSIvPjwvZXh0PjwvZXh0THN0Pjwvd29ya2Jvb2s+"],["xl/_rels/workbook.xml.rels","PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9InllcyI/Pg0KPFJlbGF0aW9uc2hpcHMgeG1sbnM9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9wYWNrYWdlLzIwMDYvcmVsYXRpb25zaGlwcyI+PFJlbGF0aW9uc2hpcCBJZD0icklkMyIgVHlwZT0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL29mZmljZURvY3VtZW50LzIwMDYvcmVsYXRpb25zaGlwcy9zdHlsZXMiIFRhcmdldD0ic3R5bGVzLnhtbCIvPjxSZWxhdGlvbnNoaXAgSWQ9InJJZDIiIFR5cGU9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9vZmZpY2VEb2N1bWVudC8yMDA2L3JlbGF0aW9uc2hpcHMvdGhlbWUiIFRhcmdldD0idGhlbWUvdGhlbWUxLnhtbCIvPjxSZWxhdGlvbnNoaXAgSWQ9InJJZDEiIFR5cGU9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9vZmZpY2VEb2N1bWVudC8yMDA2L3JlbGF0aW9uc2hpcHMvd29ya3NoZWV0IiBUYXJnZXQ9IndvcmtzaGVldHMvc2hlZXQxLnhtbCIvPjxSZWxhdGlvbnNoaXAgSWQ9InJJZDQiIFR5cGU9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9vZmZpY2VEb2N1bWVudC8yMDA2L3JlbGF0aW9uc2hpcHMvc2hhcmVkU3RyaW5ncyIgVGFyZ2V0PSJzaGFyZWRTdHJpbmdzLnhtbCIvPjwvUmVsYXRpb25zaGlwcz4="],["xl/worksheets/sheet1.xml","PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9InllcyI/Pg0KPHdvcmtzaGVldCB4bWxucz0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL3NwcmVhZHNoZWV0bWwvMjAwNi9tYWluIiB4bWxuczpyPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvb2ZmaWNlRG9jdW1lbnQvMjAwNi9yZWxhdGlvbnNoaXBzIiB4bWxuczptYz0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL21hcmt1cC1jb21wYXRpYmlsaXR5LzIwMDYiIG1jOklnbm9yYWJsZT0ieDE0YWMgeHIgeHIyIHhyMyIgeG1sbnM6eDE0YWM9Imh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vb2ZmaWNlL3NwcmVhZHNoZWV0bWwvMjAwOS85L2FjIiB4bWxuczp4cj0iaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS9vZmZpY2Uvc3ByZWFkc2hlZXRtbC8yMDE0L3JldmlzaW9uIiB4bWxuczp4cjI9Imh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vb2ZmaWNlL3NwcmVhZHNoZWV0bWwvMjAxNS9yZXZpc2lvbjIiIHhtbG5zOnhyMz0iaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS9vZmZpY2Uvc3ByZWFkc2hlZXRtbC8yMDE2L3JldmlzaW9uMyIgeHI6dWlkPSJ7MDAwMDAwMDAtMDAwMS0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwfSI+PGRpbWVuc2lvbiByZWY9IkExOk8zMiIvPjxzaGVldFZpZXdzPjxzaGVldFZpZXcgdGFiU2VsZWN0ZWQ9IjEiIHZpZXc9InBhZ2VCcmVha1ByZXZpZXciIHpvb21TY2FsZU5vcm1hbD0iMTAwIiB6b29tU2NhbGVTaGVldExheW91dFZpZXc9IjEwMCIgd29ya2Jvb2tWaWV3SWQ9IjAiPjxzZWxlY3Rpb24gYWN0aXZlQ2VsbD0iQzI4IiBzcXJlZj0iQzI4OkcyOCIvPjwvc2hlZXRWaWV3Pjwvc2hlZXRWaWV3cz48c2hlZXRGb3JtYXRQciBkZWZhdWx0Q29sV2lkdGg9IjkiIGRlZmF1bHRSb3dIZWlnaHQ9IjI2LjI1IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4yIi8+PGNvbHM+PGNvbCBtaW49IjEiIG1heD0iMSIgd2lkdGg9IjEwLjQ0MTQwNjI1IiBzdHlsZT0iMSIgY3VzdG9tV2lkdGg9IjEiLz48Y29sIG1pbj0iMiIgbWF4PSIyIiB3aWR0aD0iMTQuNDQxNDA2MjUiIHN0eWxlPSIxIiBjdXN0b21XaWR0aD0iMSIvPjxjb2wgbWluPSIzIiBtYXg9IjEyIiB3aWR0aD0iMTMiIHN0eWxlPSIxIiBjdXN0b21XaWR0aD0iMSIvPjxjb2wgbWluPSIxMyIgbWF4PSIxMyIgd2lkdGg9IjEzLjEwOTM3NSIgc3R5bGU9IjEiIGN1c3RvbVdpZHRoPSIxIi8+PGNvbCBtaW49IjE0IiBtYXg9IjE0IiB3aWR0aD0iMTAuODg2NzE4NzUiIHN0eWxlPSIzNCIgY3VzdG9tV2lkdGg9IjEiLz48Y29sIG1pbj0iMTUiIG1heD0iMTUiIHdpZHRoPSIxMS4xMDkzNzUiIHN0eWxlPSIzNCIgY3VzdG9tV2lkdGg9IjEiLz48Y29sIG1pbj0iMTYiIG1heD0iMTYzODQiIHdpZHRoPSI5IiBzdHlsZT0iMSIvPjwvY29scz48c2hlZXREYXRhPjxyb3cgcj0iMSIgc3BhbnM9IjE6MTUiIGh0PSIyNi4yNSIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMiI+PGMgcj0iQTEiIHM9IjM5IiB0PSJzIj48dj4yMzwvdj48L2M+PGMgcj0iQjEiIHM9IjM5Ii8+PGMgcj0iQzEiIHM9IjM5Ii8+PGMgcj0iRDEiIHM9IjM5Ii8+PGMgcj0iRTEiIHM9IjM5Ii8+PGMgcj0iRjEiIHM9IjM5Ii8+PGMgcj0iRzEiIHM9IjM5Ii8+PGMgcj0iSDEiIHM9IjM5Ii8+PGMgcj0iSTEiIHM9IjM5Ii8+PGMgcj0iSjEiIHM9IjM5Ii8+PGMgcj0iSzEiIHM9IjM5Ii8+PGMgcj0iTDEiIHM9IjM5Ii8+PGMgcj0iTTEiIHM9IjM5Ii8+PGMgcj0iTjEiIHM9IjM5Ii8+PGMgcj0iTzEiIHM9IjM5Ii8+PC9yb3c+PHJvdyByPSIyIiBzcGFucz0iMToxNSIgaHQ9IjI2LjI1IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4yIj48YyByPSJBMiIgcz0iNDAiLz48YyByPSJCMiIgcz0iNDAiLz48YyByPSJDMiIgcz0iNDAiLz48YyByPSJEMiIgcz0iNDAiLz48YyByPSJFMiIgcz0iNDAiLz48YyByPSJGMiIgcz0iNDAiLz48YyByPSJHMiIgcz0iNDAiLz48YyByPSJIMiIgcz0iNDAiLz48YyByPSJJMiIgcz0iNDAiLz48YyByPSJKMiIgcz0iNDAiLz48YyByPSJLMiIgcz0iNDAiLz48YyByPSJMMiIgcz0iNDAiLz48YyByPSJNMiIgcz0iNDAiLz48YyByPSJOMiIgcz0iNDAiLz48YyByPSJPMiIgcz0iNDAiLz48L3Jvdz48cm93IHI9IjMiIHNwYW5zPSIxOjE1IiBodD0iMjYuMjUiIGN1c3RvbUhlaWdodD0iMSIgdGhpY2tCb3Q9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4yNSI+PGMgcj0iQTMiIHM9IjIiLz48YyByPSJCMyIgcz0iMiIvPjxjIHI9IkMzIiBzPSIyIi8+PGMgcj0iRDMiIHM9IjIiLz48YyByPSJFMyIgcz0iMyIvPjxjIHI9IkYzIiBzPSIzIi8+PGMgcj0iRzMiIHM9IjMiLz48YyByPSJIMyIgcz0iMyIvPjxjIHI9IkkzIiBzPSIzIi8+PGMgcj0iSjMiIHM9IjMiLz48YyByPSJLMyIgcz0iMyIvPjxjIHI9IkwzIiBzPSIzIi8+PGMgcj0iTTMiIHM9IjMiLz48YyByPSJOMyIgcz0iMyIvPjxjIHI9Ik8zIiBzPSIzIi8+PC9yb3c+PHJvdyByPSI0IiBzcGFucz0iMToxNSIgaHQ9IjI2LjI1IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4yIj48YyByPSJBNCIgcz0iNCIgdD0icyI+PHY+MTwvdj48L2M+PGMgcj0iQjQiIHM9IjQiIHQ9InMiPjx2PjM8L3Y+PC9jPjxjIHI9IkM0IiBzPSI0MSIgdD0icyI+PHY+NDwvdj48L2M+PGMgcj0iRDQiIHM9IjM3Ii8+PGMgcj0iRTQiIHM9IjM3Ii8+PGMgcj0iRjQiIHM9IjM3Ii8+PGMgcj0iRzQiIHM9IjM4Ii8+PGMgcj0iSDQiIHM9IjM2IiB0PSJzIj48dj4wPC92PjwvYz48YyByPSJJNCIgcz0iMzciLz48YyByPSJKNCIgcz0iMzciLz48YyByPSJLNCIgcz0iMzciLz48YyByPSJMNCIgcz0iMzgiLz48YyByPSJNNCIgcz0iNSIvPjxjIHI9Ik40IiBzPSI2IiB0PSJzIj48dj4xMDwvdj48L2M+PGMgcj0iTzQiIHM9IjYiIHQ9InMiPjx2PjExPC92PjwvYz48L3Jvdz48cm93IHI9IjUiIHNwYW5zPSIxOjE1IiBodD0iMjYuMjUiIGN1c3RvbUhlaWdodD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjIiPjxjIHI9IkE1IiBzPSI3IiB0PSJzIj48dj4yPC92PjwvYz48YyByPSJCNSIgcz0iOCIgdD0icyI+PHY+MTI8L3Y+PC9jPjxjIHI9IkM1IiBzPSI4IiB0PSJzIj48dj41PC92PjwvYz48YyByPSJENSIgcz0iOCIgdD0icyI+PHY+Njwvdj48L2M+PGMgcj0iRTUiIHM9IjgiIHQ9InMiPjx2Pjc8L3Y+PC9jPjxjIHI9IkY1IiBzPSI4IiB0PSJzIj48dj44PC92PjwvYz48YyByPSJHNSIgcz0iOSIgdD0icyI+PHY+OTwvdj48L2M+PGMgcj0iSDUiIHM9IjEwIiB0PSJzIj48dj41PC92PjwvYz48YyByPSJJNSIgcz0iOCIgdD0icyI+PHY+Njwvdj48L2M+PGMgcj0iSjUiIHM9IjgiIHQ9InMiPjx2Pjc8L3Y+PC9jPjxjIHI9Iks1IiBzPSI4IiB0PSJzIj48dj44PC92PjwvYz48YyByPSJMNSIgcz0iOSIgdD0icyI+PHY+OTwvdj48L2M+PGMgcj0iTTUiIHM9IjM1IiB0PSJzIj48dj4yMTwvdj48L2M+PGMgcj0iTjUiIHM9IjEyIi8+PGMgcj0iTzUiIHM9IjEyIi8+PC9yb3c+PHJvdyByPSI2IiBzcGFucz0iMToxNSIgaHQ9IjI2LjI1IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4yIj48YyByPSJBNiIgcz0iMTMiLz48YyByPSJCNiIgcz0iOCIgdD0icyI+PHY+MTM8L3Y+PC9jPjxjIHI9IkM2IiBzPSI4Ii8+PGMgcj0iRDYiIHM9IjgiLz48YyByPSJFNiIgcz0iOCIvPjxjIHI9IkY2IiBzPSI4Ii8+PGMgcj0iRzYiIHM9IjkiLz48YyByPSJINiIgcz0iMTQiLz48YyByPSJJNiIgcz0iOCIvPjxjIHI9Iko2IiBzPSI4Ii8+PGMgcj0iSzYiIHM9IjgiLz48YyByPSJMNiIgcz0iOSIvPjxjIHI9Ik02IiBzPSIzNSIgdD0icyI+PHY+MjI8L3Y+PC9jPjxjIHI9Ik42IiBzPSIxNSIvPjxjIHI9Ik82IiBzPSIxNSIvPjwvcm93Pjxyb3cgcj0iNyIgc3BhbnM9IjE6MTUiIGh0PSIyNi4yNSIgY3VzdG9tSGVpZ2h0PSIxIiB0aGlja0JvdD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjI1Ij48YyByPSJBNyIgcz0iMTYiLz48YyByPSJCNyIgcz0iMTciIHQ9InMiPjx2PjE0PC92PjwvYz48YyByPSJDNyIgcz0iMTciLz48YyByPSJENyIgcz0iMzEiLz48YyByPSJFNyIgcz0iMTciLz48YyByPSJGNyIgcz0iMTkiLz48YyByPSJHNyIgcz0iMjAiLz48YyByPSJINyIgcz0iMTkiLz48YyByPSJJNyIgcz0iMTgiLz48YyByPSJKNyIgcz0iMjEiLz48YyByPSJLNyIgcz0iMjIiLz48YyByPSJMNyIgcz0iMjMiLz48YyByPSJNNyIgcz0iMTEiLz48YyByPSJONyIgcz0iMTUiLz48YyByPSJPNyIgcz0iMTUiLz48L3Jvdz48cm93IHI9IjgiIHNwYW5zPSIxOjE1IiBodD0iMjYuMjUiIGN1c3RvbUhlaWdodD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjIiPjxjIHI9IkE4IiBzPSI3IiB0PSJzIj48dj4xNTwvdj48L2M+PGMgcj0iQjgiIHM9IjQiIHQ9InMiPjx2PjM8L3Y+PC9jPjxjIHI9IkM4IiBzPSI0MSIvPjxjIHI9IkQ4IiBzPSIzNyIvPjxjIHI9IkU4IiBzPSIzNyIvPjxjIHI9IkY4IiBzPSIzNyIvPjxjIHI9Ikc4IiBzPSIzOCIvPjxjIHI9Ikg4IiBzPSIzNiIvPjxjIHI9Ikk4IiBzPSIzNyIvPjxjIHI9Iko4IiBzPSIzNyIvPjxjIHI9Iks4IiBzPSIzNyIvPjxjIHI9Ikw4IiBzPSIzOCIvPjxjIHI9Ik04IiBzPSIyNCIvPjxjIHI9Ik44IiBzPSI2IiB0PSJzIj48dj4xMDwvdj48L2M+PGMgcj0iTzgiIHM9IjYiIHQ9InMiPjx2PjExPC92PjwvYz48L3Jvdz48cm93IHI9IjkiIHNwYW5zPSIxOjE1IiBodD0iMjYuMjUiIGN1c3RvbUhlaWdodD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjIiPjxjIHI9IkI5IiBzPSI4IiB0PSJzIj48dj4xMjwvdj48L2M+PGMgcj0iQzkiIHM9IjgiIHQ9InMiPjx2PjU8L3Y+PC9jPjxjIHI9IkQ5IiBzPSI4IiB0PSJzIj48dj42PC92PjwvYz48YyByPSJFOSIgcz0iOCIgdD0icyI+PHY+Nzwvdj48L2M+PGMgcj0iRjkiIHM9IjgiIHQ9InMiPjx2Pjg8L3Y+PC9jPjxjIHI9Ikc5IiBzPSI5IiB0PSJzIj48dj45PC92PjwvYz48YyByPSJIOSIgcz0iMTQiIHQ9InMiPjx2PjU8L3Y+PC9jPjxjIHI9Ikk5IiBzPSI4IiB0PSJzIj48dj42PC92PjwvYz48YyByPSJKOSIgcz0iOCIgdD0icyI+PHY+Nzwvdj48L2M+PGMgcj0iSzkiIHM9IjgiIHQ9InMiPjx2Pjg8L3Y+PC9jPjxjIHI9Ikw5IiBzPSIyNSIgdD0icyI+PHY+OTwvdj48L2M+PGMgcj0iTTkiIHM9IjI2Ii8+PGMgcj0iTjkiIHM9IjEyIi8+PGMgcj0iTzkiIHM9IjEyIi8+PC9yb3c+PHJvdyByPSIxMCIgc3BhbnM9IjE6MTUiIGh0PSIyNi4yNSIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMiI+PGMgcj0iQTEwIiBzPSIxMyIvPjxjIHI9IkIxMCIgcz0iOCIgdD0icyI+PHY+MTM8L3Y+PC9jPjxjIHI9IkMxMCIgcz0iOCIvPjxjIHI9IkQxMCIgcz0iOCIvPjxjIHI9IkUxMCIgcz0iOCIvPjxjIHI9IkYxMCIgcz0iOCIvPjxjIHI9IkcxMCIgcz0iOSIvPjxjIHI9IkgxMCIgcz0iMTQiLz48YyByPSJJMTAiIHM9IjgiLz48YyByPSJKMTAiIHM9IjgiLz48YyByPSJLMTAiIHM9IjgiLz48YyByPSJMMTAiIHM9IjI1Ii8+PGMgcj0iTTEwIiBzPSIyNiIvPjxjIHI9Ik4xMCIgcz0iMTUiLz48YyByPSJPMTAiIHM9IjE1Ii8+PC9yb3c+PHJvdyByPSIxMSIgc3BhbnM9IjE6MTUiIGh0PSIyNi4yNSIgY3VzdG9tSGVpZ2h0PSIxIiB0aGlja0JvdD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjI1Ij48YyByPSJBMTEiIHM9IjEzIi8+PGMgcj0iQjExIiBzPSIyMSIgdD0icyI+PHY+MTQ8L3Y+PC9jPjxjIHI9IkMxMSIgcz0iMTciLz48YyByPSJEMTEiIHM9IjMxIi8+PGMgcj0iRTExIiBzPSIyMSIvPjxjIHI9IkYxMSIgcz0iMjIiLz48YyByPSJHMTEiIHM9IjIwIi8+PGMgcj0iSDExIiBzPSIyNyIvPjxjIHI9IkkxMSIgcz0iMTgiLz48YyByPSJKMTEiIHM9IjIxIi8+PGMgcj0iSzExIiBzPSIyMiIvPjxjIHI9IkwxMSIgcz0iMjMiLz48YyByPSJNMTEiIHM9IjExIi8+PGMgcj0iTjExIiBzPSIxNSIvPjxjIHI9Ik8xMSIgcz0iMTUiLz48L3Jvdz48cm93IHI9IjEyIiBzcGFucz0iMToxNSIgaHQ9IjI2LjI1IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4yIj48YyByPSJBMTIiIHM9IjEyIiB0PSJzIj48dj4xNjwvdj48L2M+PGMgcj0iQjEyIiBzPSI2IiB0PSJzIj48dj4zPC92PjwvYz48YyByPSJDMTIiIHM9IjQxIi8+PGMgcj0iRDEyIiBzPSIzNyIvPjxjIHI9IkUxMiIgcz0iMzciLz48YyByPSJGMTIiIHM9IjM3Ii8+PGMgcj0iRzEyIiBzPSIzOCIvPjxjIHI9IkgxMiIgcz0iMzYiLz48YyByPSJJMTIiIHM9IjM3Ii8+PGMgcj0iSjEyIiBzPSIzNyIvPjxjIHI9IksxMiIgcz0iMzciLz48YyByPSJMMTIiIHM9IjM4Ii8+PGMgcj0iTTEyIiBzPSIyNCIvPjxjIHI9Ik4xMiIgcz0iNiIgdD0icyI+PHY+MTA8L3Y+PC9jPjxjIHI9Ik8xMiIgcz0iNiIgdD0icyI+PHY+MTE8L3Y+PC9jPjwvcm93Pjxyb3cgcj0iMTMiIHNwYW5zPSIxOjE1IiBodD0iMjYuMjUiIGN1c3RvbUhlaWdodD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjIiPjxjIHI9IkIxMyIgcz0iOCIgdD0icyI+PHY+MTI8L3Y+PC9jPjxjIHI9IkMxMyIgcz0iOCIgdD0icyI+PHY+NTwvdj48L2M+PGMgcj0iRDEzIiBzPSI4IiB0PSJzIj48dj42PC92PjwvYz48YyByPSJFMTMiIHM9IjgiIHQ9InMiPjx2Pjc8L3Y+PC9jPjxjIHI9IkYxMyIgcz0iOCIgdD0icyI+PHY+ODwvdj48L2M+PGMgcj0iRzEzIiBzPSI5IiB0PSJzIj48dj45PC92PjwvYz48YyByPSJIMTMiIHM9IjEwIiB0PSJzIj48dj41PC92PjwvYz48YyByPSJJMTMiIHM9IjgiIHQ9InMiPjx2PjY8L3Y+PC9jPjxjIHI9IkoxMyIgcz0iOCIgdD0icyI+PHY+Nzwvdj48L2M+PGMgcj0iSzEzIiBzPSI4IiB0PSJzIj48dj44PC92PjwvYz48YyByPSJMMTMiIHM9IjI1IiB0PSJzIj48dj45PC92PjwvYz48YyByPSJNMTMiIHM9IjI2Ii8+PGMgcj0iTjEzIiBzPSIxMiIvPjxjIHI9Ik8xMyIgcz0iMTIiLz48L3Jvdz48cm93IHI9IjE0IiBzcGFucz0iMToxNSIgaHQ9IjI2LjI1IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4yIj48YyByPSJBMTQiIHM9IjEzIi8+PGMgcj0iQjE0IiBzPSI4IiB0PSJzIj48dj4xMzwvdj48L2M+PGMgcj0iQzE0IiBzPSI4Ii8+PGMgcj0iRDE0IiBzPSI4Ii8+PGMgcj0iRTE0IiBzPSI4Ii8+PGMgcj0iRjE0IiBzPSI4Ii8+PGMgcj0iRzE0IiBzPSI5Ii8+PGMgcj0iSDE0IiBzPSIxNCIvPjxjIHI9IkkxNCIgcz0iOCIvPjxjIHI9IkoxNCIgcz0iOCIvPjxjIHI9IksxNCIgcz0iOCIvPjxjIHI9IkwxNCIgcz0iMjUiLz48YyByPSJNMTQiIHM9IjI2Ii8+PGMgcj0iTjE0IiBzPSIxNSIvPjxjIHI9Ik8xNCIgcz0iMTUiLz48L3Jvdz48cm93IHI9IjE1IiBzcGFucz0iMToxNSIgaHQ9IjI2LjI1IiBjdXN0b21IZWlnaHQ9IjEiIHRoaWNrQm90PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMjUiPjxjIHI9IkExNSIgcz0iMTMiLz48YyByPSJCMTUiIHM9IjIxIiB0PSJzIj48dj4xNDwvdj48L2M+PGMgcj0iQzE1IiBzPSIxNyIvPjxjIHI9IkQxNSIgcz0iMTkiLz48YyByPSJFMTUiIHM9IjE3Ii8+PGMgcj0iRjE1IiBzPSIxOSIvPjxjIHI9IkcxNSIgcz0iMjAiLz48YyByPSJIMTUiIHM9IjI3Ii8+PGMgcj0iSTE1IiBzPSIxOCIvPjxjIHI9IkoxNSIgcz0iMjEiLz48YyByPSJLMTUiIHM9IjIyIi8+PGMgcj0iTDE1IiBzPSIxOSIvPjxjIHI9Ik0xNSIgcz0iMjgiLz48YyByPSJOMTUiIHM9IjE1Ii8+PGMgcj0iTzE1IiBzPSIxNSIvPjwvcm93Pjxyb3cgcj0iMTYiIHNwYW5zPSIxOjE1IiBodD0iMjYuMjUiIGN1c3RvbUhlaWdodD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjIiPjxjIHI9IkExNiIgcz0iMTIiIHQ9InMiPjx2PjE3PC92PjwvYz48YyByPSJCMTYiIHM9IjYiIHQ9InMiPjx2PjM8L3Y+PC9jPjxjIHI9IkMxNiIgcz0iNDEiLz48YyByPSJEMTYiIHM9IjM3Ii8+PGMgcj0iRTE2IiBzPSIzNyIvPjxjIHI9IkYxNiIgcz0iMzciLz48YyByPSJHMTYiIHM9IjM4Ii8+PGMgcj0iSDE2IiBzPSIzNiIvPjxjIHI9IkkxNiIgcz0iMzciLz48YyByPSJKMTYiIHM9IjM3Ii8+PGMgcj0iSzE2IiBzPSIzNyIvPjxjIHI9IkwxNiIgcz0iMzgiLz48YyByPSJNMTYiIHM9IjI0Ii8+PGMgcj0iTjE2IiBzPSI2IiB0PSJzIj48dj4xMDwvdj48L2M+PGMgcj0iTzE2IiBzPSI2IiB0PSJzIj48dj4xMTwvdj48L2M+PC9yb3c+PHJvdyByPSIxNyIgc3BhbnM9IjE6MTUiIGh0PSIyNi4yNSIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMiI+PGMgcj0iQjE3IiBzPSI4IiB0PSJzIj48dj4xMjwvdj48L2M+PGMgcj0iQzE3IiBzPSI4IiB0PSJzIj48dj41PC92PjwvYz48YyByPSJEMTciIHM9IjgiIHQ9InMiPjx2PjY8L3Y+PC9jPjxjIHI9IkUxNyIgcz0iOCIgdD0icyI+PHY+Nzwvdj48L2M+PGMgcj0iRjE3IiBzPSI4IiB0PSJzIj48dj44PC92PjwvYz48YyByPSJHMTciIHM9IjkiIHQ9InMiPjx2Pjk8L3Y+PC9jPjxjIHI9IkgxNyIgcz0iMTQiIHQ9InMiPjx2PjU8L3Y+PC9jPjxjIHI9IkkxNyIgcz0iOCIgdD0icyI+PHY+Njwvdj48L2M+PGMgcj0iSjE3IiBzPSI4IiB0PSJzIj48dj43PC92PjwvYz48YyByPSJLMTciIHM9IjgiIHQ9InMiPjx2Pjg8L3Y+PC9jPjxjIHI9IkwxNyIgcz0iOSIgdD0icyI+PHY+OTwvdj48L2M+PGMgcj0iTTE3IiBzPSIxMSIvPjxjIHI9Ik4xNyIgcz0iMTIiLz48YyByPSJPMTciIHM9IjEyIi8+PC9yb3c+PHJvdyByPSIxOCIgc3BhbnM9IjE6MTUiIGh0PSIyNi4yNSIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMiI+PGMgcj0iQTE4IiBzPSIxMyIvPjxjIHI9IkIxOCIgcz0iOCIgdD0icyI+PHY+MTM8L3Y+PC9jPjxjIHI9IkMxOCIgcz0iOCIvPjxjIHI9IkQxOCIgcz0iOCIvPjxjIHI9IkUxOCIgcz0iOCIvPjxjIHI9IkYxOCIgcz0iOCIvPjxjIHI9IkcxOCIgcz0iOSIvPjxjIHI9IkgxOCIgcz0iMTAiLz48YyByPSJJMTgiIHM9IjgiLz48YyByPSJKMTgiIHM9IjgiLz48YyByPSJLMTgiIHM9IjgiLz48YyByPSJMMTgiIHM9IjI1Ii8+PGMgcj0iTTE4IiBzPSIyNiIvPjxjIHI9Ik4xOCIgcz0iMTUiLz48YyByPSJPMTgiIHM9IjE1Ii8+PC9yb3c+PHJvdyByPSIxOSIgc3BhbnM9IjE6MTUiIGh0PSIyNi4yNSIgY3VzdG9tSGVpZ2h0PSIxIiB0aGlja0JvdD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjI1Ij48YyByPSJBMTkiIHM9IjEzIi8+PGMgcj0iQjE5IiBzPSIxNyIgdD0icyI+PHY+MTQ8L3Y+PC9jPjxjIHI9IkMxOSIgcz0iMTciLz48YyByPSJEMTkiIHM9IjMxIi8+PGMgcj0iRTE5IiBzPSIyMSIvPjxjIHI9IkYxOSIgcz0iMTkiLz48YyByPSJHMTkiIHM9IjIwIi8+PGMgcj0iSDE5IiBzPSIyNyIvPjxjIHI9IkkxOSIgcz0iMTgiLz48YyByPSJKMTkiIHM9IjIxIi8+PGMgcj0iSzE5IiBzPSIyMiIvPjxjIHI9IkwxOSIgcz0iMTkiLz48YyByPSJNMTkiIHM9IjI4Ii8+PGMgcj0iTjE5IiBzPSIxNSIvPjxjIHI9Ik8xOSIgcz0iMTUiLz48L3Jvdz48cm93IHI9IjIwIiBzcGFucz0iMToxNSIgaHQ9IjI2LjI1IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4yIj48YyByPSJBMjAiIHM9IjEyIiB0PSJzIj48dj4xODwvdj48L2M+PGMgcj0iQjIwIiBzPSI0IiB0PSJzIj48dj4zPC92PjwvYz48YyByPSJDMjAiIHM9IjQxIi8+PGMgcj0iRDIwIiBzPSIzNyIvPjxjIHI9IkUyMCIgcz0iMzciLz48YyByPSJGMjAiIHM9IjM3Ii8+PGMgcj0iRzIwIiBzPSIzOCIvPjxjIHI9IkgyMCIgcz0iMzYiLz48YyByPSJJMjAiIHM9IjM3Ii8+PGMgcj0iSjIwIiBzPSIzNyIvPjxjIHI9IksyMCIgcz0iMzciLz48YyByPSJMMjAiIHM9IjM4Ii8+PGMgcj0iTTIwIiBzPSI1Ii8+PGMgcj0iTjIwIiBzPSI2IiB0PSJzIj48dj4xMDwvdj48L2M+PGMgcj0iTzIwIiBzPSI2IiB0PSJzIj48dj4xMTwvdj48L2M+PC9yb3c+PHJvdyByPSIyMSIgc3BhbnM9IjE6MTUiIGh0PSIyNi4yNSIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMiI+PGMgcj0iQjIxIiBzPSI4IiB0PSJzIj48dj4xMjwvdj48L2M+PGMgcj0iQzIxIiBzPSI4IiB0PSJzIj48dj41PC92PjwvYz48YyByPSJEMjEiIHM9IjgiIHQ9InMiPjx2PjY8L3Y+PC9jPjxjIHI9IkUyMSIgcz0iOCIgdD0icyI+PHY+Nzwvdj48L2M+PGMgcj0iRjIxIiBzPSI4IiB0PSJzIj48dj44PC92PjwvYz48YyByPSJHMjEiIHM9IjkiIHQ9InMiPjx2Pjk8L3Y+PC9jPjxjIHI9IkgyMSIgcz0iMTQiIHQ9InMiPjx2PjU8L3Y+PC9jPjxjIHI9IkkyMSIgcz0iOCIgdD0icyI+PHY+Njwvdj48L2M+PGMgcj0iSjIxIiBzPSI4IiB0PSJzIj48dj43PC92PjwvYz48YyByPSJLMjEiIHM9IjgiIHQ9InMiPjx2Pjg8L3Y+PC9jPjxjIHI9IkwyMSIgcz0iOSIgdD0icyI+PHY+OTwvdj48L2M+PGMgcj0iTTIxIiBzPSIxMSIvPjxjIHI9Ik4yMSIgcz0iMTIiLz48YyByPSJPMjEiIHM9IjEyIi8+PC9yb3c+PHJvdyByPSIyMiIgc3BhbnM9IjE6MTUiIGh0PSIyNi4yNSIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMiI+PGMgcj0iQTIyIiBzPSIxMyIvPjxjIHI9IkIyMiIgcz0iOCIgdD0icyI+PHY+MTM8L3Y+PC9jPjxjIHI9IkMyMiIgcz0iOCIvPjxjIHI9IkQyMiIgcz0iOCIvPjxjIHI9IkUyMiIgcz0iOCIvPjxjIHI9IkYyMiIgcz0iOCIvPjxjIHI9IkcyMiIgcz0iOSIvPjxjIHI9IkgyMiIgcz0iMTQiLz48YyByPSJJMjIiIHM9IjgiLz48YyByPSJKMjIiIHM9IjgiLz48YyByPSJLMjIiIHM9IjgiLz48YyByPSJMMjIiIHM9IjI1Ii8+PGMgcj0iTTIyIiBzPSIyNiIvPjxjIHI9Ik4yMiIgcz0iMTUiLz48YyByPSJPMjIiIHM9IjE1Ii8+PC9yb3c+PHJvdyByPSIyMyIgc3BhbnM9IjE6MTUiIGh0PSIyNi4yNSIgY3VzdG9tSGVpZ2h0PSIxIiB0aGlja0JvdD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjI1Ij48YyByPSJBMjMiIHM9IjEzIi8+PGMgcj0iQjIzIiBzPSIxNyIgdD0icyI+PHY+MTQ8L3Y+PC9jPjxjIHI9IkMyMyIgcz0iMTciLz48YyByPSJEMjMiIHM9IjMxIi8+PGMgcj0iRTIzIiBzPSIyMSIvPjxjIHI9IkYyMyIgcz0iMjIiLz48YyByPSJHMjMiIHM9IjIwIi8+PGMgcj0iSDIzIiBzPSIxOSIvPjxjIHI9IkkyMyIgcz0iMTgiLz48YyByPSJKMjMiIHM9IjIxIi8+PGMgcj0iSzIzIiBzPSIyMiIvPjxjIHI9IkwyMyIgcz0iMTkiLz48YyByPSJNMjMiIHM9IjI4Ii8+PGMgcj0iTjIzIiBzPSIyOSIvPjxjIHI9Ik8yMyIgcz0iMTUiLz48L3Jvdz48cm93IHI9IjI0IiBzcGFucz0iMToxNSIgaHQ9IjI2LjI1IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4yIj48YyByPSJBMjQiIHM9IjciIHQ9InMiPjx2PjE5PC92PjwvYz48YyByPSJCMjQiIHM9IjQiIHQ9InMiPjx2PjM8L3Y+PC9jPjxjIHI9IkMyNCIgcz0iNDEiLz48YyByPSJEMjQiIHM9IjM3Ii8+PGMgcj0iRTI0IiBzPSIzNyIvPjxjIHI9IkYyNCIgcz0iMzciLz48YyByPSJHMjQiIHM9IjM4Ii8+PGMgcj0iSDI0IiBzPSIzNiIvPjxjIHI9IkkyNCIgcz0iMzciLz48YyByPSJKMjQiIHM9IjM3Ii8+PGMgcj0iSzI0IiBzPSIzNyIvPjxjIHI9IkwyNCIgcz0iMzgiLz48YyByPSJNMjQiIHM9IjI0Ii8+PGMgcj0iTjI0IiBzPSI0IiB0PSJzIj48dj4xMDwvdj48L2M+PGMgcj0iTzI0IiBzPSI2IiB0PSJzIj48dj4xMTwvdj48L2M+PC9yb3c+PHJvdyByPSIyNSIgc3BhbnM9IjE6MTUiIGh0PSIyNi4yNSIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMiI+PGMgcj0iQjI1IiBzPSI4IiB0PSJzIj48dj4xMjwvdj48L2M+PGMgcj0iQzI1IiBzPSI4IiB0PSJzIj48dj41PC92PjwvYz48YyByPSJEMjUiIHM9IjgiIHQ9InMiPjx2PjY8L3Y+PC9jPjxjIHI9IkUyNSIgcz0iOCIgdD0icyI+PHY+Nzwvdj48L2M+PGMgcj0iRjI1IiBzPSI4IiB0PSJzIj48dj44PC92PjwvYz48YyByPSJHMjUiIHM9IjkiIHQ9InMiPjx2Pjk8L3Y+PC9jPjxjIHI9IkgyNSIgcz0iMTQiIHQ9InMiPjx2PjU8L3Y+PC9jPjxjIHI9IkkyNSIgcz0iOCIgdD0icyI+PHY+Njwvdj48L2M+PGMgcj0iSjI1IiBzPSI4IiB0PSJzIj48dj43PC92PjwvYz48YyByPSJLMjUiIHM9IjgiIHQ9InMiPjx2Pjg8L3Y+PC9jPjxjIHI9IkwyNSIgcz0iMjUiIHQ9InMiPjx2Pjk8L3Y+PC9jPjxjIHI9Ik0yNSIgcz0iMjYiLz48YyByPSJOMjUiIHM9IjEyIi8+PGMgcj0iTzI1IiBzPSIxMiIvPjwvcm93Pjxyb3cgcj0iMjYiIHNwYW5zPSIxOjE1IiBodD0iMjYuMjUiIGN1c3RvbUhlaWdodD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjIiPjxjIHI9IkEyNiIgcz0iMTMiLz48YyByPSJCMjYiIHM9IjgiIHQ9InMiPjx2PjEzPC92PjwvYz48YyByPSJDMjYiIHM9IjgiLz48YyByPSJEMjYiIHM9IjgiLz48YyByPSJFMjYiIHM9IjgiLz48YyByPSJGMjYiIHM9IjgiLz48YyByPSJHMjYiIHM9IjkiLz48YyByPSJIMjYiIHM9IjEwIi8+PGMgcj0iSTI2IiBzPSI4Ii8+PGMgcj0iSjI2IiBzPSI4Ii8+PGMgcj0iSzI2IiBzPSI4Ii8+PGMgcj0iTDI2IiBzPSI5Ii8+PGMgcj0iTTI2IiBzPSIxMSIvPjxjIHI9Ik4yNiIgcz0iMTUiLz48YyByPSJPMjYiIHM9IjE1Ii8+PC9yb3c+PHJvdyByPSIyNyIgc3BhbnM9IjE6MTUiIGh0PSIyNi4yNSIgY3VzdG9tSGVpZ2h0PSIxIiB0aGlja0JvdD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjI1Ij48YyByPSJBMjciIHM9IjE2Ii8+PGMgcj0iQjI3IiBzPSIxNyIgdD0icyI+PHY+MTQ8L3Y+PC9jPjxjIHI9IkMyNyIgcz0iMTciLz48YyByPSJEMjciIHM9IjMxIi8+PGMgcj0iRTI3IiBzPSIyMSIvPjxjIHI9IkYyNyIgcz0iMTkiLz48YyByPSJHMjciIHM9IjIwIi8+PGMgcj0iSDI3IiBzPSIyNyIvPjxjIHI9IkkyNyIgcz0iMTgiLz48YyByPSJKMjciIHM9IjIxIi8+PGMgcj0iSzI3IiBzPSIyMiIvPjxjIHI9IkwyNyIgcz0iMzAiLz48YyByPSJNMjciIHM9IjExIi8+PGMgcj0iTjI3IiBzPSIxNSIvPjxjIHI9Ik8yNyIgcz0iMjkiLz48L3Jvdz48cm93IHI9IjI4IiBzcGFucz0iMToxNSIgaHQ9IjI2LjI1IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4yIj48YyByPSJBMjgiIHM9IjciIHQ9InMiPjx2PjIwPC92PjwvYz48YyByPSJCMjgiIHM9IjQiIHQ9InMiPjx2PjM8L3Y+PC9jPjxjIHI9IkMyOCIgcz0iNDEiLz48YyByPSJEMjgiIHM9IjM3Ii8+PGMgcj0iRTI4IiBzPSIzNyIvPjxjIHI9IkYyOCIgcz0iMzciLz48YyByPSJHMjgiIHM9IjM4Ii8+PGMgcj0iSDI4IiBzPSIzNiIvPjxjIHI9IkkyOCIgcz0iMzciLz48YyByPSJKMjgiIHM9IjM3Ii8+PGMgcj0iSzI4IiBzPSIzNyIvPjxjIHI9IkwyOCIgcz0iMzgiLz48YyByPSJNMjgiIHM9IjUiLz48YyByPSJOMjgiIHM9IjYiIHQ9InMiPjx2PjEwPC92PjwvYz48YyByPSJPMjgiIHM9IjQiIHQ9InMiPjx2PjExPC92PjwvYz48L3Jvdz48cm93IHI9IjI5IiBzcGFucz0iMToxNSIgaHQ9IjI2LjI1IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4yIj48YyByPSJCMjkiIHM9IjgiIHQ9InMiPjx2PjEyPC92PjwvYz48YyByPSJDMjkiIHM9IjgiIHQ9InMiPjx2PjU8L3Y+PC9jPjxjIHI9IkQyOSIgcz0iOCIgdD0icyI+PHY+Njwvdj48L2M+PGMgcj0iRTI5IiBzPSI4IiB0PSJzIj48dj43PC92PjwvYz48YyByPSJGMjkiIHM9IjgiIHQ9InMiPjx2Pjg8L3Y+PC9jPjxjIHI9IkcyOSIgcz0iOSIgdD0icyI+PHY+OTwvdj48L2M+PGMgcj0iSDI5IiBzPSIxMCIgdD0icyI+PHY+NTwvdj48L2M+PGMgcj0iSTI5IiBzPSI4IiB0PSJzIj48dj42PC92PjwvYz48YyByPSJKMjkiIHM9IjgiIHQ9InMiPjx2Pjc8L3Y+PC9jPjxjIHI9IksyOSIgcz0iOCIgdD0icyI+PHY+ODwvdj48L2M+PGMgcj0iTDI5IiBzPSIyNSIgdD0icyI+PHY+OTwvdj48L2M+PGMgcj0iTTI5IiBzPSIyNiIvPjxjIHI9Ik4yOSIgcz0iMTIiLz48YyByPSJPMjkiIHM9IjEyIi8+PC9yb3c+PHJvdyByPSIzMCIgc3BhbnM9IjE6MTUiIGh0PSIyNi4yNSIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMiI+PGMgcj0iQTMwIiBzPSIxMyIvPjxjIHI9IkIzMCIgcz0iOCIgdD0icyI+PHY+MTM8L3Y+PC9jPjxjIHI9IkMzMCIgcz0iOCIvPjxjIHI9IkQzMCIgcz0iOCIvPjxjIHI9IkUzMCIgcz0iOCIvPjxjIHI9IkYzMCIgcz0iOCIvPjxjIHI9IkczMCIgcz0iOSIvPjxjIHI9IkgzMCIgcz0iMTAiLz48YyByPSJJMzAiIHM9IjgiLz48YyByPSJKMzAiIHM9IjgiLz48YyByPSJLMzAiIHM9IjgiLz48YyByPSJMMzAiIHM9IjI1Ii8+PGMgcj0iTTMwIiBzPSIyNiIvPjxjIHI9Ik4zMCIgcz0iMTUiLz48YyByPSJPMzAiIHM9IjE1Ii8+PC9yb3c+PHJvdyByPSIzMSIgc3BhbnM9IjE6MTUiIGh0PSIyNi4yNSIgY3VzdG9tSGVpZ2h0PSIxIiB0aGlja0JvdD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjI1Ij48YyByPSJBMzEiIHM9IjEzIi8+PGMgcj0iQjMxIiBzPSIxNyIgdD0icyI+PHY+MTQ8L3Y+PC9jPjxjIHI9IkMzMSIgcz0iMTciLz48YyByPSJEMzEiIHM9IjMxIi8+PGMgcj0iRTMxIiBzPSIxNyIvPjxjIHI9IkYzMSIgcz0iMTkiLz48YyByPSJHMzEiIHM9IjIzIi8+PGMgcj0iSDMxIiBzPSIyNyIvPjxjIHI9IkkzMSIgcz0iMzEiLz48YyByPSJKMzEiIHM9IjE3Ii8+PGMgcj0iSzMxIiBzPSIyMiIvPjxjIHI9IkwzMSIgcz0iMTkiLz48YyByPSJNMzEiIHM9IjI4Ii8+PGMgcj0iTjMxIiBzPSIxNSIvPjxjIHI9Ik8zMSIgcz0iMjkiLz48L3Jvdz48cm93IHI9IjMyIiBzcGFucz0iMToxNSIgaHQ9IjI2LjI1IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4yIj48YyByPSJBMzIiIHM9IjMyIi8+PGMgcj0iRjMyIiBzPSIzMiIvPjxjIHI9IkgzMiIgcz0iMzIiLz48YyByPSJLMzIiIHM9IjMyIi8+PGMgcj0iTDMyIiBzPSIzMiIvPjxjIHI9Ik0zMiIgcz0iMzIiLz48YyByPSJOMzIiIHM9IjMzIi8+PC9yb3c+PC9zaGVldERhdGE+PG1lcmdlQ2VsbHMgY291bnQ9IjE2Ij48bWVyZ2VDZWxsIHJlZj0iSDE2OkwxNiIvPjxtZXJnZUNlbGwgcmVmPSJIMjA6TDIwIi8+PG1lcmdlQ2VsbCByZWY9IkgyNDpMMjQiLz48bWVyZ2VDZWxsIHJlZj0iSDI4OkwyOCIvPjxtZXJnZUNlbGwgcmVmPSJBMTpPMSIvPjxtZXJnZUNlbGwgcmVmPSJBMjpPMiIvPjxtZXJnZUNlbGwgcmVmPSJINDpMNCIvPjxtZXJnZUNlbGwgcmVmPSJIODpMOCIvPjxtZXJnZUNlbGwgcmVmPSJIMTI6TDEyIi8+PG1lcmdlQ2VsbCByZWY9IkM0Okc0Ii8+PG1lcmdlQ2VsbCByZWY9IkM4Okc4Ii8+PG1lcmdlQ2VsbCByZWY9IkMxMjpHMTIiLz48bWVyZ2VDZWxsIHJlZj0iQzE2OkcxNiIvPjxtZXJnZUNlbGwgcmVmPSJDMjA6RzIwIi8+PG1lcmdlQ2VsbCByZWY9IkMyNDpHMjQiLz48bWVyZ2VDZWxsIHJlZj0iQzI4OkcyOCIvPjwvbWVyZ2VDZWxscz48cGhvbmV0aWNQciBmb250SWQ9IjEiLz48cGFnZU1hcmdpbnMgbGVmdD0iMy45MzcwMDc4NzQwMTU3NDhFLTIiIHJpZ2h0PSIzLjkzNzAwNzg3NDAxNTc0OEUtMiIgdG9wPSIwLjE1NzQ4MDMxNDk2MDYyOTkyIiBib3R0b209IjAuMTU3NDgwMzE0OTYwNjI5OTIiIGhlYWRlcj0iMC4zMTQ5NjA2Mjk5MjEyNTk4NCIgZm9vdGVyPSIwLjMxNDk2MDYyOTkyMTI1OTg0Ii8+PHBhZ2VTZXR1cCBwYXBlclNpemU9IjI1OSIgc2NhbGU9IjEzMCIgb3JpZW50YXRpb249ImxhbmRzY2FwZSIgcjppZD0icklkMSIvPjwvd29ya3NoZWV0Pg=="],["xl/theme/theme1.xml","PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9InllcyI/Pg0KPGE6dGhlbWUgeG1sbnM6YT0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL2RyYXdpbmdtbC8yMDA2L21haW4iIG5hbWU9Ik9mZmljZSDjg4bjg7zjg54iPjxhOnRoZW1lRWxlbWVudHM+PGE6Y2xyU2NoZW1lIG5hbWU9Ik9mZmljZSI+PGE6ZGsxPjxhOnN5c0NsciB2YWw9IndpbmRvd1RleHQiIGxhc3RDbHI9IjAwMDAwMCIvPjwvYTpkazE+PGE6bHQxPjxhOnN5c0NsciB2YWw9IndpbmRvdyIgbGFzdENscj0iRkZGRkZGIi8+PC9hOmx0MT48YTpkazI+PGE6c3JnYkNsciB2YWw9IjQ0NTQ2QSIvPjwvYTpkazI+PGE6bHQyPjxhOnNyZ2JDbHIgdmFsPSJFN0U2RTYiLz48L2E6bHQyPjxhOmFjY2VudDE+PGE6c3JnYkNsciB2YWw9IjVCOUJENSIvPjwvYTphY2NlbnQxPjxhOmFjY2VudDI+PGE6c3JnYkNsciB2YWw9IkVEN0QzMSIvPjwvYTphY2NlbnQyPjxhOmFjY2VudDM+PGE6c3JnYkNsciB2YWw9IkE1QTVBNSIvPjwvYTphY2NlbnQzPjxhOmFjY2VudDQ+PGE6c3JnYkNsciB2YWw9IkZGQzAwMCIvPjwvYTphY2NlbnQ0PjxhOmFjY2VudDU+PGE6c3JnYkNsciB2YWw9IjQ0NzJDNCIvPjwvYTphY2NlbnQ1PjxhOmFjY2VudDY+PGE6c3JnYkNsciB2YWw9IjcwQUQ0NyIvPjwvYTphY2NlbnQ2PjxhOmhsaW5rPjxhOnNyZ2JDbHIgdmFsPSIwNTYzQzEiLz48L2E6aGxpbms+PGE6Zm9sSGxpbms+PGE6c3JnYkNsciB2YWw9Ijk1NEY3MiIvPjwvYTpmb2xIbGluaz48L2E6Y2xyU2NoZW1lPjxhOmZvbnRTY2hlbWUgbmFtZT0iT2ZmaWNlIj48YTptYWpvckZvbnQ+PGE6bGF0aW4gdHlwZWZhY2U9IkNhbGlicmkgTGlnaHQiIHBhbm9zZT0iMDIwRjAzMDIwMjAyMDQwMzAyMDQiLz48YTplYSB0eXBlZmFjZT0iIi8+PGE6Y3MgdHlwZWZhY2U9IiIvPjxhOmZvbnQgc2NyaXB0PSJKcGFuIiB0eXBlZmFjZT0i77yt77yzIO+8sOOCtOOCt+ODg+OCryIvPjxhOmZvbnQgc2NyaXB0PSJIYW5nIiB0eXBlZmFjZT0i66eR7J2AIOqzoOuUlSIvPjxhOmZvbnQgc2NyaXB0PSJIYW5zIiB0eXBlZmFjZT0i5a6L5L2TIi8+PGE6Zm9udCBzY3JpcHQ9IkhhbnQiIHR5cGVmYWNlPSLmlrDntLDmmI7pq5QiLz48YTpmb250IHNjcmlwdD0iQXJhYiIgdHlwZWZhY2U9IlRpbWVzIE5ldyBSb21hbiIvPjxhOmZvbnQgc2NyaXB0PSJIZWJyIiB0eXBlZmFjZT0iVGltZXMgTmV3IFJvbWFuIi8+PGE6Zm9udCBzY3JpcHQ9IlRoYWkiIHR5cGVmYWNlPSJUYWhvbWEiLz48YTpmb250IHNjcmlwdD0iRXRoaSIgdHlwZWZhY2U9Ik55YWxhIi8+PGE6Zm9udCBzY3JpcHQ9IkJlbmciIHR5cGVmYWNlPSJWcmluZGEiLz48YTpmb250IHNjcmlwdD0iR3VqciIgdHlwZWZhY2U9IlNocnV0aSIvPjxhOmZvbnQgc2NyaXB0PSJLaG1yIiB0eXBlZmFjZT0iTW9vbEJvcmFuIi8+PGE6Zm9udCBzY3JpcHQ9IktuZGEiIHR5cGVmYWNlPSJUdW5nYSIvPjxhOmZvbnQgc2NyaXB0PSJHdXJ1IiB0eXBlZmFjZT0iUmFhdmkiLz48YTpmb250IHNjcmlwdD0iQ2FucyIgdHlwZWZhY2U9IkV1cGhlbWlhIi8+PGE6Zm9udCBzY3JpcHQ9IkNoZXIiIHR5cGVmYWNlPSJQbGFudGFnZW5ldCBDaGVyb2tlZSIvPjxhOmZvbnQgc2NyaXB0PSJZaWlpIiB0eXBlZmFjZT0iTWljcm9zb2Z0IFlpIEJhaXRpIi8+PGE6Zm9udCBzY3JpcHQ9IlRpYnQiIHR5cGVmYWNlPSJNaWNyb3NvZnQgSGltYWxheWEiLz48YTpmb250IHNjcmlwdD0iVGhhYSIgdHlwZWZhY2U9Ik1WIEJvbGkiLz48YTpmb250IHNjcmlwdD0iRGV2YSIgdHlwZWZhY2U9Ik1hbmdhbCIvPjxhOmZvbnQgc2NyaXB0PSJUZWx1IiB0eXBlZmFjZT0iR2F1dGFtaSIvPjxhOmZvbnQgc2NyaXB0PSJUYW1sIiB0eXBlZmFjZT0iTGF0aGEiLz48YTpmb250IHNjcmlwdD0iU3lyYyIgdHlwZWZhY2U9IkVzdHJhbmdlbG8gRWRlc3NhIi8+PGE6Zm9udCBzY3JpcHQ9Ik9yeWEiIHR5cGVmYWNlPSJLYWxpbmdhIi8+PGE6Zm9udCBzY3JpcHQ9Ik1seW0iIHR5cGVmYWNlPSJLYXJ0aWthIi8+PGE6Zm9udCBzY3JpcHQ9Ikxhb28iIHR5cGVmYWNlPSJEb2tDaGFtcGEiLz48YTpmb250IHNjcmlwdD0iU2luaCIgdHlwZWZhY2U9Iklza29vbGEgUG90YSIvPjxhOmZvbnQgc2NyaXB0PSJNb25nIiB0eXBlZmFjZT0iTW9uZ29saWFuIEJhaXRpIi8+PGE6Zm9udCBzY3JpcHQ9IlZpZXQiIHR5cGVmYWNlPSJUaW1lcyBOZXcgUm9tYW4iLz48YTpmb250IHNjcmlwdD0iVWlnaCIgdHlwZWZhY2U9Ik1pY3Jvc29mdCBVaWdodXIiLz48YTpmb250IHNjcmlwdD0iR2VvciIgdHlwZWZhY2U9IlN5bGZhZW4iLz48L2E6bWFqb3JGb250PjxhOm1pbm9yRm9udD48YTpsYXRpbiB0eXBlZmFjZT0iQ2FsaWJyaSIgcGFub3NlPSIwMjBGMDUwMjAyMDIwNDAzMDIwNCIvPjxhOmVhIHR5cGVmYWNlPSIiLz48YTpjcyB0eXBlZmFjZT0iIi8+PGE6Zm9udCBzY3JpcHQ9IkpwYW4iIHR5cGVmYWNlPSLvvK3vvLMg77yw44K044K344OD44KvIi8+PGE6Zm9udCBzY3JpcHQ9IkhhbmciIHR5cGVmYWNlPSLrp5HsnYAg6rOg65SVIi8+PGE6Zm9udCBzY3JpcHQ9IkhhbnMiIHR5cGVmYWNlPSLlrovkvZMiLz48YTpmb250IHNjcmlwdD0iSGFudCIgdHlwZWZhY2U9IuaWsOe0sOaYjumrlCIvPjxhOmZvbnQgc2NyaXB0PSJBcmFiIiB0eXBlZmFjZT0iQXJpYWwiLz48YTpmb250IHNjcmlwdD0iSGViciIgdHlwZWZhY2U9IkFyaWFsIi8+PGE6Zm9udCBzY3JpcHQ9IlRoYWkiIHR5cGVmYWNlPSJUYWhvbWEiLz48YTpmb250IHNjcmlwdD0iRXRoaSIgdHlwZWZhY2U9Ik55YWxhIi8+PGE6Zm9udCBzY3JpcHQ9IkJlbmciIHR5cGVmYWNlPSJWcmluZGEiLz48YTpmb250IHNjcmlwdD0iR3VqciIgdHlwZWZhY2U9IlNocnV0aSIvPjxhOmZvbnQgc2NyaXB0PSJLaG1yIiB0eXBlZmFjZT0iRGF1blBlbmgiLz48YTpmb250IHNjcmlwdD0iS25kYSIgdHlwZWZhY2U9IlR1bmdhIi8+PGE6Zm9udCBzY3JpcHQ9Ikd1cnUiIHR5cGVmYWNlPSJSYWF2aSIvPjxhOmZvbnQgc2NyaXB0PSJDYW5zIiB0eXBlZmFjZT0iRXVwaGVtaWEiLz48YTpmb250IHNjcmlwdD0iQ2hlciIgdHlwZWZhY2U9IlBsYW50YWdlbmV0IENoZXJva2VlIi8+PGE6Zm9udCBzY3JpcHQ9IllpaWkiIHR5cGVmYWNlPSJNaWNyb3NvZnQgWWkgQmFpdGkiLz48YTpmb250IHNjcmlwdD0iVGlidCIgdHlwZWZhY2U9Ik1pY3Jvc29mdCBIaW1hbGF5YSIvPjxhOmZvbnQgc2NyaXB0PSJUaGFhIiB0eXBlZmFjZT0iTVYgQm9saSIvPjxhOmZvbnQgc2NyaXB0PSJEZXZhIiB0eXBlZmFjZT0iTWFuZ2FsIi8+PGE6Zm9udCBzY3JpcHQ9IlRlbHUiIHR5cGVmYWNlPSJHYXV0YW1pIi8+PGE6Zm9udCBzY3JpcHQ9IlRhbWwiIHR5cGVmYWNlPSJMYXRoYSIvPjxhOmZvbnQgc2NyaXB0PSJTeXJjIiB0eXBlZmFjZT0iRXN0cmFuZ2VsbyBFZGVzc2EiLz48YTpmb250IHNjcmlwdD0iT3J5YSIgdHlwZWZhY2U9IkthbGluZ2EiLz48YTpmb250IHNjcmlwdD0iTWx5bSIgdHlwZWZhY2U9IkthcnRpa2EiLz48YTpmb250IHNjcmlwdD0iTGFvbyIgdHlwZWZhY2U9IkRva0NoYW1wYSIvPjxhOmZvbnQgc2NyaXB0PSJTaW5oIiB0eXBlZmFjZT0iSXNrb29sYSBQb3RhIi8+PGE6Zm9udCBzY3JpcHQ9Ik1vbmciIHR5cGVmYWNlPSJNb25nb2xpYW4gQmFpdGkiLz48YTpmb250IHNjcmlwdD0iVmlldCIgdHlwZWZhY2U9IkFyaWFsIi8+PGE6Zm9udCBzY3JpcHQ9IlVpZ2giIHR5cGVmYWNlPSJNaWNyb3NvZnQgVWlnaHVyIi8+PGE6Zm9udCBzY3JpcHQ9Ikdlb3IiIHR5cGVmYWNlPSJTeWxmYWVuIi8+PC9hOm1pbm9yRm9udD48L2E6Zm9udFNjaGVtZT48YTpmbXRTY2hlbWUgbmFtZT0iT2ZmaWNlIj48YTpmaWxsU3R5bGVMc3Q+PGE6c29saWRGaWxsPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIi8+PC9hOnNvbGlkRmlsbD48YTpncmFkRmlsbCByb3RXaXRoU2hhcGU9IjEiPjxhOmdzTHN0PjxhOmdzIHBvcz0iMCI+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxhOmx1bU1vZCB2YWw9IjExMDAwMCIvPjxhOnNhdE1vZCB2YWw9IjEwNTAwMCIvPjxhOnRpbnQgdmFsPSI2NzAwMCIvPjwvYTpzY2hlbWVDbHI+PC9hOmdzPjxhOmdzIHBvcz0iNTAwMDAiPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIj48YTpsdW1Nb2QgdmFsPSIxMDUwMDAiLz48YTpzYXRNb2QgdmFsPSIxMDMwMDAiLz48YTp0aW50IHZhbD0iNzMwMDAiLz48L2E6c2NoZW1lQ2xyPjwvYTpncz48YTpncyBwb3M9IjEwMDAwMCI+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxhOmx1bU1vZCB2YWw9IjEwNTAwMCIvPjxhOnNhdE1vZCB2YWw9IjEwOTAwMCIvPjxhOnRpbnQgdmFsPSI4MTAwMCIvPjwvYTpzY2hlbWVDbHI+PC9hOmdzPjwvYTpnc0xzdD48YTpsaW4gYW5nPSI1NDAwMDAwIiBzY2FsZWQ9IjAiLz48L2E6Z3JhZEZpbGw+PGE6Z3JhZEZpbGwgcm90V2l0aFNoYXBlPSIxIj48YTpnc0xzdD48YTpncyBwb3M9IjAiPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIj48YTpzYXRNb2QgdmFsPSIxMDMwMDAiLz48YTpsdW1Nb2QgdmFsPSIxMDIwMDAiLz48YTp0aW50IHZhbD0iOTQwMDAiLz48L2E6c2NoZW1lQ2xyPjwvYTpncz48YTpncyBwb3M9IjUwMDAwIj48YTpzY2hlbWVDbHIgdmFsPSJwaENsciI+PGE6c2F0TW9kIHZhbD0iMTEwMDAwIi8+PGE6bHVtTW9kIHZhbD0iMTAwMDAwIi8+PGE6c2hhZGUgdmFsPSIxMDAwMDAiLz48L2E6c2NoZW1lQ2xyPjwvYTpncz48YTpncyBwb3M9IjEwMDAwMCI+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxhOmx1bU1vZCB2YWw9Ijk5MDAwIi8+PGE6c2F0TW9kIHZhbD0iMTIwMDAwIi8+PGE6c2hhZGUgdmFsPSI3ODAwMCIvPjwvYTpzY2hlbWVDbHI+PC9hOmdzPjwvYTpnc0xzdD48YTpsaW4gYW5nPSI1NDAwMDAwIiBzY2FsZWQ9IjAiLz48L2E6Z3JhZEZpbGw+PC9hOmZpbGxTdHlsZUxzdD48YTpsblN0eWxlTHN0PjxhOmxuIHc9IjYzNTAiIGNhcD0iZmxhdCIgY21wZD0ic25nIiBhbGduPSJjdHIiPjxhOnNvbGlkRmlsbD48YTpzY2hlbWVDbHIgdmFsPSJwaENsciIvPjwvYTpzb2xpZEZpbGw+PGE6cHJzdERhc2ggdmFsPSJzb2xpZCIvPjxhOm1pdGVyIGxpbT0iODAwMDAwIi8+PC9hOmxuPjxhOmxuIHc9IjEyNzAwIiBjYXA9ImZsYXQiIGNtcGQ9InNuZyIgYWxnbj0iY3RyIj48YTpzb2xpZEZpbGw+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiLz48L2E6c29saWRGaWxsPjxhOnByc3REYXNoIHZhbD0ic29saWQiLz48YTptaXRlciBsaW09IjgwMDAwMCIvPjwvYTpsbj48YTpsbiB3PSIxOTA1MCIgY2FwPSJmbGF0IiBjbXBkPSJzbmciIGFsZ249ImN0ciI+PGE6c29saWRGaWxsPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIi8+PC9hOnNvbGlkRmlsbD48YTpwcnN0RGFzaCB2YWw9InNvbGlkIi8+PGE6bWl0ZXIgbGltPSI4MDAwMDAiLz48L2E6bG4+PC9hOmxuU3R5bGVMc3Q+PGE6ZWZmZWN0U3R5bGVMc3Q+PGE6ZWZmZWN0U3R5bGU+PGE6ZWZmZWN0THN0Lz48L2E6ZWZmZWN0U3R5bGU+PGE6ZWZmZWN0U3R5bGU+PGE6ZWZmZWN0THN0Lz48L2E6ZWZmZWN0U3R5bGU+PGE6ZWZmZWN0U3R5bGU+PGE6ZWZmZWN0THN0PjxhOm91dGVyU2hkdyBibHVyUmFkPSI1NzE1MCIgZGlzdD0iMTkwNTAiIGRpcj0iNTQwMDAwMCIgYWxnbj0iY3RyIiByb3RXaXRoU2hhcGU9IjAiPjxhOnNyZ2JDbHIgdmFsPSIwMDAwMDAiPjxhOmFscGhhIHZhbD0iNjMwMDAiLz48L2E6c3JnYkNscj48L2E6b3V0ZXJTaGR3PjwvYTplZmZlY3RMc3Q+PC9hOmVmZmVjdFN0eWxlPjwvYTplZmZlY3RTdHlsZUxzdD48YTpiZ0ZpbGxTdHlsZUxzdD48YTpzb2xpZEZpbGw+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiLz48L2E6c29saWRGaWxsPjxhOnNvbGlkRmlsbD48YTpzY2hlbWVDbHIgdmFsPSJwaENsciI+PGE6dGludCB2YWw9Ijk1MDAwIi8+PGE6c2F0TW9kIHZhbD0iMTcwMDAwIi8+PC9hOnNjaGVtZUNscj48L2E6c29saWRGaWxsPjxhOmdyYWRGaWxsIHJvdFdpdGhTaGFwZT0iMSI+PGE6Z3NMc3Q+PGE6Z3MgcG9zPSIwIj48YTpzY2hlbWVDbHIgdmFsPSJwaENsciI+PGE6dGludCB2YWw9IjkzMDAwIi8+PGE6c2F0TW9kIHZhbD0iMTUwMDAwIi8+PGE6c2hhZGUgdmFsPSI5ODAwMCIvPjxhOmx1bU1vZCB2YWw9IjEwMjAwMCIvPjwvYTpzY2hlbWVDbHI+PC9hOmdzPjxhOmdzIHBvcz0iNTAwMDAiPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIj48YTp0aW50IHZhbD0iOTgwMDAiLz48YTpzYXRNb2QgdmFsPSIxMzAwMDAiLz48YTpzaGFkZSB2YWw9IjkwMDAwIi8+PGE6bHVtTW9kIHZhbD0iMTAzMDAwIi8+PC9hOnNjaGVtZUNscj48L2E6Z3M+PGE6Z3MgcG9zPSIxMDAwMDAiPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIj48YTpzaGFkZSB2YWw9IjYzMDAwIi8+PGE6c2F0TW9kIHZhbD0iMTIwMDAwIi8+PC9hOnNjaGVtZUNscj48L2E6Z3M+PC9hOmdzTHN0PjxhOmxpbiBhbmc9IjU0MDAwMDAiIHNjYWxlZD0iMCIvPjwvYTpncmFkRmlsbD48L2E6YmdGaWxsU3R5bGVMc3Q+PC9hOmZtdFNjaGVtZT48L2E6dGhlbWVFbGVtZW50cz48YTpvYmplY3REZWZhdWx0cy8+PGE6ZXh0cmFDbHJTY2hlbWVMc3QvPjxhOmV4dExzdD48YTpleHQgdXJpPSJ7MDVBNEMyNUMtMDg1RS00MzQwLTg1QTMtQTU1MzFFNTEwREIyfSI+PHRobTE1OnRoZW1lRmFtaWx5IHhtbG5zOnRobTE1PSJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL29mZmljZS90aGVtZW1sLzIwMTIvbWFpbiIgbmFtZT0iT2ZmaWNlIFRoZW1lIiBpZD0iezYyRjkzOUI2LTkzQUYtNERCOC05QzZCLUQ2QzdERkRDNTg5Rn0iIHZpZD0iezRBM0M0NkU4LTYxQ0MtNDYwMy1BNTg5LTc0MjJBNDdBOEU0QX0iLz48L2E6ZXh0PjwvYTpleHRMc3Q+PC9hOnRoZW1lPg=="],["xl/styles.xml","PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9InllcyI/Pg0KPHN0eWxlU2hlZXQgeG1sbnM9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9zcHJlYWRzaGVldG1sLzIwMDYvbWFpbiIgeG1sbnM6bWM9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9tYXJrdXAtY29tcGF0aWJpbGl0eS8yMDA2IiBtYzpJZ25vcmFibGU9IngxNGFjIHgxNnIyIHhyIiB4bWxuczp4MTRhYz0iaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS9vZmZpY2Uvc3ByZWFkc2hlZXRtbC8yMDA5LzkvYWMiIHhtbG5zOngxNnIyPSJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL29mZmljZS9zcHJlYWRzaGVldG1sLzIwMTUvMDIvbWFpbiIgeG1sbnM6eHI9Imh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vb2ZmaWNlL3NwcmVhZHNoZWV0bWwvMjAxNC9yZXZpc2lvbiI+PGZvbnRzIGNvdW50PSI2IiB4MTRhYzprbm93bkZvbnRzPSIxIj48Zm9udD48c3ogdmFsPSIxMSIvPjxjb2xvciB0aGVtZT0iMSIvPjxuYW1lIHZhbD0i77yt77yzIO+8sOOCtOOCt+ODg+OCryIvPjxmYW1pbHkgdmFsPSIyIi8+PGNoYXJzZXQgdmFsPSIxMjgiLz48c2NoZW1lIHZhbD0ibWlub3IiLz48L2ZvbnQ+PGZvbnQ+PHN6IHZhbD0iNiIvPjxuYW1lIHZhbD0i77yt77yzIO+8sOOCtOOCt+ODg+OCryIvPjxmYW1pbHkgdmFsPSIyIi8+PGNoYXJzZXQgdmFsPSIxMjgiLz48c2NoZW1lIHZhbD0ibWlub3IiLz48L2ZvbnQ+PGZvbnQ+PHN6IHZhbD0iMTQiLz48Y29sb3IgdGhlbWU9IjEiLz48bmFtZSB2YWw9Iu+8re+8syDvvLDjgrTjgrfjg4Pjgq8iLz48ZmFtaWx5IHZhbD0iMyIvPjxjaGFyc2V0IHZhbD0iMTI4Ii8+PHNjaGVtZSB2YWw9Im1pbm9yIi8+PC9mb250Pjxmb250PjxzeiB2YWw9IjE0Ii8+PGNvbG9yIHRoZW1lPSIxIi8+PG5hbWUgdmFsPSLvvK3vvLMg77yw44K044K344OD44KvIi8+PGZhbWlseSB2YWw9IjIiLz48Y2hhcnNldCB2YWw9IjEyOCIvPjxzY2hlbWUgdmFsPSJtaW5vciIvPjwvZm9udD48Zm9udD48c3ogdmFsPSIxNCIvPjxjb2xvciB0aGVtZT0iMSIvPjxuYW1lIHZhbD0iVUQg44OH44K444K/44OrIOaVmeenkeabuOS9kyBOUC1CIi8+PGZhbWlseSB2YWw9IjEiLz48Y2hhcnNldCB2YWw9IjEyOCIvPjwvZm9udD48Zm9udD48c3ogdmFsPSI2Ii8+PGNvbG9yIHRoZW1lPSIxIi8+PG5hbWUgdmFsPSJVRCDjg4fjgrjjgr/jg6sg5pWZ56eR5pu45L2TIE5QLUIiLz48ZmFtaWx5IHZhbD0iMSIvPjxjaGFyc2V0IHZhbD0iMTI4Ii8+PC9mb250PjwvZm9udHM+PGZpbGxzIGNvdW50PSIyIj48ZmlsbD48cGF0dGVybkZpbGwgcGF0dGVyblR5cGU9Im5vbmUiLz48L2ZpbGw+PGZpbGw+PHBhdHRlcm5GaWxsIHBhdHRlcm5UeXBlPSJncmF5MTI1Ii8+PC9maWxsPjwvZmlsbHM+PGJvcmRlcnMgY291bnQ9IjMzIj48Ym9yZGVyPjxsZWZ0Lz48cmlnaHQvPjx0b3AvPjxib3R0b20vPjxkaWFnb25hbC8+PC9ib3JkZXI+PGJvcmRlcj48bGVmdCBzdHlsZT0idGhpbiI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC9sZWZ0PjxyaWdodCBzdHlsZT0idGhpbiI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC9yaWdodD48dG9wIHN0eWxlPSJ0aGluIj48Y29sb3IgaW5kZXhlZD0iNjQiLz48L3RvcD48Ym90dG9tIHN0eWxlPSJ0aGluIj48Y29sb3IgaW5kZXhlZD0iNjQiLz48L2JvdHRvbT48ZGlhZ29uYWwvPjwvYm9yZGVyPjxib3JkZXI+PGxlZnQgc3R5bGU9InRoaW4iPjxjb2xvciBpbmRleGVkPSI2NCIvPjwvbGVmdD48cmlnaHQgc3R5bGU9InRoaW4iPjxjb2xvciBpbmRleGVkPSI2NCIvPjwvcmlnaHQ+PHRvcCBzdHlsZT0idGhpbiI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC90b3A+PGJvdHRvbS8+PGRpYWdvbmFsLz48L2JvcmRlcj48Ym9yZGVyPjxsZWZ0IHN0eWxlPSJ0aGluIj48Y29sb3IgaW5kZXhlZD0iNjQiLz48L2xlZnQ+PHJpZ2h0IHN0eWxlPSJ0aGluIj48Y29sb3IgaW5kZXhlZD0iNjQiLz48L3JpZ2h0Pjx0b3AvPjxib3R0b20gc3R5bGU9InRoaW4iPjxjb2xvciBpbmRleGVkPSI2NCIvPjwvYm90dG9tPjxkaWFnb25hbC8+PC9ib3JkZXI+PGJvcmRlcj48bGVmdCBzdHlsZT0idGhpbiI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC9sZWZ0PjxyaWdodCBzdHlsZT0idGhpbiI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC9yaWdodD48dG9wLz48Ym90dG9tLz48ZGlhZ29uYWwvPjwvYm9yZGVyPjxib3JkZXI+PGxlZnQgc3R5bGU9InRoaW4iPjxjb2xvciBpbmRleGVkPSI2NCIvPjwvbGVmdD48cmlnaHQvPjx0b3Agc3R5bGU9InRoaW4iPjxjb2xvciBpbmRleGVkPSI2NCIvPjwvdG9wPjxib3R0b20gc3R5bGU9InRoaW4iPjxjb2xvciBpbmRleGVkPSI2NCIvPjwvYm90dG9tPjxkaWFnb25hbC8+PC9ib3JkZXI+PGJvcmRlcj48bGVmdC8+PHJpZ2h0IHN0eWxlPSJ0aGluIj48Y29sb3IgaW5kZXhlZD0iNjQiLz48L3JpZ2h0Pjx0b3Agc3R5bGU9InRoaW4iPjxjb2xvciBpbmRleGVkPSI2NCIvPjwvdG9wPjxib3R0b20gc3R5bGU9InRoaW4iPjxjb2xvciBpbmRleGVkPSI2NCIvPjwvYm90dG9tPjxkaWFnb25hbC8+PC9ib3JkZXI+PGJvcmRlcj48bGVmdCBzdHlsZT0ibWVkaXVtIj48Y29sb3IgaW5kZXhlZD0iNjQiLz48L2xlZnQ+PHJpZ2h0IHN0eWxlPSJ0aGluIj48Y29sb3IgaW5kZXhlZD0iNjQiLz48L3JpZ2h0Pjx0b3Agc3R5bGU9InRoaW4iPjxjb2xvciBpbmRleGVkPSI2NCIvPjwvdG9wPjxib3R0b20gc3R5bGU9InRoaW4iPjxjb2xvciBpbmRleGVkPSI2NCIvPjwvYm90dG9tPjxkaWFnb25hbC8+PC9ib3JkZXI+PGJvcmRlcj48bGVmdCBzdHlsZT0idGhpbiI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC9sZWZ0PjxyaWdodCBzdHlsZT0ibWVkaXVtIj48Y29sb3IgaW5kZXhlZD0iNjQiLz48L3JpZ2h0Pjx0b3Agc3R5bGU9InRoaW4iPjxjb2xvciBpbmRleGVkPSI2NCIvPjwvdG9wPjxib3R0b20gc3R5bGU9InRoaW4iPjxjb2xvciBpbmRleGVkPSI2NCIvPjwvYm90dG9tPjxkaWFnb25hbC8+PC9ib3JkZXI+PGJvcmRlcj48bGVmdCBzdHlsZT0idGhpbiI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC9sZWZ0PjxyaWdodCBzdHlsZT0idGhpbiI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC9yaWdodD48dG9wLz48Ym90dG9tIHN0eWxlPSJtZWRpdW0iPjxjb2xvciBpbmRleGVkPSI2NCIvPjwvYm90dG9tPjxkaWFnb25hbC8+PC9ib3JkZXI+PGJvcmRlcj48bGVmdCBzdHlsZT0idGhpbiI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC9sZWZ0PjxyaWdodC8+PHRvcCBzdHlsZT0idGhpbiI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC90b3A+PGJvdHRvbSBzdHlsZT0ibWVkaXVtIj48Y29sb3IgaW5kZXhlZD0iNjQiLz48L2JvdHRvbT48ZGlhZ29uYWwvPjwvYm9yZGVyPjxib3JkZXI+PGxlZnQgc3R5bGU9InRoaW4iPjxjb2xvciBpbmRleGVkPSI2NCIvPjwvbGVmdD48cmlnaHQvPjx0b3Agc3R5bGU9Im1lZGl1bSI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC90b3A+PGJvdHRvbSBzdHlsZT0idGhpbiI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC9ib3R0b20+PGRpYWdvbmFsLz48L2JvcmRlcj48Ym9yZGVyPjxsZWZ0Lz48cmlnaHQgc3R5bGU9InRoaW4iPjxjb2xvciBpbmRleGVkPSI2NCIvPjwvcmlnaHQ+PHRvcCBzdHlsZT0idGhpbiI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC90b3A+PGJvdHRvbS8+PGRpYWdvbmFsLz48L2JvcmRlcj48Ym9yZGVyPjxsZWZ0Lz48cmlnaHQvPjx0b3Agc3R5bGU9Im1lZGl1bSI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC90b3A+PGJvdHRvbSBzdHlsZT0idGhpbiI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC9ib3R0b20+PGRpYWdvbmFsLz48L2JvcmRlcj48Ym9yZGVyPjxsZWZ0Lz48cmlnaHQvPjx0b3Agc3R5bGU9InRoaW4iPjxjb2xvciBpbmRleGVkPSI2NCIvPjwvdG9wPjxib3R0b20vPjxkaWFnb25hbC8+PC9ib3JkZXI+PGJvcmRlcj48bGVmdC8+PHJpZ2h0IHN0eWxlPSJtZWRpdW0iPjxjb2xvciBpbmRleGVkPSI2NCIvPjwvcmlnaHQ+PHRvcCBzdHlsZT0ibWVkaXVtIj48Y29sb3IgaW5kZXhlZD0iNjQiLz48L3RvcD48Ym90dG9tIHN0eWxlPSJ0aGluIj48Y29sb3IgaW5kZXhlZD0iNjQiLz48L2JvdHRvbT48ZGlhZ29uYWwvPjwvYm9yZGVyPjxib3JkZXI+PGxlZnQvPjxyaWdodCBzdHlsZT0ibWVkaXVtIj48Y29sb3IgaW5kZXhlZD0iNjQiLz48L3JpZ2h0Pjx0b3Agc3R5bGU9InRoaW4iPjxjb2xvciBpbmRleGVkPSI2NCIvPjwvdG9wPjxib3R0b20vPjxkaWFnb25hbC8+PC9ib3JkZXI+PGJvcmRlcj48bGVmdCBzdHlsZT0idGhpbiI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC9sZWZ0PjxyaWdodC8+PHRvcCBzdHlsZT0idGhpbiI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC90b3A+PGJvdHRvbS8+PGRpYWdvbmFsLz48L2JvcmRlcj48Ym9yZGVyPjxsZWZ0IHN0eWxlPSJtZWRpdW0iPjxjb2xvciBpbmRleGVkPSI2NCIvPjwvbGVmdD48cmlnaHQvPjx0b3Agc3R5bGU9Im1lZGl1bSI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC90b3A+PGJvdHRvbSBzdHlsZT0idGhpbiI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC9ib3R0b20+PGRpYWdvbmFsLz48L2JvcmRlcj48Ym9yZGVyPjxsZWZ0IHN0eWxlPSJ0aGluIj48Y29sb3IgaW5kZXhlZD0iNjQiLz48L2xlZnQ+PHJpZ2h0IHN0eWxlPSJ0aGluIj48Y29sb3IgaW5kZXhlZD0iNjQiLz48L3JpZ2h0Pjx0b3Agc3R5bGU9Im1lZGl1bSI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC90b3A+PGJvdHRvbSBzdHlsZT0idGhpbiI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC9ib3R0b20+PGRpYWdvbmFsLz48L2JvcmRlcj48Ym9yZGVyPjxsZWZ0Lz48cmlnaHQvPjx0b3Agc3R5bGU9InRoaW4iPjxjb2xvciBpbmRleGVkPSI2NCIvPjwvdG9wPjxib3R0b20gc3R5bGU9Im1lZGl1bSI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC9ib3R0b20+PGRpYWdvbmFsLz48L2JvcmRlcj48Ym9yZGVyPjxsZWZ0Lz48cmlnaHQgc3R5bGU9InRoaW4iPjxjb2xvciBpbmRleGVkPSI2NCIvPjwvcmlnaHQ+PHRvcCBzdHlsZT0idGhpbiI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC90b3A+PGJvdHRvbSBzdHlsZT0ibWVkaXVtIj48Y29sb3IgaW5kZXhlZD0iNjQiLz48L2JvdHRvbT48ZGlhZ29uYWwvPjwvYm9yZGVyPjxib3JkZXI+PGxlZnQgc3R5bGU9Im1lZGl1bSI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC9sZWZ0PjxyaWdodC8+PHRvcCBzdHlsZT0idGhpbiI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC90b3A+PGJvdHRvbS8+PGRpYWdvbmFsLz48L2JvcmRlcj48Ym9yZGVyPjxsZWZ0Lz48cmlnaHQvPjx0b3Agc3R5bGU9Im1lZGl1bSI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC90b3A+PGJvdHRvbS8+PGRpYWdvbmFsLz48L2JvcmRlcj48Ym9yZGVyPjxsZWZ0Lz48cmlnaHQgc3R5bGU9Im1lZGl1bSI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC9yaWdodD48dG9wIHN0eWxlPSJ0aGluIj48Y29sb3IgaW5kZXhlZD0iNjQiLz48L3RvcD48Ym90dG9tIHN0eWxlPSJtZWRpdW0iPjxjb2xvciBpbmRleGVkPSI2NCIvPjwvYm90dG9tPjxkaWFnb25hbC8+PC9ib3JkZXI+PGJvcmRlcj48bGVmdC8+PHJpZ2h0Lz48dG9wLz48Ym90dG9tIHN0eWxlPSJtZWRpdW0iPjxjb2xvciBpbmRleGVkPSI2NCIvPjwvYm90dG9tPjxkaWFnb25hbC8+PC9ib3JkZXI+PGJvcmRlcj48bGVmdCBzdHlsZT0ibWVkaXVtIj48Y29sb3IgaW5kZXhlZD0iNjQiLz48L2xlZnQ+PHJpZ2h0IHN0eWxlPSJ0aGluIj48Y29sb3IgaW5kZXhlZD0iNjQiLz48L3JpZ2h0Pjx0b3Agc3R5bGU9InRoaW4iPjxjb2xvciBpbmRleGVkPSI2NCIvPjwvdG9wPjxib3R0b20vPjxkaWFnb25hbC8+PC9ib3JkZXI+PGJvcmRlcj48bGVmdC8+PHJpZ2h0IHN0eWxlPSJ0aGluIj48Y29sb3IgaW5kZXhlZD0iNjQiLz48L3JpZ2h0Pjx0b3AvPjxib3R0b20vPjxkaWFnb25hbC8+PC9ib3JkZXI+PGJvcmRlcj48bGVmdC8+PHJpZ2h0IHN0eWxlPSJ0aGluIj48Y29sb3IgaW5kZXhlZD0iNjQiLz48L3JpZ2h0Pjx0b3Agc3R5bGU9Im1lZGl1bSI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC90b3A+PGJvdHRvbS8+PGRpYWdvbmFsLz48L2JvcmRlcj48Ym9yZGVyPjxsZWZ0IHN0eWxlPSJtZWRpdW0iPjxjb2xvciBpbmRleGVkPSI2NCIvPjwvbGVmdD48cmlnaHQgc3R5bGU9InRoaW4iPjxjb2xvciBpbmRleGVkPSI2NCIvPjwvcmlnaHQ+PHRvcCBzdHlsZT0ibWVkaXVtIj48Y29sb3IgaW5kZXhlZD0iNjQiLz48L3RvcD48Ym90dG9tLz48ZGlhZ29uYWwvPjwvYm9yZGVyPjxib3JkZXI+PGxlZnQgc3R5bGU9Im1lZGl1bSI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC9sZWZ0PjxyaWdodCBzdHlsZT0idGhpbiI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC9yaWdodD48dG9wLz48Ym90dG9tLz48ZGlhZ29uYWwvPjwvYm9yZGVyPjxib3JkZXI+PGxlZnQgc3R5bGU9Im1lZGl1bSI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC9sZWZ0PjxyaWdodCBzdHlsZT0idGhpbiI+PGNvbG9yIGluZGV4ZWQ9IjY0Ii8+PC9yaWdodD48dG9wLz48Ym90dG9tIHN0eWxlPSJtZWRpdW0iPjxjb2xvciBpbmRleGVkPSI2NCIvPjwvYm90dG9tPjxkaWFnb25hbC8+PC9ib3JkZXI+PGJvcmRlcj48bGVmdC8+PHJpZ2h0IHN0eWxlPSJtZWRpdW0iPjxjb2xvciBpbmRleGVkPSI2NCIvPjwvcmlnaHQ+PHRvcC8+PGJvdHRvbSBzdHlsZT0ibWVkaXVtIj48Y29sb3IgaW5kZXhlZD0iNjQiLz48L2JvdHRvbT48ZGlhZ29uYWwvPjwvYm9yZGVyPjwvYm9yZGVycz48Y2VsbFN0eWxlWGZzIGNvdW50PSIxIj48eGYgbnVtRm10SWQ9IjAiIGZvbnRJZD0iMCIgZmlsbElkPSIwIiBib3JkZXJJZD0iMCI+PGFsaWdubWVudCB2ZXJ0aWNhbD0iY2VudGVyIi8+PC94Zj48L2NlbGxTdHlsZVhmcz48Y2VsbFhmcyBjb3VudD0iNDIiPjx4ZiBudW1GbXRJZD0iMCIgZm9udElkPSIwIiBmaWxsSWQ9IjAiIGJvcmRlcklkPSIwIiB4ZklkPSIwIj48YWxpZ25tZW50IHZlcnRpY2FsPSJjZW50ZXIiLz48L3hmPjx4ZiBudW1GbXRJZD0iMCIgZm9udElkPSIzIiBmaWxsSWQ9IjAiIGJvcmRlcklkPSIwIiB4ZklkPSIwIiBhcHBseUZvbnQ9IjEiPjxhbGlnbm1lbnQgdmVydGljYWw9ImNlbnRlciIvPjwveGY+PHhmIG51bUZtdElkPSIwIiBmb250SWQ9IjQiIGZpbGxJZD0iMCIgYm9yZGVySWQ9IjI1IiB4ZklkPSIwIiBhcHBseUZvbnQ9IjEiIGFwcGx5Qm9yZGVyPSIxIiBhcHBseUFsaWdubWVudD0iMSI+PGFsaWdubWVudCBob3Jpem9udGFsPSJjZW50ZXIiIHZlcnRpY2FsPSJjZW50ZXIiLz48L3hmPjx4ZiBudW1GbXRJZD0iMCIgZm9udElkPSI0IiBmaWxsSWQ9IjAiIGJvcmRlcklkPSIwIiB4ZklkPSIwIiBhcHBseUZvbnQ9IjEiIGFwcGx5QWxpZ25tZW50PSIxIj48YWxpZ25tZW50IGhvcml6b250YWw9ImNlbnRlciIgdmVydGljYWw9ImNlbnRlciIvPjwveGY+PHhmIG51bUZtdElkPSIwIiBmb250SWQ9IjQiIGZpbGxJZD0iMCIgYm9yZGVySWQ9IjMiIHhmSWQ9IjAiIGFwcGx5Rm9udD0iMSIgYXBwbHlCb3JkZXI9IjEiIGFwcGx5QWxpZ25tZW50PSIxIj48YWxpZ25tZW50IGhvcml6b250YWw9ImNlbnRlciIgdmVydGljYWw9ImNlbnRlciIvPjwveGY+PHhmIG51bUZtdElkPSIwIiBmb250SWQ9IjQiIGZpbGxJZD0iMCIgYm9yZGVySWQ9IjI4IiB4ZklkPSIwIiBhcHBseUZvbnQ9IjEiIGFwcGx5Qm9yZGVyPSIxIj48YWxpZ25tZW50IHZlcnRpY2FsPSJjZW50ZXIiLz48L3hmPjx4ZiBudW1GbXRJZD0iMCIgZm9udElkPSI0IiBmaWxsSWQ9IjAiIGJvcmRlcklkPSIxOSIgeGZJZD0iMCIgYXBwbHlGb250PSIxIiBhcHBseUJvcmRlcj0iMSIgYXBwbHlBbGlnbm1lbnQ9IjEiPjxhbGlnbm1lbnQgaG9yaXpvbnRhbD0iY2VudGVyIiB2ZXJ0aWNhbD0iY2VudGVyIi8+PC94Zj48eGYgbnVtRm10SWQ9IjAiIGZvbnRJZD0iNCIgZmlsbElkPSIwIiBib3JkZXJJZD0iMjYiIHhmSWQ9IjAiIGFwcGx5Rm9udD0iMSIgYXBwbHlCb3JkZXI9IjEiIGFwcGx5QWxpZ25tZW50PSIxIj48YWxpZ25tZW50IGhvcml6b250YWw9ImNlbnRlciIgdmVydGljYWw9ImNlbnRlciIvPjwveGY+PHhmIG51bUZtdElkPSIwIiBmb250SWQ9IjQiIGZpbGxJZD0iMCIgYm9yZGVySWQ9IjEiIHhmSWQ9IjAiIGFwcGx5Rm9udD0iMSIgYXBwbHlCb3JkZXI9IjEiPjxhbGlnbm1lbnQgdmVydGljYWw9ImNlbnRlciIvPjwveGY+PHhmIG51bUZtdElkPSIwIiBmb250SWQ9IjQiIGZpbGxJZD0iMCIgYm9yZGVySWQ9IjgiIHhmSWQ9IjAiIGFwcGx5Rm9udD0iMSIgYXBwbHlCb3JkZXI9IjEiPjxhbGlnbm1lbnQgdmVydGljYWw9ImNlbnRlciIvPjwveGY+PHhmIG51bUZtdElkPSIwIiBmb250SWQ9IjQiIGZpbGxJZD0iMCIgYm9yZGVySWQ9IjciIHhmSWQ9IjAiIGFwcGx5Rm9udD0iMSIgYXBwbHlCb3JkZXI9IjEiPjxhbGlnbm1lbnQgdmVydGljYWw9ImNlbnRlciIvPjwveGY+PHhmIG51bUZtdElkPSIwIiBmb250SWQ9IjQiIGZpbGxJZD0iMCIgYm9yZGVySWQ9IjI3IiB4ZklkPSIwIiBhcHBseUZvbnQ9IjEiIGFwcGx5Qm9yZGVyPSIxIj48YWxpZ25tZW50IHZlcnRpY2FsPSJjZW50ZXIiLz48L3hmPjx4ZiBudW1GbXRJZD0iMCIgZm9udElkPSI0IiBmaWxsSWQ9IjAiIGJvcmRlcklkPSIyIiB4ZklkPSIwIiBhcHBseUZvbnQ9IjEiIGFwcGx5Qm9yZGVyPSIxIiBhcHBseUFsaWdubWVudD0iMSI+PGFsaWdubWVudCBob3Jpem9udGFsPSJjZW50ZXIiIHZlcnRpY2FsPSJjZW50ZXIiLz48L3hmPjx4ZiBudW1GbXRJZD0iMCIgZm9udElkPSI0IiBmaWxsSWQ9IjAiIGJvcmRlcklkPSI0IiB4ZklkPSIwIiBhcHBseUZvbnQ9IjEiIGFwcGx5Qm9yZGVyPSIxIj48YWxpZ25tZW50IHZlcnRpY2FsPSJjZW50ZXIiLz48L3hmPjx4ZiBudW1GbXRJZD0iMCIgZm9udElkPSI0IiBmaWxsSWQ9IjAiIGJvcmRlcklkPSI2IiB4ZklkPSIwIiBhcHBseUZvbnQ9IjEiIGFwcGx5Qm9yZGVyPSIxIj48YWxpZ25tZW50IHZlcnRpY2FsPSJjZW50ZXIiLz48L3hmPjx4ZiBudW1GbXRJZD0iMCIgZm9udElkPSI0IiBmaWxsSWQ9IjAiIGJvcmRlcklkPSI0IiB4ZklkPSIwIiBhcHBseUZvbnQ9IjEiIGFwcGx5Qm9yZGVyPSIxIiBhcHBseUFsaWdubWVudD0iMSI+PGFsaWdubWVudCBob3Jpem9udGFsPSJjZW50ZXIiIHZlcnRpY2FsPSJjZW50ZXIiLz48L3hmPjx4ZiBudW1GbXRJZD0iMCIgZm9udElkPSI0IiBmaWxsSWQ9IjAiIGJvcmRlcklkPSI5IiB4ZklkPSIwIiBhcHBseUZvbnQ9IjEiIGFwcGx5Qm9yZGVyPSIxIj48YWxpZ25tZW50IHZlcnRpY2FsPSJjZW50ZXIiLz48L3hmPjx4ZiBudW1GbXRJZD0iMCIgZm9udElkPSI0IiBmaWxsSWQ9IjAiIGJvcmRlcklkPSIxMCIgeGZJZD0iMCIgYXBwbHlGb250PSIxIiBhcHBseUJvcmRlcj0iMSI+PGFsaWdubWVudCB2ZXJ0aWNhbD0iY2VudGVyIi8+PC94Zj48eGYgbnVtRm10SWQ9IjAiIGZvbnRJZD0iNCIgZmlsbElkPSIwIiBib3JkZXJJZD0iMTIiIHhmSWQ9IjAiIGFwcGx5Rm9udD0iMSIgYXBwbHlCb3JkZXI9IjEiPjxhbGlnbm1lbnQgdmVydGljYWw9ImNlbnRlciIvPjwveGY+PHhmIG51bUZtdElkPSIwIiBmb250SWQ9IjQiIGZpbGxJZD0iMCIgYm9yZGVySWQ9IjE0IiB4ZklkPSIwIiBhcHBseUZvbnQ9IjEiIGFwcGx5Qm9yZGVyPSIxIj48YWxpZ25tZW50IHZlcnRpY2FsPSJjZW50ZXIiLz48L3hmPjx4ZiBudW1GbXRJZD0iMCIgZm9udElkPSI0IiBmaWxsSWQ9IjAiIGJvcmRlcklkPSIxNiIgeGZJZD0iMCIgYXBwbHlGb250PSIxIiBhcHBseUJvcmRlcj0iMSI+PGFsaWdubWVudCB2ZXJ0aWNhbD0iY2VudGVyIi8+PC94Zj48eGYgbnVtRm10SWQ9IjAiIGZvbnRJZD0iNCIgZmlsbElkPSIwIiBib3JkZXJJZD0iMTciIHhmSWQ9IjAiIGFwcGx5Rm9udD0iMSIgYXBwbHlCb3JkZXI9IjEiPjxhbGlnbm1lbnQgdmVydGljYWw9ImNlbnRlciIvPjwveGY+PHhmIG51bUZtdElkPSIwIiBmb250SWQ9IjQiIGZpbGxJZD0iMCIgYm9yZGVySWQ9IjIwIiB4ZklkPSIwIiBhcHBseUZvbnQ9IjEiIGFwcGx5Qm9yZGVyPSIxIj48YWxpZ25tZW50IHZlcnRpY2FsPSJjZW50ZXIiLz48L3hmPjx4ZiBudW1GbXRJZD0iMCIgZm9udElkPSI0IiBmaWxsSWQ9IjAiIGJvcmRlcklkPSIyNCIgeGZJZD0iMCIgYXBwbHlGb250PSIxIiBhcHBseUJvcmRlcj0iMSI+PGFsaWdubWVudCB2ZXJ0aWNhbD0iY2VudGVyIi8+PC94Zj48eGYgbnVtRm10SWQ9IjAiIGZvbnRJZD0iNCIgZmlsbElkPSIwIiBib3JkZXJJZD0iMjkiIHhmSWQ9IjAiIGFwcGx5Rm9udD0iMSIgYXBwbHlCb3JkZXI9IjEiPjxhbGlnbm1lbnQgdmVydGljYWw9ImNlbnRlciIvPjwveGY+PHhmIG51bUZtdElkPSIwIiBmb250SWQ9IjQiIGZpbGxJZD0iMCIgYm9yZGVySWQ9IjUiIHhmSWQ9IjAiIGFwcGx5Rm9udD0iMSIgYXBwbHlCb3JkZXI9IjEiPjxhbGlnbm1lbnQgdmVydGljYWw9ImNlbnRlciIvPjwveGY+PHhmIG51bUZtdElkPSIwIiBmb250SWQ9IjQiIGZpbGxJZD0iMCIgYm9yZGVySWQ9IjMwIiB4ZklkPSIwIiBhcHBseUZvbnQ9IjEiIGFwcGx5Qm9yZGVyPSIxIj48YWxpZ25tZW50IHZlcnRpY2FsPSJjZW50ZXIiLz48L3hmPjx4ZiBudW1GbXRJZD0iMCIgZm9udElkPSI0IiBmaWxsSWQ9IjAiIGJvcmRlcklkPSIyMiIgeGZJZD0iMCIgYXBwbHlGb250PSIxIiBhcHBseUJvcmRlcj0iMSI+PGFsaWdubWVudCB2ZXJ0aWNhbD0iY2VudGVyIi8+PC94Zj48eGYgbnVtRm10SWQ9IjAiIGZvbnRJZD0iNCIgZmlsbElkPSIwIiBib3JkZXJJZD0iMzEiIHhmSWQ9IjAiIGFwcGx5Rm9udD0iMSIgYXBwbHlCb3JkZXI9IjEiPjxhbGlnbm1lbnQgdmVydGljYWw9ImNlbnRlciIvPjwveGY+PHhmIG51bUZtdElkPSIwIiBmb250SWQ9IjQiIGZpbGxJZD0iMCIgYm9yZGVySWQ9IjkiIHhmSWQ9IjAiIGFwcGx5Rm9udD0iMSIgYXBwbHlCb3JkZXI9IjEiIGFwcGx5QWxpZ25tZW50PSIxIj48YWxpZ25tZW50IGhvcml6b250YWw9ImNlbnRlciIgdmVydGljYWw9ImNlbnRlciIvPjwveGY+PHhmIG51bUZtdElkPSIwIiBmb250SWQ9IjQiIGZpbGxJZD0iMCIgYm9yZGVySWQ9IjMyIiB4ZklkPSIwIiBhcHBseUZvbnQ9IjEiIGFwcGx5Qm9yZGVyPSIxIj48YWxpZ25tZW50IHZlcnRpY2FsPSJjZW50ZXIiLz48L3hmPjx4ZiBudW1GbXRJZD0iMCIgZm9udElkPSI0IiBmaWxsSWQ9IjAiIGJvcmRlcklkPSIyMSIgeGZJZD0iMCIgYXBwbHlGb250PSIxIiBhcHBseUJvcmRlcj0iMSI+PGFsaWdubWVudCB2ZXJ0aWNhbD0iY2VudGVyIi8+PC94Zj48eGYgbnVtRm10SWQ9IjAiIGZvbnRJZD0iMyIgZmlsbElkPSIwIiBib3JkZXJJZD0iMjMiIHhmSWQ9IjAiIGFwcGx5Rm9udD0iMSIgYXBwbHlCb3JkZXI9IjEiPjxhbGlnbm1lbnQgdmVydGljYWw9ImNlbnRlciIvPjwveGY+PHhmIG51bUZtdElkPSIwIiBmb250SWQ9IjMiIGZpbGxJZD0iMCIgYm9yZGVySWQ9IjIzIiB4ZklkPSIwIiBhcHBseUZvbnQ9IjEiIGFwcGx5Qm9yZGVyPSIxIiBhcHBseUFsaWdubWVudD0iMSI+PGFsaWdubWVudCBob3Jpem9udGFsPSJjZW50ZXIiIHZlcnRpY2FsPSJjZW50ZXIiLz48L3hmPjx4ZiBudW1GbXRJZD0iMCIgZm9udElkPSIzIiBmaWxsSWQ9IjAiIGJvcmRlcklkPSIwIiB4ZklkPSIwIiBhcHBseUZvbnQ9IjEiIGFwcGx5QWxpZ25tZW50PSIxIj48YWxpZ25tZW50IGhvcml6b250YWw9ImNlbnRlciIgdmVydGljYWw9ImNlbnRlciIvPjwveGY+PHhmIG51bUZtdElkPSIwIiBmb250SWQ9IjUiIGZpbGxJZD0iMCIgYm9yZGVySWQ9IjI3IiB4ZklkPSIwIiBhcHBseUZvbnQ9IjEiIGFwcGx5Qm9yZGVyPSIxIiBhcHBseUFsaWdubWVudD0iMSI+PGFsaWdubWVudCB2ZXJ0aWNhbD0idG9wIi8+PC94Zj48eGYgbnVtRm10SWQ9IjAiIGZvbnRJZD0iNCIgZmlsbElkPSIwIiBib3JkZXJJZD0iMTgiIHhmSWQ9IjAiIGFwcGx5Rm9udD0iMSIgYXBwbHlCb3JkZXI9IjEiIGFwcGx5QWxpZ25tZW50PSIxIj48YWxpZ25tZW50IGhvcml6b250YWw9ImNlbnRlciIgdmVydGljYWw9ImNlbnRlciIvPjwveGY+PHhmIG51bUZtdElkPSIwIiBmb250SWQ9IjQiIGZpbGxJZD0iMCIgYm9yZGVySWQ9IjEzIiB4ZklkPSIwIiBhcHBseUZvbnQ9IjEiIGFwcGx5Qm9yZGVyPSIxIiBhcHBseUFsaWdubWVudD0iMSI+PGFsaWdubWVudCBob3Jpem9udGFsPSJjZW50ZXIiIHZlcnRpY2FsPSJjZW50ZXIiLz48L3hmPjx4ZiBudW1GbXRJZD0iMCIgZm9udElkPSI0IiBmaWxsSWQ9IjAiIGJvcmRlcklkPSIxNSIgeGZJZD0iMCIgYXBwbHlGb250PSIxIiBhcHBseUJvcmRlcj0iMSIgYXBwbHlBbGlnbm1lbnQ9IjEiPjxhbGlnbm1lbnQgaG9yaXpvbnRhbD0iY2VudGVyIiB2ZXJ0aWNhbD0iY2VudGVyIi8+PC94Zj48eGYgbnVtRm10SWQ9IjAiIGZvbnRJZD0iMiIgZmlsbElkPSIwIiBib3JkZXJJZD0iMCIgeGZJZD0iMCIgYXBwbHlGb250PSIxIiBhcHBseUFsaWdubWVudD0iMSI+PGFsaWdubWVudCBob3Jpem9udGFsPSJjZW50ZXIiIHZlcnRpY2FsPSJjZW50ZXIiLz48L3hmPjx4ZiBudW1GbXRJZD0iMCIgZm9udElkPSI0IiBmaWxsSWQ9IjAiIGJvcmRlcklkPSIwIiB4ZklkPSIwIiBhcHBseUZvbnQ9IjEiIGFwcGx5QWxpZ25tZW50PSIxIj48YWxpZ25tZW50IGhvcml6b250YWw9ImxlZnQiIHZlcnRpY2FsPSJjZW50ZXIiLz48L3hmPjx4ZiBudW1GbXRJZD0iMCIgZm9udElkPSI0IiBmaWxsSWQ9IjAiIGJvcmRlcklkPSIxMSIgeGZJZD0iMCIgYXBwbHlGb250PSIxIiBhcHBseUJvcmRlcj0iMSIgYXBwbHlBbGlnbm1lbnQ9IjEiPjxhbGlnbm1lbnQgaG9yaXpvbnRhbD0iY2VudGVyIiB2ZXJ0aWNhbD0iY2VudGVyIi8+PC94Zj48L2NlbGxYZnM+PGNlbGxTdHlsZXMgY291bnQ9IjEiPjxjZWxsU3R5bGUgbmFtZT0i5qiZ5rqWIiB4ZklkPSIwIiBidWlsdGluSWQ9IjAiLz48L2NlbGxTdHlsZXM+PGR4ZnMgY291bnQ9IjAiLz48dGFibGVTdHlsZXMgY291bnQ9IjAiIGRlZmF1bHRUYWJsZVN0eWxlPSJUYWJsZVN0eWxlTWVkaXVtMiIgZGVmYXVsdFBpdm90U3R5bGU9IlBpdm90U3R5bGVMaWdodDE2Ii8+PGV4dExzdD48ZXh0IHVyaT0ie0VCNzlERUYyLTgwQjgtNDNlNS05NUJELTU0Q0JEREY5MDIwQ30iIHhtbG5zOngxND0iaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS9vZmZpY2Uvc3ByZWFkc2hlZXRtbC8yMDA5LzkvbWFpbiI+PHgxNDpzbGljZXJTdHlsZXMgZGVmYXVsdFNsaWNlclN0eWxlPSJTbGljZXJTdHlsZUxpZ2h0MSIvPjwvZXh0PjxleHQgdXJpPSJ7OTI2MEE1MTAtRjMwMS00NmE4LTg2MzUtRjUxMkQ2NEJFNUY1fSIgeG1sbnM6eDE1PSJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL29mZmljZS9zcHJlYWRzaGVldG1sLzIwMTAvMTEvbWFpbiI+PHgxNTp0aW1lbGluZVN0eWxlcyBkZWZhdWx0VGltZWxpbmVTdHlsZT0iVGltZVNsaWNlclN0eWxlTGlnaHQxIi8+PC9leHQ+PC9leHRMc3Q+PC9zdHlsZVNoZWV0Pg=="],["xl/sharedStrings.xml","PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9InllcyI/Pg0KPHNzdCB4bWxucz0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL3NwcmVhZHNoZWV0bWwvMjAwNi9tYWluIiBjb3VudD0iMTI1IiB1bmlxdWVDb3VudD0iMjQiPjxzaT48dD5C44OB44O844OgPC90PjxwaG9uZXRpY1ByIGZvbnRJZD0iMSIvPjwvc2k+PHNpPjx0PuaciC/ml6U8L3Q+PHJQaCBzYj0iMCIgZWI9IjEiPjx0PuOCrOODhDwvdD48L3JQaD48clBoIHNiPSIyIiBlYj0iMyI+PHQ+44OSPC90PjwvclBoPjxwaG9uZXRpY1ByIGZvbnRJZD0iMSIvPjwvc2k+PHNpPjx0PuaciDwvdD48clBoIHNiPSIwIiBlYj0iMSI+PHQ+44Ks44OEPC90PjwvclBoPjxwaG9uZXRpY1ByIGZvbnRJZD0iMSIvPjwvc2k+PHNpPjx0PuWknOWLpDwvdD48clBoIHNiPSIwIiBlYj0iMiI+PHQ+44Ok44Kt44OzPC90PjwvclBoPjxwaG9uZXRpY1ByIGZvbnRJZD0iMSIvPjwvc2k+PHNpPjx0PkHjg4Hjg7zjg6A8L3Q+PHBob25ldGljUHIgZm9udElkPSIxIi8+PC9zaT48c2k+PHQ+TOKRoDwvdD48cGhvbmV0aWNQciBmb250SWQ9IjEiLz48L3NpPjxzaT48dD7ikaE8L3Q+PHBob25ldGljUHIgZm9udElkPSIxIi8+PC9zaT48c2k+PHQ+4pGiPC90PjxwaG9uZXRpY1ByIGZvbnRJZD0iMSIvPjwvc2k+PHNpPjx0PuKRozwvdD48cGhvbmV0aWNQciBmb250SWQ9IjEiLz48L3NpPjxzaT48dD7ikaQ8L3Q+PHBob25ldGljUHIgZm9udElkPSIxIi8+PC9zaT48c2k+PHQ+566h55CGPC90PjxyUGggc2I9IjAiIGViPSIyIj48dD7jgqvjg7Pjg6o8L3Q+PC9yUGg+PHBob25ldGljUHIgZm9udElkPSIxIi8+PC9zaT48c2k+PHQ+5LqI5a6aPC90PjxyUGggc2I9IjAiIGViPSIyIj48dD7jg6jjg4bjgqQ8L3Q+PC9yUGg+PHBob25ldGljUHIgZm9udElkPSIxIi8+PC9zaT48c2k+PHQ+QTwvdD48cGhvbmV0aWNQciBmb250SWQ9IjEiLz48L3NpPjxzaT48dD5CPC90PjxwaG9uZXRpY1ByIGZvbnRJZD0iMSIvPjwvc2k+PHNpPjx0PuWKqeaJizwvdD48clBoIHNiPSIwIiBlYj0iMiI+PHQ+44K444On44K344OlPC90PjwvclBoPjxwaG9uZXRpY1ByIGZvbnRJZD0iMSIvPjwvc2k+PHNpPjx0PueBqzwvdD48clBoIHNiPSIwIiBlYj0iMSI+PHQ+44KrPC90PjwvclBoPjxwaG9uZXRpY1ByIGZvbnRJZD0iMSIvPjwvc2k+PHNpPjx0PuawtDwvdD48clBoIHNiPSIwIiBlYj0iMSI+PHQ+44K544KkPC90PjwvclBoPjxwaG9uZXRpY1ByIGZvbnRJZD0iMSIvPjwvc2k+PHNpPjx0PuacqDwvdD48clBoIHNiPSIwIiBlYj0iMSI+PHQ+44Oi44KvPC90PjwvclBoPjxwaG9uZXRpY1ByIGZvbnRJZD0iMSIvPjwvc2k+PHNpPjx0PumHkTwvdD48clBoIHNiPSIwIiBlYj0iMSI+PHQ+44Kt44OzPC90PjwvclBoPjxwaG9uZXRpY1ByIGZvbnRJZD0iMSIvPjwvc2k+PHNpPjx0PuWcnzwvdD48clBoIHNiPSIwIiBlYj0iMSI+PHQ+44OJPC90PjwvclBoPjxwaG9uZXRpY1ByIGZvbnRJZD0iMSIvPjwvc2k+PHNpPjx0PuaXpTwvdD48clBoIHNiPSIwIiBlYj0iMSI+PHQ+44OSPC90PjwvclBoPjxwaG9uZXRpY1ByIGZvbnRJZD0iMSIvPjwvc2k+PHNpPjx0Pu+8iOOBiuS7leS6i+mZkOWumk5TKTwvdD48clBoIHNiPSIyIiBlYj0iNCI+PHQ+44K344K044OIPC90PjwvclBoPjxyUGggc2I9IjQiIGViPSI2Ij48dD7jgrLjg7Pjg4bjgqQ8L3Q+PC9yUGg+PHBob25ldGljUHIgZm9udElkPSIxIi8+PC9zaT48c2k+PHQ+77yI44K144Od44O844OI44O744GK5o6D6Zmk77yJPC90PjxyUGggc2I9IjciIGViPSI5Ij48dD7jgr3jgqbjgrg8L3Q+PC9yUGg+PHBob25ldGljUHIgZm9udElkPSIxIi8+PC9zaT48c2k+PHQ+5YiG44CA5ouF44CA6KGo44CA44CA44CA77yI5oKj6ICF44Gu54q25oWL44Gr44KI44KK6YOo5bGL5Ymy44KK44GM5aSJ44KP44KK44G+44GZ77yJPC90PjxyUGggc2I9IjAiIGViPSIxIj48dD7jg5bjg7M8L3Q+PC9yUGg+PHJQaCBzYj0iMiIgZWI9IjMiPjx0PuOCv+ODszwvdD48L3JQaD48clBoIHNiPSI0IiBlYj0iNSI+PHQ+44OS44On44KmPC90PjwvclBoPjxyUGggc2I9IjkiIGViPSIxMSI+PHQ+44Kr44Oz44K444OjPC90PjwvclBoPjxyUGggc2I9IjEyIiBlYj0iMTQiPjx0PuOCuOODp+OCpuOCv+OCpDwvdD48L3JQaD48clBoIHNiPSIxNyIgZWI9IjIwIj48dD7jg5jjg6Tjg688L3Q+PC9yUGg+PHJQaCBzYj0iMjIiIGViPSIyMyI+PHQ+44KrPC90PjwvclBoPjxwaG9uZXRpY1ByIGZvbnRJZD0iMSIvPjwvc2k+PC9zc3Q+"],["xl/worksheets/_rels/sheet1.xml.rels","PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9InllcyI/Pg0KPFJlbGF0aW9uc2hpcHMgeG1sbnM9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9wYWNrYWdlLzIwMDYvcmVsYXRpb25zaGlwcyI+PFJlbGF0aW9uc2hpcCBJZD0icklkMSIgVHlwZT0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL29mZmljZURvY3VtZW50LzIwMDYvcmVsYXRpb25zaGlwcy9wcmludGVyU2V0dGluZ3MiIFRhcmdldD0iLi4vcHJpbnRlclNldHRpbmdzL3ByaW50ZXJTZXR0aW5nczEuYmluIi8+PC9SZWxhdGlvbnNoaXBzPg=="],["xl/printerSettings/printerSettings1.bin","RQBQAFMATwBOACAAUABYAC0AUwA3ADEAMQAwAAj/C3d3i+iQd5WkWwn/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAALcAHgOD5uABwIAAwEeFDgOZAABAAcAWAICAAEAWAIAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAgAAAJ0BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgOAAABAQEBAAIAAAEAAAAAAAAAAAAAADgAAACADQAAuA0AAEAAAAD4DQAAgAAAAAAAAAAAAAAAEQARBEUAUABTAE8ATgAgAFAAWAAtAFMANwAxADEAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAABAOAAAAAAAAAAAAAJ0BAAACAAMAAAArAFgCWAIHAAAAAAADATgOHhQeAB4AHgAeADQImgs7A5EEAQAAABAAFgAAAAAAAAAAAAAAAAAAAAAAAAACAAAABgAAAAAAAAAAAAIAAAAAAgAAAQAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADjAAAABAAAADkAOQA0CJoLHgAeAB4AHgAJAAAAAAAAAAAAAAD//wAAAAAAAAIAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIABAACAAAAAAAAAAAAAQAyADIA1P4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQABAAAAEAAAABEEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIACAAgAcIAAADAAEAAQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAABAAAHAAAAAAAAAAAAAAIAAgAGAAIAAAAAAAAAEA7/////AiAAAAAAAwDgAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAMAAgAAAAAAAAAAAAMAMgBkAHD+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAABAAIASQAAABAAAAARBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACIiIiIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFp5AoAAAaUAAQAAAGAQAABAAAAABgABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAOz/AAAAAAEA7P8AAFYAAAAAAAEAgAAABwAAAAAEAAAAAAAFAB4AHgAAAAAAAAAAAAAAAAABAP8BAAAAAIESAQAAAAAAAAAAQAAAAAABAQEB"],["docProps/core.xml","PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9InllcyI/Pg0KPGNwOmNvcmVQcm9wZXJ0aWVzIHhtbG5zOmNwPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvcGFja2FnZS8yMDA2L21ldGFkYXRhL2NvcmUtcHJvcGVydGllcyIgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIiB4bWxuczpkY3Rlcm1zPSJodHRwOi8vcHVybC5vcmcvZGMvdGVybXMvIiB4bWxuczpkY21pdHlwZT0iaHR0cDovL3B1cmwub3JnL2RjL2RjbWl0eXBlLyIgeG1sbnM6eHNpPSJodHRwOi8vd3d3LnczLm9yZy8yMDAxL1hNTFNjaGVtYS1pbnN0YW5jZSI+PGRjOmNyZWF0b3I+T3duZXI8L2RjOmNyZWF0b3I+PGNwOmxhc3RNb2RpZmllZEJ5Pueci+itt+mDqOKRozwvY3A6bGFzdE1vZGlmaWVkQnk+PGNwOmxhc3RQcmludGVkPjIwMjQtMDQtMjVUMDg6Mzg6NTJaPC9jcDpsYXN0UHJpbnRlZD48ZGN0ZXJtczpjcmVhdGVkIHhzaTp0eXBlPSJkY3Rlcm1zOlczQ0RURiI+MjAyNC0wMS0wOFQwNDowMDo1NFo8L2RjdGVybXM6Y3JlYXRlZD48ZGN0ZXJtczptb2RpZmllZCB4c2k6dHlwZT0iZGN0ZXJtczpXM0NEVEYiPjIwMjYtMTEtMTdUMDI6NTk6MzRaPC9kY3Rlcm1zOm1vZGlmaWVkPjwvY3A6Y29yZVByb3BlcnRpZXM+"],["docProps/app.xml","PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9InllcyI/Pg0KPFByb3BlcnRpZXMgeG1sbnM9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9vZmZpY2VEb2N1bWVudC8yMDA2L2V4dGVuZGVkLXByb3BlcnRpZXMiIHhtbG5zOnZ0PSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvb2ZmaWNlRG9jdW1lbnQvMjAwNi9kb2NQcm9wc1ZUeXBlcyI+PEFwcGxpY2F0aW9uPk1pY3Jvc29mdCBFeGNlbDwvQXBwbGljYXRpb24+PERvY1NlY3VyaXR5PjA8L0RvY1NlY3VyaXR5PjxTY2FsZUNyb3A+ZmFsc2U8L1NjYWxlQ3JvcD48SGVhZGluZ1BhaXJzPjx2dDp2ZWN0b3Igc2l6ZT0iNCIgYmFzZVR5cGU9InZhcmlhbnQiPjx2dDp2YXJpYW50Pjx2dDpscHN0cj7jg6/jg7zjgq/jgrfjg7zjg4g8L3Z0Omxwc3RyPjwvdnQ6dmFyaWFudD48dnQ6dmFyaWFudD48dnQ6aTQ+MTwvdnQ6aTQ+PC92dDp2YXJpYW50Pjx2dDp2YXJpYW50Pjx2dDpscHN0cj7lkI3liY3ku5jjgY3kuIDopqc8L3Z0Omxwc3RyPjwvdnQ6dmFyaWFudD48dnQ6dmFyaWFudD48dnQ6aTQ+MTwvdnQ6aTQ+PC92dDp2YXJpYW50PjwvdnQ6dmVjdG9yPjwvSGVhZGluZ1BhaXJzPjxUaXRsZXNPZlBhcnRzPjx2dDp2ZWN0b3Igc2l6ZT0iMiIgYmFzZVR5cGU9Imxwc3RyIj48dnQ6bHBzdHI+U2hlZXQxPC92dDpscHN0cj48dnQ6bHBzdHI+U2hlZXQxIVByaW50X0FyZWE8L3Z0Omxwc3RyPjwvdnQ6dmVjdG9yPjwvVGl0bGVzT2ZQYXJ0cz48Q29tcGFueT48L0NvbXBhbnk+PExpbmtzVXBUb0RhdGU+ZmFsc2U8L0xpbmtzVXBUb0RhdGU+PFNoYXJlZERvYz5mYWxzZTwvU2hhcmVkRG9jPjxIeXBlcmxpbmtzQ2hhbmdlZD5mYWxzZTwvSHlwZXJsaW5rc0NoYW5nZWQ+PEFwcFZlcnNpb24+MTYuMDMwMDwvQXBwVmVyc2lvbj48L1Byb3BlcnRpZXM+"]];
+const MAIN_NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+function b64bytes(base64){const b=atob(base64);const a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function xmlDocFromString(source){const doc=new DOMParser().parseFromString(source,'application/xml');if(doc.getElementsByTagName('parsererror').length)throw Error('ExcelテンプレートのXMLを解析できません');return doc}
+function hospitalSheetXml(templateXml,smallStyleOffset){
+ const doc=xmlDocFromString(templateXml);
+ const sheetData=doc.getElementsByTagNameNS(MAIN_NS,'sheetData')[0];
+ const existing=new Map(Array.from(doc.getElementsByTagNameNS(MAIN_NS,'c'),c=>[c.getAttribute('r'),c]));
+ function colIndex(ref){let n=0;for(const c of ref.match(/^[A-Z]+/)[0])n=n*26+c.charCodeAt(0)-64;return n}
+ function setText(ref,value){
+   let c=existing.get(ref);
+   if(!c){
+      const rowNo=Number(ref.match(/\d+$/)[0]);
+      const row=Array.from(sheetData.getElementsByTagNameNS(MAIN_NS,'row')).find(r=>+r.getAttribute('r')===rowNo);
+      if(!row)throw Error('Excel出力先の行が見つかりません: '+ref);
+      c=doc.createElementNS(MAIN_NS,'c');c.setAttribute('r',ref);
+      const next=Array.from(row.children).find(z=>z.localName==='c'&&colIndex(z.getAttribute('r'))>colIndex(ref));
+      if(next)row.insertBefore(c,next);else row.appendChild(c);
+      existing.set(ref,c);
+   }
+   Array.from(c.children).forEach(ch=>c.removeChild(ch));
+   c.removeAttribute('t');
+   if(value===null||value===undefined||value==='')return;
+   c.setAttribute('t','inlineStr');
+   const is=doc.createElementNS(MAIN_NS,'is'),t=doc.createElementNS(MAIN_NS,'t');
+   t.setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve');
+   t.textContent=String(value);is.appendChild(t);c.appendChild(is);
+ }
+ const numbered=['L①','②','③','④','⑤'];
+ setText('A2',`${weekLabel(weekStart)}　｜　7階病棟（試作データ）`);
+ week.forEach((w,d)=>{
+    const head=4+d*4,first=head+1,second=head+2,third=head+3;
+    if(d===0){setText('A4','月／日');setText('A5',`${w.day}\n${shortDate(w.date)}`)}
+    else{setText('A'+head,w.day);setText('A'+first,shortDate(w.date))}
+    setText('B'+first,`A　${w.night?.[0]||'未入力'}`);
+    setText('B'+second,`B　${w.night?.[1]||'未入力'}`);
+    setText('B'+third,'助手　—');
+    for(const [team,startCol] of [['A',2],['B',7]]){
+      for(let i=0;i<5;i++){
+        const col=excelCol(startCol+i),group=w.groups[team][i];
+        if(!group){setText(col+first,numbered[i]);setText(col+second,'');setText(col+third,'');continue}
+        const owner=w.owners[team+':'+i]||'未設定';
+        setText(col+first,`${numbered[i]} ${owner}`);
+        setText(col+second,group.length>4?Array.from({length:Math.ceil(group.length/3)},(_,k)=>group.slice(k*3,k*3+3).join('・')).join('\n'):group.join('・'));
+        existing.get(col+second).setAttribute('s',String(Number(existing.get(col+second).getAttribute('s')||0)+smallStyleOffset));
+        const notes=group.map(r=>{
+           const detail=effectiveSplit(w,team,r);
+           if(!detail)return '';
+           const firstSide=detail.mode==='side'?'左側':'廊下側';
+           const secondSide=detail.mode==='side'?'右側':'窓側';
+           const other=w.groups[team].map((g,k)=>g.includes(r)?w.owners[team+':'+k]:null).filter(id=>id&&id!==detail.first)[0]||'未設定';
+           return `${r} ${firstSide}:${detail.first} ${secondSide}:${other}`;
+        }).filter(Boolean);
+        setText(col+third,notes.join('\n'));
+        existing.get(col+third).setAttribute('s',String(Number(existing.get(col+third).getAttribute('s')||0)+smallStyleOffset));
+      }
+    }
+    // 多数の病室を担当する日も文字が重ならないよう、その日の病室行のみ高さを調整。
+    const maxRooms=Math.max(0,...['A','B'].flatMap(t=>w.groups[t].map(g=>g.length)));
+    if(maxRooms>4){
+      const row=Array.from(sheetData.getElementsByTagNameNS(MAIN_NS,'row')).find(r=>+r.getAttribute('r')===second);
+      row.setAttribute('ht',String(Math.min(68,26.25+Math.max(0,maxRooms-4)*7)));
+      row.setAttribute('customHeight','1');
+    }
+    const leader=dailyLeader(w);
+    setText('M'+first,w.active.free.length?`フリー：${w.active.free.map(s=>s.id).join('・')}`:'');
+    setText('N'+first,`${leader.role}\n${leader.id||'未選択'}`);
+    // 予定欄は入力機能がないため未入力のままです。
+ });
+ return new XMLSerializer().serializeToString(doc);
+}
+
+function templateWrapStyles(source){
+ const doc=xmlDocFromString(source),xfs=doc.getElementsByTagNameNS(MAIN_NS,'cellXfs')[0],fonts=doc.getElementsByTagNameNS(MAIN_NS,'fonts')[0];
+ const fontsArr=Array.from(fonts.getElementsByTagNameNS(MAIN_NS,'font'));
+ const sf=fontsArr[4].cloneNode(true);
+ let sz=sf.getElementsByTagNameNS(MAIN_NS,'sz')[0];if(sz)sz.setAttribute('val','10');
+ const smallFontId=fontsArr.length;fonts.appendChild(sf);fonts.setAttribute('count',String(fontsArr.length+1));
+ const original=Array.from(xfs.getElementsByTagNameNS(MAIN_NS,'xf'));
+ const offset=original.length;
+ for(const sourceXf of original){
+    const copy=sourceXf.cloneNode(true);
+    copy.setAttribute('fontId',String(smallFontId));copy.setAttribute('applyFont','1');copy.setAttribute('applyAlignment','1');
+    let alignment=Array.from(copy.children).find(e=>e.localName==='alignment');
+    if(!alignment){alignment=doc.createElementNS(MAIN_NS,'alignment');copy.appendChild(alignment)}
+    alignment.setAttribute('wrapText','1');alignment.setAttribute('horizontal','center');alignment.setAttribute('vertical','center');
+    xfs.appendChild(copy);
+ }
+ xfs.setAttribute('count',String(original.length*2));
+ return {source:new XMLSerializer().serializeToString(doc),offset};
+}
+function xlsxBlob(){
+ const partMap=new Map(hospitalTemplateParts.map(([name,part])=>[name,b64bytes(part)]));
+ const {source:updatedStyles,offset}=templateWrapStyles(new TextDecoder().decode(partMap.get('xl/styles.xml')));
+ partMap.set('xl/styles.xml',utf8.encode(updatedStyles));
+ partMap.set('xl/worksheets/sheet1.xml',utf8.encode(hospitalSheetXml(new TextDecoder().decode(partMap.get('xl/worksheets/sheet1.xml')),offset)));
+ const originalWorkbook=new TextDecoder().decode(partMap.get('xl/workbook.xml'));
+ partMap.set('xl/workbook.xml',utf8.encode(originalWorkbook.replace(/name="Sheet1"/,'name="週間業務分担表"')));
+ return makeZip([...partMap]);
+}
+document.getElementById('exportXlsx').onclick=()=>{
+ const overflow=week.flatMap(w=>['A','B'].filter(t=>w.groups[t].length>5).map(t=>`${shortDate(w.date)} ${t}チーム`));
+ if(overflow.length){alert(`院内様式は各チーム5枠までです。次の曜日に6グループ以上あるため、担当情報が欠けないようExcel出力を中止しました。\n${overflow.join('、')}`);return}
+ const missing=week.filter(w=>!dailyLeader(w).id);
+ if(missing.length&&!confirm(`${missing.map(w=>w.day+'曜日').join('、')}の責任者が未選択です。このままExcel出力しますか？`))return;
+ try{downloadBlob(xlsxBlob(),`週間業務分担表_${weekStart}.xlsx`);document.getElementById('saveStatus').textContent='Excel（.xlsx）を出力しました（編集データの保存とは別です）。'}
+ catch(err){alert('Excel出力中に問題が発生しました：'+err.message)}
+};
+renderChiefMaster();
+init();
+renderWeeks();
+renderImages();
+</script></body></html>
