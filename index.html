@@ -100,12 +100,30 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  .teamtwocol .staffitem select{grid-column:1}
  .teamtwocol .staffitem .orderbuttons{grid-column:2}
 }
-</style></head><body><div class="wrap"><header><h1>病棟週間業務分担表 作成アプリ</h1><p>7階病棟・仮IDによる操作試作 Ver.1.1 ｜ データはこの画面内で処理 ／ OCR未搭載</p></header>
+<style>
+.ocrcontrols{margin-top:14px;padding:14px;border:1px solid #b3cde1;border-radius:12px;background:#f5faff;color:#203044}
+.ocrcontrols .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ocrmonth{display:inline-flex;gap:6px;align-items:center;font-size:13px}
+.ocrmonth input{font-size:14px;max-width:160px;padding:6px}
+#ocrReview{overflow-x:auto;margin-top:12px}
+#ocrReview table{border-collapse:collapse;width:100%;min-width:550px;background:#fff;font-size:12px}
+#ocrReview th,#ocrReview td{border:1px solid #c4d4e2;padding:5px;text-align:center}
+#ocrReview th{background:#eaf0fa}
+#ocrReview select{font-size:12px;padding:5px;min-width:58px;max-width:90px}
+#ocrReview .uncertain{background:#fff1ca}
+#ocrReview .missing{background:#ffe0df}
+#ocrReview .ocrsummary{font-weight:600;margin:10px 0}
+#ocrProgress{margin:8px 0;white-space:pre-line}
+@media(max-width:700px){.ocrcontrols{padding:8px}.imageitem{flex-wrap:wrap;gap:8px}}
+</style></style></head><body><div class="wrap"><header><h1>病棟週間業務分担表 作成アプリ</h1><p>7階病棟・仮IDによる操作試作 Ver.1.2 ｜ 勤務表のOCR読み取り試験版</p></header>
 <section class="panel" id="step1"><h2>STEP 1　勤務表の読み込み・作成週の選択</h2>
-<details class="mobile-help"><summary>iPadで試すときの開き方</summary>サイボウズなどの添付ファイルプレビューでは、一部の機能が動作しないことがあります。iPadではSafariから開けるWebページとして院内の承認済み環境に配置する方法を想定しています。現段階では、WindowsのEdgeまたはChromeでの動作確認が確実です。※OCRは未搭載です。</details>
-<div class="imagearea"><strong>勤務表画像を追加（複数枚対応）</strong><p class="notice">PNG・JPGなどの画像を1枚または複数枚選択できます。月をまたぐ週は前後の月の勤務表を追加してください。<strong>※画像OCRはまだ未搭載で、追加した画像からの勤務判定は行いません。</strong></p>
+<details class="mobile-help"><summary>iPadで試すときの開き方</summary>サイボウズなどの添付ファイルプレビューでは、一部の機能が動作しないことがあります。iPadではSafariから開けるWebページとして院内の承認済み環境に配置する方法を想定しています。現段階では、WindowsのEdgeまたはChromeでの動作確認が確実です。OCRは試験機能のため、読み取り結果を確認してください。</details>
+<div class="imagearea"><strong>勤務表画像を追加（複数枚対応）</strong><p class="notice">PNG・JPGなどの画像を1枚または複数枚選択できます。月をまたぐ週は前後の月の勤務表を追加してください。<strong>OCR試験機能を搭載しています。読み取り結果を確認・修正してから配置に反映してください。</strong></p>
 <div class="toolbar"><button type="button" id="pickImages">＋ 勤務表画像を選択・追加</button><input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden><span id="imageCount" class="notice">画像：0枚</span></div>
-<div class="imagelist" id="imageList"></div></div>
+<div class="imagelist" id="imageList"></div>
+<div class="ocrcontrols"><div class="toolbar"><label for="ocrFormat">勤務表の形式：</label><select id="ocrFormat"><option value="sample">今回作成した仮勤務表（31日・18名）</option></select><button type="button" class="primary" id="startOcr">画像から勤務記号を読み取る（試験）</button></div>
+<p class="notice">画像ごとに対象の「年・月」を選択してください。月をまたぐ週は2か月分の画像を追加します。最初のOCR実行時に日本語文字認識用のプログラム・言語データをネットから取得しますが、勤務表の画像自体はアップロードしません。OCRの正確性は保証されません。</p>
+<div id="ocrProgress" class="notice" role="status" aria-live="polite"></div><div id="ocrReview"></div></div></div>
 <div class="step1tools"><label for="weekSelect"><strong>作成する週：</strong></label><button type="button" id="prevWeek" aria-label="前の週を選ぶ">◀ 前の週</button><select id="weekSelect" aria-label="作成する週（月曜から日曜）"></select><button type="button" id="nextWeek" aria-label="次の週を選ぶ">次の週 ▶</button><button type="button" class="primary" id="generate">選択した週を仮データで作成・再作成</button></div>
 <div id="weekInfo" class="notice"></div><p class="notice" style="margin:6px 0 0">仮データ作成後も「前の週」「次の週」または一覧から選び直せます。週を戻しても、この画面を開いている間は変更内容が残ります。病室グループは前の作成済み日から自動で引き継ぎます。</p><p class="notice">現在は仮の職員17人（A8人・B9人）と看護師長M01で勤務を再現。主任は仮にA01としています。実名・患者情報は使用していません。</p>
 <div class="toolbar"><label for="chiefMaster" class="small">主任の仮ID：</label><select id="chiefMaster" class="smallselect" aria-label="主任に設定する職員"></select><span class="notice">※試作用。実運用では職員マスターから判定します。</span></div></section>
@@ -121,7 +139,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="toolbar"><button id="restoreProject">保存データを読み込む（続きから編集）</button><input type="file" id="restoreInput" accept=".json,application/json" hidden><span id="saveStatus" class="notice">未保存の変更がある場合は「保存する」で編集用ファイルを保存してください。</span></div>
 <div class="safebox">ファイルは使用中の端末のダウンロード先などに保存されます。編集を再開するときは、保存したJSONファイルを「保存データを読み込む」から開いてください。勤務表画像そのものは保存ファイルに含まれません。</div>
 <p class="notice">※Excel出力は共有された院内の週間分担表様式を使用します。現在は仮勤務データを使用しており、予定欄・夜勤助手欄など未入力の項目があります。A・Bチームは各5枠まで出力できます。</p></section>
-<section class="panel"><h2>勤務履歴を考慮した配置ルール</h2><p class="notice">自動生成時は、同じ病室グループを特定の職員が繰り返し担当しないよう過去の日の担当履歴を参考に職員の並び順を決めます。ステップ3でチームを変更したり↑↓で順番を変更すると、その日の担当グループに即座に反映されます。フリー配置の職員に病室は割り当てません。出勤人数に合わせて病室グループを分割・統合します。公平性を保証する最適化ではなく、試作版の簡易ローテーションです。</p><p class="notice">今後追加するもの：院内PCでのローカルOCR、勤務記号の判定、勤務表とマスタの突合、不確実箇所の警告、他病棟の設定切り替え。</p></section></div>
+<section class="panel"><h2>勤務履歴を考慮した配置ルール</h2><p class="notice">自動生成時は、同じ病室グループを特定の職員が繰り返し担当しないよう過去の日の担当履歴を参考に職員の並び順を決めます。ステップ3でチームを変更したり↑↓で順番を変更すると、その日の担当グループに即座に反映されます。フリー配置の職員に病室は割り当てません。出勤人数に合わせて病室グループを分割・統合します。公平性を保証する最適化ではなく、試作版の簡易ローテーションです。</p><p class="notice">OCRの試験実装は仮勤務表の固定レイアウトに対応しています。実際の勤務表や他病棟の画像を正確に読むには、レイアウト調整と追加検証が必要です。</p></section></div>
 <script>
 'use strict';
 // 7階の病室は設定データとして保持。ここでは仮IDのみを扱い、実名は含めない。
@@ -161,11 +179,11 @@ function renderWeeks(){
  }
  sel.innerHTML=opts.join('');sel.value=weekStart;
  const end=addDays(weekStart,6),cross=parseIso(weekStart).getMonth()!==parseIso(end).getMonth()||parseIso(weekStart).getFullYear()!==parseIso(end).getFullYear();
- document.getElementById('weekInfo').innerHTML=`<strong>対象期間：${weekLabel(weekStart)}</strong>${cross?'　<span class="pill">月またぎの週</span>':''}<br>月曜日から日曜日までの7日間です。週はいつでも選び直せます。変更内容はこの画面を開いている間、週ごとに一時保持されます。画像を追加しても、現在はOCRでの読み取りは行いません。`;
+ document.getElementById('weekInfo').innerHTML=`<strong>対象期間：${weekLabel(weekStart)}</strong>${cross?'　<span class="pill">月またぎの週</span>':''}<br>月曜日から日曜日までの7日間です。週はいつでも選び直せます。変更内容はこの画面を開いている間、週ごとに一時保持されます。画像を追加すると、下のOCR読み取りから選択した週の勤務を確認できます。`;
 }
 function renderImages(){
- document.getElementById('imageCount').textContent=`画像：${uploadedImages.length}枚（OCR未搭載）`;
- document.getElementById('imageList').innerHTML=uploadedImages.map((f,i)=>`<div class="imageitem"><span>📄 ${escapeHtml(f.name)}</span><button type="button" data-removeimage="${i}" aria-label="${escapeHtml(f.name)}を外す">×</button></div>`).join('');
+ document.getElementById('imageCount').textContent=`画像：${uploadedImages.length}枚`;
+ document.getElementById('imageList').innerHTML=uploadedImages.map((f,i)=>`<div class="imageitem"><span>📄 ${escapeHtml(f.file.name)}</span><label class="ocrmonth">対象月 <input type="month" data-imgmonth="${i}" value="${escapeHtml(f.month)}"></label><button type="button" data-removeimage="${i}" aria-label="${escapeHtml(f.file.name)}を外す">×</button></div>`).join('');
 }
 function markDirty(){dirty=true;document.getElementById('saveStatus').textContent='変更があります。必要に応じて編集用データを保存してください。'}
 function deep(x){return JSON.parse(JSON.stringify(x))}
@@ -475,8 +493,8 @@ function chooseWeek(chosen){
  }else{
   init();dirty=false;
  }
- renderWeeks();
- document.getElementById('saveStatus').textContent='作成する週を変更しました。元の週へ戻ると、その週の編集内容が復元されます（画面を閉じる前にSTEP 5で保存してください）。';
+ renderWeeks();ocrRows=null;renderOcrReview();
+ document.getElementById('saveStatus').textContent='作成する週を変更しました.元の週へ戻ると、その週の編集内容が復元されます（画面を閉じる前にSTEP 5で保存してください）。';
 }
 document.getElementById('weekSelect').addEventListener('change',e=>chooseWeek(e.target.value));
 document.getElementById('prevWeek').addEventListener('click',()=>chooseWeek(addDays(weekStart,-7)));
@@ -485,7 +503,7 @@ document.getElementById('pickImages').onclick=()=>document.getElementById('image
 document.getElementById('imageInput').addEventListener('change',e=>{
  const additions=[...e.target.files].filter(f=>/^image\/(png|jpeg|webp)$/.test(f.type));
  if([...e.target.files].length!==additions.length)alert('PNG、JPG、WebP形式の画像を選択してください。');
- uploadedImages.push(...additions);renderImages();e.target.value='';
+ uploadedImages.push(...additions.map(file=>({file,month:weekStart.slice(0,7)})));renderImages();e.target.value='';
 });
 document.addEventListener('click',e=>{
  const el=e.target.closest('button[data-removeimage]');if(!el)return;
@@ -495,7 +513,7 @@ function downloadBlob(blob,name){
  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
 }
 document.getElementById('saveProject').onclick=()=>{
- const data={app:'病棟週間業務分担表',schema:3,weekStart,roles:{...roles},current,week:deep(week),weeks:Object.fromEntries(allDrafts().map(([start,draft])=>[start,deep(draft.week)])),imageNames:uploadedImages.map(x=>x.name),savedAt:new Date().toISOString()};
+ const data={app:'病棟週間業務分担表',schema:3,weekStart,roles:{...roles},current,week:deep(week),weeks:Object.fromEntries(allDrafts().map(([start,draft])=>[start,deep(draft.week)])),imageNames:uploadedImages.map(x=>x.file.name),savedAt:new Date().toISOString()};
  downloadBlob(new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'}),`病棟分担表_保存データ_${weekStart}.json`);
  dirty=false;document.getElementById('saveStatus').textContent='編集用JSONをダウンロードしました。ファイルを保管してください。';
 };
@@ -695,6 +713,127 @@ document.getElementById('exportXlsx').onclick=()=>{
  try{downloadBlob(xlsxBlob(),`週間業務分担表_${weekStart}.xlsx`);document.getElementById('saveStatus').textContent='Excel（.xlsx）を出力しました（編集データの保存とは別です）。'}
  catch(err){alert('Excel出力中に問題が発生しました：'+err.message)}
 };
+
+// ===== OCR試験版：画像はブラウザ内で読み取り、サーバーへ送信しない =====
+const ocrRosterOrder=['M01','A01','A02','B01','A03','A04','B02','B03','B04','B05','A05','B06','A06','B07','A07','B08','A08','B09'];
+const ocrCodes=['','日1','夜','明','／','有','リ','不明'];
+let ocrRows=null,ocrBusy=false,ocrWorker=null;
+function ocrSay(s){document.getElementById('ocrProgress').textContent=s}
+function ocrNorm(text){
+ const s=String(text||'').normalize('NFKC').replace(/[\s。、.・]/g,'').replace(/[|!lI]/g,'1');
+ if(/夜/.test(s))return '夜';
+ if(/明/.test(s))return '明';
+ if(/有/.test(s))return '有';
+ if(/リ|ﾘ/.test(s))return 'リ';
+ if(/日[1１]|日I|日l|日/.test(s))return '日1';
+ if(/^[\/\\／]$/.test(s))return '／';
+ return '不明';
+}
+async function ocrImage(file){
+ const url=URL.createObjectURL(file);
+ try{const img=new Image();img.src=url;await img.decode();return img}finally{URL.revokeObjectURL(url)}
+}
+// アップロードした仮勤務表のセル位置（正規化座標）。別様式には適用しない。
+function ocrCellGeometry(img,day,row){
+ const x=(190+(day-1)*46.1)/1630*img.width;
+ const y=(58+row*50.0)/958*img.height;
+ const cw=46.1/1630*img.width,ch=50.0/958*img.height;
+ return {x,y,cw,ch};
+}
+async function ocrRecognizeImage(item,needed){
+ const img=await ocrImage(item.file);
+ const rows=ocrRosterOrder.length,days=needed.map(x=>x.day);
+ // 画像内の罫線を避けて切り出し、余白を付けて1枚のOCR画像に合成する。
+ const sw=120,sh=82,padX=10,padY=10;
+ const canvas=document.createElement('canvas');canvas.width=sw*needed.length;canvas.height=sh*rows;
+ const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+ for(let r=0;r<rows;r++)for(let c=0;c<needed.length;c++){
+  const {x,y,cw,ch}=ocrCellGeometry(img,needed[c].day,r);
+  ctx.drawImage(img,x+cw*.12,y+ch*.17,cw*.76,ch*.70,c*sw+padX,r*sh+padY,sw-2*padX,sh-2*padY);
+ }
+ // OCR実行は1画像につき1回。文字の位置から該当セルを割り出す。
+ const result=await ocrWorker.recognize(canvas);
+ const texts=Array.from({length:rows},()=>Array.from({length:needed.length},()=>[]));
+ for(const word of result.data.words||[]){
+  const box=word.bbox;if(!box)continue;
+  const c=Math.floor(((box.x0+box.x1)/2)/sw),r=Math.floor(((box.y0+box.y1)/2)/sh);
+  if(r>=0&&r<rows&&c>=0&&c<needed.length)texts[r][c].push(word.text);
+ }
+ const out={};
+ for(let r=0;r<rows;r++)for(let c=0;c<needed.length;c++){
+  const date=needed[c].date,raw=texts[r][c].join('');let code=ocrNorm(raw);
+  // 背景色は補助情報として扱い、文字が不明な場合のみ候補を補完。
+  const {x,y,cw,ch}=ocrCellGeometry(img,needed[c].day,r);
+  const sample=document.createElement('canvas');sample.width=1;sample.height=1;
+  const sx=sample.getContext('2d');sx.drawImage(img,x+cw*.1,y+ch*.07,1,1,0,0,1,1);
+  const rgb=sx.getImageData(0,0,1,1).data;
+  if(code==='不明'&&rgb[2]>rgb[0]*1.16&&rgb[2]>rgb[1]*1.02)code='夜';
+  if(code==='不明'&&rgb[0]>rgb[1]*1.12&&rgb[0]>rgb[2]*1.12)code='明';
+  (out[date] ||= {})[ocrRosterOrder[r]]={code,raw};
+ }
+ return out;
+}
+function renderOcrReview(){
+ const el=document.getElementById('ocrReview');if(!ocrRows){el.innerHTML='';return}
+ const dates=Array.from({length:7},(_,i)=>addDays(weekStart,i));
+ let uncertainty=0,missing=0;
+ let rows=ocrRosterOrder.map(id=>{
+  const cells=dates.map(date=>{
+   const cell=ocrRows[date]?.[id];if(!cell){missing++;return '<td class="missing">画像なし</td>'}
+   if(cell.code==='不明')uncertainty++;
+   const opts=ocrCodes.map(code=>`<option value="${escapeHtml(code)}" ${code===cell.code?'selected':''}>${escapeHtml(code||'未設定')}</option>`).join('');
+   return `<td class="${cell.code==='不明'?'uncertain':''}"><select data-ocrdate="${date}" data-ocrid="${id}" title="認識文字：${escapeHtml(cell.raw||'なし')}">${opts}</select></td>`;
+  }).join('');return `<tr><th scope="row">${id}</th>${cells}</tr>`
+ }).join('');
+ el.innerHTML=`<div class="ocrsummary">OCR結果の確認（黄色：要確認／赤：画像なし）　不明 ${uncertainty}件・画像なし ${missing}件</div><div class="notice">「日1」だけを日勤として配置に反映します。「夜」は夜勤欄へ、その他は病室担当から除外します。読み違いがあれば選択欄を直してください。</div><table><thead><tr><th>職員</th>${dates.map((d,i)=>`<th>${shortDate(d)}<br>${days[i]}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table><div class="toolbar" style="margin-top:12px"><button class="primary" id="applyOcr">確認した勤務データをこの週に反映</button></div>`;
+ document.getElementById('applyOcr').onclick=applyOcrToWeek;
+ el.querySelectorAll('select[data-ocrdate]').forEach(sel=>sel.onchange=()=>{ocrRows[sel.dataset.ocrdate][sel.dataset.ocrid].code=sel.value;sel.parentElement.className=sel.value==='不明'?'uncertain':''});
+}
+async function startOcr(){
+ if(ocrBusy)return;
+ const needed=Array.from({length:7},(_,i)=>{let date=addDays(weekStart,i);return {date,day:parseIso(date).getDate(),month:date.slice(0,7)}});
+ const imgs=uploadedImages.filter(item=>needed.some(d=>d.month===item.month));
+ if(!imgs.length){alert('先に勤務表画像を追加し、画像の対象月を選択してください。');return}
+ ocrBusy=true;const btn=document.getElementById('startOcr');btn.disabled=true;
+ try{
+  ocrSay('OCRエンジンを読み込んでいます。初回は日本語言語データの取得が必要です。');
+  if(!window.Tesseract){await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';script.onload=resolve;script.onerror=()=>reject(Error('OCRライブラリを読み込めませんでした。インターネット接続を確認してください。'));document.head.appendChild(script)})}
+  if(!ocrWorker)ocrWorker=await Tesseract.createWorker('jpn',1,{logger:m=>{if(m.status==='recognizing text')ocrSay(`画像を解析中：${Math.round((m.progress||0)*100)}%`)}});
+  ocrRows={};
+  for(let i=0;i<imgs.length;i++){
+   const item=imgs[i],daysNeeded=needed.filter(d=>d.month===item.month);
+   ocrSay(`画像 ${i+1}/${imgs.length} を解析中：${item.file.name}`);
+   const result=await ocrRecognizeImage(item,daysNeeded);
+   Object.assign(ocrRows,result);
+  }
+  ocrSay('OCRが完了しました。黄色いセルや勤務記号を確認し、必要な修正を行ってください。');
+  renderOcrReview();
+ }catch(err){ocrSay('OCRを実行できませんでした：'+err.message);console.error(err)}
+ finally{btn.disabled=false;ocrBusy=false}
+}
+function applyOcrToWeek(){
+ if(!ocrRows)return;
+ const dates=week.map(w=>w.date),missing=dates.filter(date=>!ocrRows[date]);
+ if(missing.length){alert(`次の日付の画像が足りません：${missing.join('、')}。月またぎの場合は両方の月の画像を追加してください。`);return}
+ let uncertain=[];
+ for(const date of dates)for(const id of ocrRosterOrder)if(!ocrRows[date]?.[id]||!ocrRows[date][id].code||ocrRows[date][id].code==='不明')uncertain.push(`${date} ${id}`);
+ if(uncertain.length){alert(`未確認の勤務記号が${uncertain.length}件あります。黄色いセルや「未設定」を確認してから反映してください。`);return}
+ if(!confirm('現在の週の職員配置をOCR結果で置き換えます。手動で調整したチーム配置は失われる可能性があります。反映しますか？'))return;
+ for(const w of week){
+  const cells=ocrRows[w.date];w.active={A:[],B:[],free:[]};w.night=[];
+  for(const member of staff){
+   const code=cells[member.id]?.code;
+   if(code==='日1')w.active[member.team].push(deep(member));
+   if(code==='夜')w.night.push(member.id);
+  }
+  w.managerOn=cells.M01.code==='日1';w.leaderChoice='';
+ }
+ refreshInheritance();for(let d=0;d<7;d++)rotateByHistory(d);refreshInheritance();markDirty();render();
+ ocrSay('確認した勤務データをステップ2〜4に反映しました。ステップ5で保存してください。');
+}
+document.getElementById('startOcr').onclick=startOcr;
+document.getElementById('imageList').addEventListener('change',e=>{if(e.target.matches('[data-imgmonth]')){const i=Number(e.target.dataset.imgmonth);if(uploadedImages[i])uploadedImages[i].month=e.target.value}});
+
 renderChiefMaster();
 init();
 renderWeeks();
