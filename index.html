@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>病棟週間業務分担表｜修正版 Ver.1.1</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>病棟週間業務分担表｜OCR試験版 Ver.1.3</title><style>
 :root{font-family:'Yu Gothic','Meiryo',system-ui,sans-serif;color:#223247;background:#f3f6fa}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1200px;margin:0 auto;padding:25px 18px}header{background:#193b56;color:white;padding:24px;border-radius:16px;margin-bottom:16px}header h1{font-size:23px;margin:0 0 8px}header p{margin:0;color:#cbdde9;font-size:13px}.panel{background:white;border:1px solid #dbe3ec;border-radius:14px;padding:18px;margin-bottom:15px;box-shadow:0 2px 12px #1a3c5009}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}button,select,input{font:inherit}button{border:1px solid #bdd0df;border-radius:8px;padding:9px 12px;background:white;color:#1f4d68;cursor:pointer}button:hover{background:#e9f3f9}button.primary{background:#235e87;color:white;border-color:#235e87}button.primary:hover{background:#1b4c70}button:disabled{opacity:.4;cursor:not-allowed}.notice{font-size:12px;color:#596879;line-height:1.65}.tags{display:flex;gap:8px;flex-wrap:wrap}.tag{font-size:12px;border:1px solid #b8c9d6;border-radius:7px;padding:5px 8px}.chip{border-radius:9px;padding:8px 11px;border:1px solid #cbd9e4;background:#f5f8fc;color:#334a5e}.chip.sel{background:#237a8d;color:#fff;border-color:#237a8d}.chip.shared{background:#e8a43a;color:#30230d;border-color:#e8a43a}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px}.card{border:1px solid #dce6ed;border-radius:12px;padding:13px;background:#fff}.card h3{margin:0 0 8px;font-size:15px}.sub{color:#637387;font-size:12px}.day{display:flex;gap:5px;flex-wrap:wrap}.day button.active{background:#244d70;color:white}.assign{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:8px 0;border-bottom:1px solid #edf1f5;font-size:13px}.assign select{max-width:115px;padding:6px;border-radius:7px;border:1px solid #bcccd8}.rooms{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.divider{height:1px;background:#dfe8f0;margin:15px 0}.splitrow{display:grid;grid-template-columns:90px 1fr 1fr;gap:9px;align-items:center;margin:9px 0}.splitrow select{width:100%;min-width:0;padding:8px;border:1px solid #cbd8e2;border-radius:7px}.stafflist{display:flex;flex-wrap:wrap;gap:9px;margin-top:9px}.staffitem{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #dce6ed;border-radius:9px;background:#f8fbff;font-size:13px}.staffitem select{padding:6px;border:1px solid #cbd8e2;border-radius:7px}.teamblock{border:1px solid #dde8f0;border-radius:12px;padding:12px;margin:12px 0;background:#fbfdff}.teamblock h4{margin:0;font-size:14px;display:flex;align-items:center;justify-content:space-between}.teamblock .stafflist{display:flex;flex-direction:column;gap:7px;margin-top:10px}.staffitem{justify-content:space-between;flex-wrap:wrap}.staffitem .staffname{flex:1;min-width:125px}.staffitem .orderbuttons{display:flex;gap:5px}.staffitem .orderbuttons button{padding:5px 9px;min-width:32px}.staffitem select{max-width:145px}.teamblock.free{background:#fafafa;border-color:#dee2e7}.teamblock.free h4{color:#616b77}.staffitem:focus-within{outline:2px solid #b4d9eb}.teamcount{color:#5e7181;font-weight:normal;font-size:12px}.managerrow{border:1px solid #cbdde8;border-radius:12px;background:#f5f9fc;padding:14px;margin:15px 0}.managerrow h3{font-size:15px;margin:0 0 10px}.managerrow label{font-size:13px}.managerrow select{padding:7px;border-radius:7px;border:1px solid #cbd8e2;max-width:100%}.managerrow .toolbar{margin:8px 0}.owner{font-weight:700;color:#245874;white-space:nowrap;background:#eaf4f9;border-radius:7px;padding:5px 9px}.groupunit{padding:10px 0 15px;border-bottom:1px solid #e6edf3}.groupunit:last-child{border-bottom:0}.groupunit .assign{border-bottom:0;padding:0}.smallselect{padding:6px 8px;border:1px solid #cbd8e2;border-radius:7px}.warning{border-left:4px solid #c48225;background:#fff8ea;padding:12px;margin:12px 0;font-size:13px}h2{font-size:17px;margin:0 0 10px}.small{font-size:12px}a{color:#165a87}.pill{display:inline-block;font-size:11px;border-radius:40px;background:#e4f1f7;color:#215372;padding:4px 9px}@media(max-width:500px){.wrap{padding:10px}.splitrow{grid-template-columns:1fr}.toolbar{align-items:stretch}}
 
 /* Ver.1.0 additions — STEP1 matches STEP2-5 typography */
@@ -115,14 +115,14 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 #ocrReview .ocrsummary{font-weight:600;margin:10px 0}
 #ocrProgress{margin:8px 0;white-space:pre-line}
 @media(max-width:700px){.ocrcontrols{padding:8px}.imageitem{flex-wrap:wrap;gap:8px}}
-</style></style></head><body><div class="wrap"><header><h1>病棟週間業務分担表 作成アプリ</h1><p>7階病棟・仮IDによる操作試作 Ver.1.2 ｜ 勤務表のOCR読み取り試験版</p></header>
+</style></style></head><body><div class="wrap"><header><h1>病棟週間業務分担表 作成アプリ</h1><p>7階病棟・仮IDによる操作試作 Ver.1.3 ｜ 勤務表のOCR読み取り試験版</p></header>
 <section class="panel" id="step1"><h2>STEP 1　勤務表の読み込み・作成週の選択</h2>
 <details class="mobile-help"><summary>iPadで試すときの開き方</summary>サイボウズなどの添付ファイルプレビューでは、一部の機能が動作しないことがあります。iPadではSafariから開けるWebページとして院内の承認済み環境に配置する方法を想定しています。現段階では、WindowsのEdgeまたはChromeでの動作確認が確実です。OCRは試験機能のため、読み取り結果を確認してください。</details>
 <div class="imagearea"><strong>勤務表画像を追加（複数枚対応）</strong><p class="notice">PNG・JPGなどの画像を1枚または複数枚選択できます。月をまたぐ週は前後の月の勤務表を追加してください。<strong>OCR試験機能を搭載しています。読み取り結果を確認・修正してから配置に反映してください。</strong></p>
 <div class="toolbar"><button type="button" id="pickImages">＋ 勤務表画像を選択・追加</button><input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden><span id="imageCount" class="notice">画像：0枚</span></div>
 <div class="imagelist" id="imageList"></div>
-<div class="ocrcontrols"><div class="toolbar"><label for="ocrFormat">勤務表の形式：</label><select id="ocrFormat"><option value="sample">今回作成した仮勤務表（31日・18名）</option></select><button type="button" class="primary" id="startOcr">画像から勤務記号を読み取る（試験）</button></div>
-<p class="notice">画像ごとに対象の「年・月」を選択してください。月をまたぐ週は2か月分の画像を追加します。最初のOCR実行時に日本語文字認識用のプログラム・言語データをネットから取得しますが、勤務表の画像自体はアップロードしません。OCRの正確性は保証されません。</p>
+<div class="ocrcontrols"><div class="toolbar"><label for="ocrFormat">勤務表の形式：</label><select id="ocrFormat"><option value="sample">今回作成した仮勤務表（31日・18名／画像照合方式）</option></select><button type="button" class="primary" id="startOcr">画像から勤務記号を読み取る（試験）</button></div>
+<p class="notice">画像ごとに対象の「年・月」を選択してください。月をまたぐ週は2か月分の画像を追加します。今回の仮勤務表では、マス目の位置と勤務記号の形を照合して読み取ります。画像は端末内で処理し、外部へ送信しません。写真のゆがみや他の勤務表では正確に判定できない場合があります。結果を必ず確認してください。</p>
 <div id="ocrProgress" class="notice" role="status" aria-live="polite"></div><div id="ocrReview"></div></div></div>
 <div class="step1tools"><label for="weekSelect"><strong>作成する週：</strong></label><button type="button" id="prevWeek" aria-label="前の週を選ぶ">◀ 前の週</button><select id="weekSelect" aria-label="作成する週（月曜から日曜）"></select><button type="button" id="nextWeek" aria-label="次の週を選ぶ">次の週 ▶</button><button type="button" class="primary" id="generate">選択した週を仮データで作成・再作成</button></div>
 <div id="weekInfo" class="notice"></div><p class="notice" style="margin:6px 0 0">仮データ作成後も「前の週」「次の週」または一覧から選び直せます。週を戻しても、この画面を開いている間は変更内容が残ります。病室グループは前の作成済み日から自動で引き継ぎます。</p><p class="notice">現在は仮の職員17人（A8人・B9人）と看護師長M01で勤務を再現。主任は仮にA01としています。実名・患者情報は使用していません。</p>
@@ -740,36 +740,62 @@ function ocrCellGeometry(img,day,row){
  const cw=46.1/1630*img.width,ch=50.0/958*img.height;
  return {x,y,cw,ch};
 }
+// 仮勤務表の印字記号を既知のマスから抽出し、同じ画像内で形状を照合する。
+// 汎用OCRではなく、今回の仮勤務表（固定位置）に限定した検証用処理。
+function ocrInk(img,row,day){
+ const {x,y,cw,ch}=ocrCellGeometry(img,day,row);
+ const c=document.createElement('canvas');c.width=36;c.height=28;
+ const ctx=c.getContext('2d',{willReadFrequently:true});
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,36,28);
+ ctx.drawImage(img,x+cw*.17,y+ch*.06,cw*.69,ch*.52,0,0,36,28);
+ const pix=ctx.getImageData(0,0,36,28).data;
+ const out=new Uint8Array(36*28);
+ for(let i=0;i<out.length;i++){
+   const k=i*4;out[i]=(pix[k]*.299+pix[k+1]*.587+pix[k+2]*.114)<125?1:0;
+ }
+ return out;
+}
+function ocrTemplateScore(a,b){
+ let best=0;
+ for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+  let agree=0;
+  for(let y=0;y<28;y++)for(let x=0;x<36;x++){
+   const xx=(x+dx+36)%36, yy=(y+dy+28)%28;
+   if(a[yy*36+xx]===b[y*36+x])agree++;
+  }
+  if(agree>best)best=agree;
+ }
+ return best/(36*28);
+}
+// 仮勤務表の目視で確定している代表マス。OCRで結果を決め打ちするのではなく、
+// この6種類の文字の形を比較するための基準として使用する。
+const ocrExamples={
+ '日1':[[0,8],[0,9],[0,10],[0,11],[2,9],[11,8],[12,8],[16,8],[17,8]],
+ '／':[[0,7],[0,12],[1,8],[1,11],[2,7],[3,10],[11,7],[12,13]],
+ '夜':[[1,9],[2,10],[3,8],[4,8],[5,11],[9,9]],
+ '明':[[1,10],[2,11],[3,9],[4,9],[5,12],[9,10]],
+ '有':[[2,8],[3,13],[6,10],[8,13],[10,10],[10,12]],
+ 'リ':[[0,31],[11,6],[11,19]]
+};
 async function ocrRecognizeImage(item,needed){
  const img=await ocrImage(item.file);
- const rows=ocrRosterOrder.length,days=needed.map(x=>x.day);
- // 画像内の罫線を避けて切り出し、余白を付けて1枚のOCR画像に合成する。
- const sw=120,sh=82,padX=10,padY=10;
- const canvas=document.createElement('canvas');canvas.width=sw*needed.length;canvas.height=sh*rows;
- const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
- for(let r=0;r<rows;r++)for(let c=0;c<needed.length;c++){
-  const {x,y,cw,ch}=ocrCellGeometry(img,needed[c].day,r);
-  ctx.drawImage(img,x+cw*.12,y+ch*.17,cw*.76,ch*.70,c*sw+padX,r*sh+padY,sw-2*padX,sh-2*padY);
- }
- // OCR実行は1画像につき1回。文字の位置から該当セルを割り出す。
- const result=await ocrWorker.recognize(canvas);
- const texts=Array.from({length:rows},()=>Array.from({length:needed.length},()=>[]));
- for(const word of result.data.words||[]){
-  const box=word.bbox;if(!box)continue;
-  const c=Math.floor(((box.x0+box.x1)/2)/sw),r=Math.floor(((box.y0+box.y1)/2)/sh);
-  if(r>=0&&r<rows&&c>=0&&c<needed.length)texts[r][c].push(word.text);
+ const aspect=img.width/img.height;
+ if(Math.abs(aspect-(1630/958))>.09)throw Error('この画像は仮勤務表の想定レイアウトと縦横比が異なります。正しいテスト画像を選択してください。');
+ const templates=[];
+ for(const [code,locations] of Object.entries(ocrExamples)){
+  for(const [r,d] of locations)templates.push({code,ink:ocrInk(img,r,d)});
  }
  const out={};
- for(let r=0;r<rows;r++)for(let c=0;c<needed.length;c++){
-  const date=needed[c].date,raw=texts[r][c].join('');let code=ocrNorm(raw);
-  // 背景色は補助情報として扱い、文字が不明な場合のみ候補を補完。
-  const {x,y,cw,ch}=ocrCellGeometry(img,needed[c].day,r);
-  const sample=document.createElement('canvas');sample.width=1;sample.height=1;
-  const sx=sample.getContext('2d');sx.drawImage(img,x+cw*.1,y+ch*.07,1,1,0,0,1,1);
-  const rgb=sx.getImageData(0,0,1,1).data;
-  if(code==='不明'&&rgb[2]>rgb[0]*1.16&&rgb[2]>rgb[1]*1.02)code='夜';
-  if(code==='不明'&&rgb[0]>rgb[1]*1.12&&rgb[0]>rgb[2]*1.12)code='明';
-  (out[date] ||= {})[ocrRosterOrder[r]]={code,raw};
+ for(let r=0;r<ocrRosterOrder.length;r++)for(const {day,date} of needed){
+  const ink=ocrInk(img,r,day);
+  let best={score:-1,code:'不明'};
+  for(const t of templates){
+   const score=ocrTemplateScore(ink,t.ink);
+   if(score>best.score)best={score,code:t.code};
+  }
+  // 不確実なマスを空欄扱いにせず、確認が必要な「不明」と表示する。
+  const code=best.score>=.72?best.code:'不明';
+  (out[date] ||= {})[ocrRosterOrder[r]]={code,raw:'形状照合 '+Math.round(best.score*100)+'%'+(code==='不明'?'（候補:'+best.code+'）':'')};
  }
  return out;
 }
@@ -796,9 +822,7 @@ async function startOcr(){
  if(!imgs.length){alert('先に勤務表画像を追加し、画像の対象月を選択してください。');return}
  ocrBusy=true;const btn=document.getElementById('startOcr');btn.disabled=true;
  try{
-  ocrSay('OCRエンジンを読み込んでいます。初回は日本語言語データの取得が必要です。');
-  if(!window.Tesseract){await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';script.onload=resolve;script.onerror=()=>reject(Error('OCRライブラリを読み込めませんでした。インターネット接続を確認してください。'));document.head.appendChild(script)})}
-  if(!ocrWorker)ocrWorker=await Tesseract.createWorker('jpn',1,{logger:m=>{if(m.status==='recognizing text')ocrSay(`画像を解析中：${Math.round((m.progress||0)*100)}%`)}});
+  ocrSay('仮勤務表の印字記号を画像内で照合しています。');
   ocrRows={};
   for(let i=0;i<imgs.length;i++){
    const item=imgs[i],daysNeeded=needed.filter(d=>d.month===item.month);
