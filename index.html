@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>病棟週間業務分担表｜固定レイアウト検証版 Ver.1.7</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>病棟週間業務分担表｜固定レイアウト検証版 Ver.1.8</title><style>
 :root{font-family:'Yu Gothic','Meiryo',system-ui,sans-serif;color:#223247;background:#f3f6fa}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1200px;margin:0 auto;padding:25px 18px}header{background:#193b56;color:white;padding:24px;border-radius:16px;margin-bottom:16px}header h1{font-size:23px;margin:0 0 8px}header p{margin:0;color:#cbdde9;font-size:13px}.panel{background:white;border:1px solid #dbe3ec;border-radius:14px;padding:18px;margin-bottom:15px;box-shadow:0 2px 12px #1a3c5009}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}button,select,input{font:inherit}button{border:1px solid #bdd0df;border-radius:8px;padding:9px 12px;background:white;color:#1f4d68;cursor:pointer}button:hover{background:#e9f3f9}button.primary{background:#235e87;color:white;border-color:#235e87}button.primary:hover{background:#1b4c70}button:disabled{opacity:.4;cursor:not-allowed}.notice{font-size:12px;color:#596879;line-height:1.65}.tags{display:flex;gap:8px;flex-wrap:wrap}.tag{font-size:12px;border:1px solid #b8c9d6;border-radius:7px;padding:5px 8px}.chip{border-radius:9px;padding:8px 11px;border:1px solid #cbd9e4;background:#f5f8fc;color:#334a5e}.chip.sel{background:#237a8d;color:#fff;border-color:#237a8d}.chip.shared{background:#e8a43a;color:#30230d;border-color:#e8a43a}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px}.card{border:1px solid #dce6ed;border-radius:12px;padding:13px;background:#fff}.card h3{margin:0 0 8px;font-size:15px}.sub{color:#637387;font-size:12px}.day{display:flex;gap:5px;flex-wrap:wrap}.day button.active{background:#244d70;color:white}.assign{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:8px 0;border-bottom:1px solid #edf1f5;font-size:13px}.assign select{max-width:115px;padding:6px;border-radius:7px;border:1px solid #bcccd8}.rooms{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.divider{height:1px;background:#dfe8f0;margin:15px 0}.splitrow{display:grid;grid-template-columns:90px 1fr 1fr;gap:9px;align-items:center;margin:9px 0}.splitrow select{width:100%;min-width:0;padding:8px;border:1px solid #cbd8e2;border-radius:7px}.stafflist{display:flex;flex-wrap:wrap;gap:9px;margin-top:9px}.staffitem{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #dce6ed;border-radius:9px;background:#f8fbff;font-size:13px}.staffitem select{padding:6px;border:1px solid #cbd8e2;border-radius:7px}.teamblock{border:1px solid #dde8f0;border-radius:12px;padding:12px;margin:12px 0;background:#fbfdff}.teamblock h4{margin:0;font-size:14px;display:flex;align-items:center;justify-content:space-between}.teamblock .stafflist{display:flex;flex-direction:column;gap:7px;margin-top:10px}.staffitem{justify-content:space-between;flex-wrap:wrap}.staffitem .staffname{flex:1;min-width:125px}.staffitem .orderbuttons{display:flex;gap:5px}.staffitem .orderbuttons button{padding:5px 9px;min-width:32px}.staffitem select{max-width:145px}.teamblock.free{background:#fafafa;border-color:#dee2e7}.teamblock.free h4{color:#616b77}.staffitem:focus-within{outline:2px solid #b4d9eb}.teamcount{color:#5e7181;font-weight:normal;font-size:12px}.managerrow{border:1px solid #cbdde8;border-radius:12px;background:#f5f9fc;padding:14px;margin:15px 0}.managerrow h3{font-size:15px;margin:0 0 10px}.managerrow label{font-size:13px}.managerrow select{padding:7px;border-radius:7px;border:1px solid #cbd8e2;max-width:100%}.managerrow .toolbar{margin:8px 0}.owner{font-weight:700;color:#245874;white-space:nowrap;background:#eaf4f9;border-radius:7px;padding:5px 9px}.groupunit{padding:10px 0 15px;border-bottom:1px solid #e6edf3}.groupunit:last-child{border-bottom:0}.groupunit .assign{border-bottom:0;padding:0}.smallselect{padding:6px 8px;border:1px solid #cbd8e2;border-radius:7px}.warning{border-left:4px solid #c48225;background:#fff8ea;padding:12px;margin:12px 0;font-size:13px}h2{font-size:17px;margin:0 0 10px}.small{font-size:12px}a{color:#165a87}.pill{display:inline-block;font-size:11px;border-radius:40px;background:#e4f1f7;color:#215372;padding:4px 9px}@media(max-width:500px){.wrap{padding:10px}.splitrow{grid-template-columns:1fr}.toolbar{align-items:stretch}}
 
 /* Ver.1.0 additions — STEP1 matches STEP2-5 typography */
@@ -126,7 +126,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 #ocrReview .manual-saved{font-size:12px;color:#246a54;font-weight:600;margin-top:6px}
 
 
-/* Ver.1.7 — 現場スクリーンショット読み取り試験・安全確認 */
+/* Ver.1.8 — 現場スクリーンショット読み取り試験・安全確認 */
 .pilotnote{margin:12px 0;padding:12px 14px;border:1px solid #e7ce87;border-left:5px solid #a97918;border-radius:10px;background:#fffaf0;font-size:13px;line-height:1.6}
 .pilotnote strong{color:#805613}
 .calzone{margin:10px 0;padding:12px;border:1px solid #cfdae7;border-radius:11px;background:#f8fbfe}
@@ -155,9 +155,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .ocrcontrols .start-group{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .ocrcontrols #startOcr{min-height:48px}
 @media(max-width:650px){.mapgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.calzone{padding:8px}#ocrReview .review-explain{font-size:10px}}
-</style></head><body><div class="wrap"><header><h1>病棟週間業務分担表 作成アプリ</h1><p>7階病棟・固定レイアウト検証用 Ver.1.7 ｜ 選択週7日間・勤務記号の字形照合・運用前検証版</p></header>
+</style></head><body><div class="wrap"><header><h1>病棟週間業務分担表 作成アプリ</h1><p>7階病棟・固定レイアウト検証用 Ver.1.8 ｜ 選択週7日間・勤務記号の字形照合・運用前検証版</p></header>
 <section class="panel" id="step1"><h2>STEP 1　勤務表の読み込み・作成週の選択</h2>
-<div class="pilotnote"><strong>Ver.1.7：勤務記号の字形照合で選択週だけを読み取る検証版</strong><div>文字の読み違いが残る可能性があります。特に「夜・明」は職員が必ず確認してから作成してください。実際の業務に使う前に、勤務表原本とExcel出力を照合してください。</div><div>勤務表画像はJavaScriptによって端末内で解析する設計です（画像をサーバーへ送る処理はありません）。文字認識は画像内の字形と登録済みの見本を端末内で照合します。追加のOCRライブラリへの通信は不要です。院内で実名の勤務表を扱う前に情報管理担当者へご確認ください。</div></div>
+<div class="pilotnote"><strong>Ver.1.8：勤務記号の字形照合で選択週だけを読み取る検証版</strong><div>文字の読み違いが残る可能性があります。「夜・明」や黄色のマスは原本との照合を推奨しますが、個別の確認ボタンを押す必要はありません。実際の業務に使う前に、勤務表原本とExcel出力を照合してください。</div><div>勤務表画像はJavaScriptによって端末内で解析する設計です（画像をサーバーへ送る処理はありません）。文字認識は画像内の字形と登録済みの見本を端末内で照合します。追加のOCRライブラリへの通信は不要です。院内で実名の勤務表を扱う前に情報管理担当者へご確認ください。</div></div>
 <div class="imagearea"><strong>① 勤務表画像を選択</strong><p class="notice">PNG・JPG・WebPの画像を1枚または複数枚選択できます。月をまたぐ週は、必要な月の勤務表画像を追加してください。</p>
 <div class="toolbar"><button type="button" id="pickImages">＋ 勤務表画像を選択・追加</button><input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden><span id="imageCount" class="notice">画像：0枚</span></div>
 <div class="imagelist" id="imageList"></div>
@@ -169,7 +169,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 
 <p class="notice" style="margin:10px 0 0">週はいつでも選び直せます。作成済みの週の編集内容は、この画面を開いている間、一時保持されます。病室グループは前の作成済み日から引き継ぎます。</p><p class="notice">試作版は仮の職員17名（A8名・B9名）と看護師長M01を使用します。主任は仮にA01です。実名・患者情報は含まれていません。</p>
 <div class="toolbar"><label for="chiefMaster" class="small">主任の仮ID：</label><select id="chiefMaster" class="smallselect" aria-label="主任に設定する職員"></select><span class="notice">※試作用。実運用では職員マスターから判定します。</span></div>
-<div class="finalcreate"><h3>⑤ 分担表を作成</h3><p class="notice">勤務記号の読み取り結果を確認したら、最後にこのボタンで選択した週の分担表を作成します。画像を選んでいない場合に限り、試験用の仮勤務データで作成します。</p><button type="button" class="primary" id="generate">選択した週で作成</button></div></section>
+<div class="finalcreate"><h3>⑤ 分担表を作成</h3><p class="notice">勤務記号を一覧で確認・必要に応じて修正したら、このボタンで分担表を作成します。黄色のマスを個別に確認する操作は不要です。画像を選んでいない場合に限り、試験用の仮勤務データで作成します。</p><button type="button" class="primary" id="generate">選択した週で作成</button></div></section>
 <section class="panel"><h2>STEP 2　日付を選択して担当を確認・修正</h2><div class="step-period" id="step2Week"></div><div class="day" id="days"></div><div id="status" class="notice" style="margin-top:10px"></div></section>
 <section class="panel"><h2>STEP 3　病室グループと職員の割り振り</h2><div class="step-period" id="step3Week"></div>
 <div class="managerrow" style="margin-top:0"><h3>当日の管理者・責任者</h3><div class="toolbar"><label for="managerShift">看護師長 M01（仮勤務データ）：</label><select id="managerShift" aria-label="看護師長の当日の出勤状況"><option value="yes">出勤</option><option value="no">不在</option></select></div><div id="leaderArea"></div><p class="notice" style="margin-bottom:0">看護師長が出勤なら管理者、不在なら出勤中の主任が責任者。両者とも不在なら当日の日勤者から選びます。看護師長は病室担当に含めません。</p></div>
@@ -548,14 +548,14 @@ function ocrCheckForWeek(data){
  const dates=Array.from({length:7},(_,i)=>addDays(weekStart,i));
  const missing=dates.filter(date=>!data?.[date]);
  if(missing.length)return `勤務表画像が不足しています：${missing.map(shortDate).join('、')}。対象月の画像を追加してください。`;
- const unresolved=[],unconfirmed=[];
+ const unresolved=[];
  for(const date of dates)for(const id of ocrRosterOrder){
   const cell=data[date]?.[id];
   if(!cell||!cell.code||cell.code==='不明'){unresolved.push(`${shortDate(date)} ${id}`);continue}
-  if(cell.review&&!cell.confirmed)unconfirmed.push(`${shortDate(date)} ${id}`);
+
  }
  if(unresolved.length)return `「不明」「未設定」の勤務記号が${unresolved.length}件あります。原本と照合して修正してください。`;
- if(unconfirmed.length)return `夜勤・明け・不確かな勤務記号が${unconfirmed.length}件未確認です。黄色のマスの「確認」を押してから作成してください。`;
+
  return '';
 }
 document.getElementById('generate').onclick=()=>{
@@ -962,7 +962,7 @@ async function getTesseract(){
  return tesseractLoading;
 }
 
-// Ver.1.7: 実際の勤務ソフトに印字された記号を匿名化サンプルから抽出した形状辞書。
+// Ver.1.8: 実際の勤務ソフトに印字された記号を匿名化サンプルから抽出した形状辞書。
 // 顔写真・実名・患者情報は含めず、32×24ドットの白黒字形のみを内蔵。
 const SCREEN_GLYPHS=[["日1","AAAAAAAAAAAAAAAAAAAAAAP+AAAH/gEABgIDAAYCAQAGAgEABgIBAAYCAQAH/gEABgIBAAYCAQAGAgEABgIBAAYCAQAH/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["日1","AAAAAAAAAAAAAAAAAAAAAAAAAAAH/gMABAIHAAQCAwAEAgEABAIBAAYCAQAH/gEABAIBAAQCAQAEAgEABAIBAAQCAQAH/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["日1","AAAAAAAAAAAAAAAAAAAAAAAAAAAH/gMABAIHAAQCAwAEAgMABAIDAAQGAwAH/gMABAIDAAQCAwAEAgMABAIDAAQCAwAH/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["日1","AAAAAAAAAAAAAAAAAAAAAAAAAAAD/wEAAgMDAAIDAQACAwEAAgMBAAIDAQAD/wEAAgMBAAIDAQACAwEAAgMBAAIDAQAD/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["日1","AAAAAAAAAAAAAAAAAAAAAAAAAAAH/gIABAYGAAQGAgAEBgIABAYCAAQGAgAH/gIABAYCAAQGAgAEBgIABAYCAAQGAgAH/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["日1","AAAAAAAAAAAAAAAAAAAAAAP+AQAGBgMABgIDAAYCAQAGAgEABgIBAAYCAQAH/gEABgIBAAYCAQAGAgEABgIBAAYCAQAH/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["日1","AAAAAAAAAAAAAAAAAAAAAAf+AAAGBgMABAIHAAQCAwAEAgMABAIDAAYGAwAH/gMABAIDAAQCAwAEAgMABAIDAAQGAAAH/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["日1","AAAAAAAAAAAAAAAAAAAAAAP/AQACAwMAAgMDAAIDAQACAwEAAgMBAAP/AQAD/wEAAgMBAAIDAQACAwEAAgMBAAIDAAAD/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["日1","AAAAAAAAAAAAAAAAAAAAAAAAAAAH/gMABAIHAAQCAwAEAgMABAIDAAQCAwAH/gMABAYDAAQCAwAEAgMABAIDAAQCAwAH/gAAB/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["日1","AAAAAAAAAAAAAAAAAAAAAAAAAAAH/gMABAIHAAQCAwAEAgEABAIBAAYCAQAH/gEABAIBAAQCAQAEAgEABAIBAAQCAQAH/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["日1","AAAAAAAAAAAAAAAAAAAAAAf8AAAH/gIABAYGAAQGAgAEBgIABAYCAAQGAgAH/gIABAYCAAQGAgAEBgIABAYCAAQGAgAH/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["日1","AAAAAAAAAAAAAAAAAAAAAAf+AQAGAgMABgIDAAYCAQAGAgEABgIBAAf+AQAH/gEABgIBAAYCAQAGAgEABgIBAAYCAQAD/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["日1","AAAAAAAAAAAAAAAAAAAAAAf+AQAEAgMABAIDAAQCAQAEAgEABAIBAAf+AQAGAgEABAIBAAQCAQAEAgEABAIBAAf+AAAD/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["／","AAAAAAAAAAAAAAAAAAACAAAAAAAAAAgAAAAQAAAAIAAAAEAAAAAAAAABAAAAAgAAAAQAAAAIAAAAAAAAACAAAABAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["／","AAAAAAAAAAAAAAAAAAAAAAAABAAAAAgAAAAQAAAAIAAAAEAAAACAAAABAAAAAgAAAAQAAAAIAAAAEAAAACAAAABAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["／","AAAAAAAAAAAAAAAAAAAEAAAABAAAAAgAAAAQAAAAYAAAAIAAAACAAAABAAAAAgAAAAwAAAAQAAAAEAAAACAAAABAAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["／","AAAAAAAAAAAAAAAAAAAEAAAAAAAAAAgAAAAwAAAAQAAAAIAAAAAAAAABAAAABgAAAAgAAAAQAAAAEAAAACAAAADAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["／","AAAAAAAAAAAAAAAAAAAEAAAACAAAAAAAAAAQAAAAYAAAAIAAAAEAAAAAAAAAAgAAAAwAAAAQAAAAIAAAAAAAAABAAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["／","AAAAAAAAAAAAAAAAAAAGAAAACAAAAAgAAAAQAAAAIAAAAMAAAAEAAAABAAAAAgAAAAQAAAAYAAAAIAAAACAAAABAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["／","AAAAAAAAAAAAAAAAAAAEAAAACAAAABAAAAAAAAAAQAAAAIAAAAEAAAACAAAAAAAAAAgAAAAQAAAAIAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["／","AAAAAAAAAAAAAAAAAAAAAAAABAAAAAgAAAAQAAAAIAAAAEAAAACAAAABAAAAAgAAAAQAAAAIAAAAEAAAACAAAABAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["／","AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAQAAAAIAAAAEAAAAAAAAABAAAAAgAAAAQAAAAIAAAAAAAAACAAAABAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["／","AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAQAAAAIAAAAEAAAAAAAAABAAAAAgAAAAQAAAAIAAAAAAAAACAAAABAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["／","AAAAAAAAAAAAAAAAAAAEAAAACAAAAAgAAAAQAAAAIAAAAMAAAAEAAAABAAAAAgAAAAQAAAAYAAAAIAAAACAAAABAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["／","AAAAAAAAAAAAAAAAAAACAAAABAAAAAAAAAAQAAAAIAAAAEAAAACAAAAAAAAAAgAAAAQAAAAIAAAAEAAAAAAAAABAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["／","AAAAAAAAAAAAAAAAAAACAAAADAAAABAAAAAgAAAAIAAAAEAAAAGAAAACAAAABAAAAAQAAAAIAAAAMAAAAEAAAACAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["夜","AAAAAAAAAAAAAAAAAAGAAAD//gAA//4AAAhgAAAIfAAAMEwAADDsAAAxvAAAc5gAAPZYAAAwMAAAMHAAADDwAAAxmAAAMw4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["夜","AAAAAAAAAAAAAAAAAAGAAAD//gAA//4AABjAAAAY/AAAMMwAADHsAABzvAAAc5gAALTYAAAwMAAAMGAAADDwAAAxmAAAMw4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["夜","AAAAAAAAAAAAAAAAAAGAAAD//gAA//wAABj4AAAY/AAAMMwAADHsAABzuAAA99gAALTQAAAwIAAAMOAAADHwAAAzngAAMg4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["夜","AAAAAAAAAAAAAAAAAAGAAAH//gAA//wAABj4AAAY/AAAMMwAADHsAABzuAAA95AAALTwAAAwYAAAMOAAADHwAAAzHAAAMg4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["夜","AAAAAAAAAAAAAAAAAAAAAAABgAAA//4AABjAAAAY/AAAGPwAADDMAAAxrAAAc5gAAPfYAAC0cAAAMGAAADDgAAAxmAAAMw4AADIOAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["夜","AAAAAAAAAAAAAAAAAACAAAABgAAA//4AABjgAAAIfAAAGHwAADDsAAAxvAAAc5gAAPfYAAC0eAAAMDAAADBwAAAxmAAAMw4AABMGAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["夜","AAAAAAAAAAAAAAAAAAEAAAD//AAB//wAABjAAAAY+AAAMPgAACHIAABjeAAA5zAAAezwAAAgYAAAIOAAACDgAAAhMAAAJh4AACAMAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["夜","AAAAAAAAAAAAAAAAAAEAAAH//AAB//wAABCAAAAQ+AAAMPgAAGHYAABjeAAA5zAAAeywAABg4AAAYOAAAGHgAABjMAAAZhwAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["夜","AAAAAAAAAAAAAAAAAAGAAAD//gAA//4AABjAAAAY/AAAMMwAADHsAABzvAAAc5gAALTYAAAwYAAAMGAAADDwAAAxmAAAMw4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["夜","AAAAAAAAAAAAAAAAAAEAAAH//AAB//wAABjAAAAY+AAAMMgAACHoAABjeAAA57AAAazwAAAgYAAAIOAAACHwAAAjEAAAJg4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["夜","AAAAAAAAAAAAAAAAAAEAAAH//gAA//wAABj4AAAQ+AAAIMgAACFoAABjOAAA57AAAazwAAAgYAAAIOAAACHwAAAjHAAAJgwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["夜","AAAAAAAAAAAAAQAAAAGAAAH//gAAGMAAABj4AAA4/AAAMMwAADHsAABzuAAA99AAALTwAAAwYAAAMOAAADGwAAAzHgAAIg4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["明","4AAAAAAAAAAAAAAAAAH+AAD5hgAA+YYAAJmGAACZ/gAA+YYAANmGAACZ/gAAmf4AAPmGAAABhgAAAwYAAAIGAAACBgAABB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["明","wAAAAAAAAAAAAAAAAAH+AAD5hgAA+YYAAJmGAACZ/gAA+YYAAJmGAACZ/gAAmf4AAPmGAAABhgAAAgYAAAIGAAACBgAABB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["明","gAAAAAAAAAAAAAAAAAH+AAD5hgABmQYAAZn+AAGZ/gAB+QYAAZkGAAGZ/gAB+f4AAPkGAAABBgAAAgYAAAIGAAAGHgAABB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["明","AAAAAAAAAAAAAAAAAAH+AAHxBgABmQYAAZn+AAGZ/gAB+QYAAZkGAAGZ/gAB+f4AAfEGAAABBgAAAgYAAAIGAAAGHgAADBwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["明","4AAAAAAAAAAAAAAAAAD8AAAB/gAB+QYAAZkGAAGZ/gAB+f4AAfkGAAGZBgABmf4AAfmGAADxBgAAAQYAAAIGAAACBgAABB4AAAQcAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["明","4AAAAIAAAAAAAAAAAAD8AAAB/gAA+YYAAJmGAACZ/gAA+f4AAPmGAACZhgAAmf4AAPmGAAD5hgAAAYYAAAIGAAACBgAABB4AAAQeAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["明","4AAAAIAAAAAAAAAAAAD+AAB5/gAA+YIAAImCAACJ/gAA+YYAAPmCAACJhgAAyf4AAPmCAAABggAAAYIAAAMCAAADAgAABh4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["明","4AAAAAAAAAAAAAAAAAD+AADx/gAA+YIAAImGAACJ/gAA+YYAAPmCAACJhgAAmf4AAPmGAAABggAAAQIAAAMCAAACBgAABB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["明","4AAAAAAAAAAAAAAAAAH+AAD5hgAA+YYAAJmGAACZ/gAA+YYAANmGAACZ/gAAmf4AAPmGAAABhgAAAwYAAAIGAAACBgAABB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["明","wAAAAAAAAAAAAAAAAAH+AADxhgAA+QYAAJmGAACZ/gAA+YYAAJkGAACZ/gAAmf4AAPkGAAABBgAAAwYAAAIGAAACBgAABB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["明","gAAAAAAAAAAAAAAAAAH+AAD5ggAA2YIAAIn+AADJ/gAA+YIAAMmCAACJ/gAA+f4AAPmCAAABggAAAwIAAAMCAAACDgAABB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["明","AAAAAAAAAAAAAfwAAAH8AAHxBAABkQQAAZH8AAHx/AAB8QQAAZEEAAGR/AAB8YQAAPEEAAABBAAAAgQAAAIEAAAEHAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["有","AAAAAAAAAAAAAAAAAAgAAAAIAAAB//wAAP/8AAAQAAAAH/AAADAwAABf8AAAn/AAARAwAAAf8AAAEDAAABAwAAAQMAAAEGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["有","AAAAAAAAAAAAAAAAAAAAAAAIAAAACAAAAf/8AAAwAAAAGAAAAD/gAABwIAAAn+AAARAgAAEYIAAAH+AAABAgAAAQIAAAEGAAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["有","AAAAAAAAAAAAAAAAAAgAAAAMAAAADAAAAP/8AAAQAAAAH/AAADgwAAA4MAAAX/AAAZAQAAAf8AAAGDAAABAQAAAQMAAAEHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["有","AAAAAAAAAAAAAAAAAAQAAAAEAAAABgAAAP/+AAAIAAAAD/AAABgYAAAcGAAAT/gAAIgYAAAP+AAACBgAAAgYAAAIGAAACDgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["有","AAAAAAAAAAAAAAAAAAQAAAAEAAAA//wAAP/8AAAYAAAAH/AAADgQAABf8AAAX/AAAJgQAAAf8AAAGBAAABgQAAAYMAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],["リ","AAAAAAAAAAAAAAAAAAAAAAAAAAAAMCAAADAgAAAwIAAAMCAAADAgAAAwIAAAMCAAAAAgAAAAQAAAAEAAAABAAAABgAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]];
 let screenGlyphCache=null;
@@ -1115,36 +1115,32 @@ function syncOcrCorrections(){
 function renderOcrReview(){
  const el=document.getElementById('ocrReview');if(!ocrRows){el.innerHTML='';return}
  const dates=Array.from({length:7},(_,i)=>addDays(weekStart,i));
- let unknown=0,unconfirmed=0,missing=0,nightCount=0;
+ let unknown=0,reviewCount=0,missing=0,nightCount=0;
  const rows=ocrRosterOrder.map(id=>{
   const cells=dates.map(date=>{
    const cell=ocrRows[date]?.[id];if(!cell){missing++;return '<td class="missing">画像なし</td>'}
    if(cell.code==='不明'||!cell.code)unknown++;
    const seq=ocrSequenceWarnings(date,id,cell);
    const need=cell.review||!!seq;
-   if(need&&!cell.confirmed)unconfirmed++;
+   if(need)reviewCount++;
    if(cell.code==='夜'||cell.code==='明')nightCount++;
-   const checked=need&&cell.confirmed;
-   const cls=cell.code==='不明'?'conflict':need?(checked?'reviewed':'need-check'):'';
+   const cls=cell.code==='不明'?'conflict':need?'need-check':'';
    const opts=ocrCodes.map(code=>`<option value="${escapeHtml(code)}" ${code===cell.code?'selected':''}>${escapeHtml(code||'未設定')}</option>`).join('');
-   return `<td class="${cls}"><select data-ocrdate="${date}" data-ocrid="${id}" title="${escapeHtml(cell.raw||'未認識')}">${opts}</select>${need&&cell.code!=='不明' ? `<button type="button" class="cellcheck" data-confirmdate="${date}" data-confirmid="${id}" aria-label="${shortDate(date)} ${id}の勤務を確認">${checked?'✓ 確認済':'確認'}</button>`:''}${seq?`<small class="review-explain">${escapeHtml(seq)}</small>`:''}</td>`;
+   return `<td class="${cls}"><select data-ocrdate="${date}" data-ocrid="${id}" title="${escapeHtml(cell.raw||'未認識')}">${opts}</select>${seq?`<small class="review-explain">${escapeHtml(seq)}</small>`:''}</td>`;
   }).join('');return `<tr><th scope="row">${id}</th>${cells}</tr>`;
  }).join('');
  const dataOK=ocrCheckForWeek(ocrRows);
  el.innerHTML=`<h3 style="font-size:15px;margin:14px 0 9px">④ OCR結果を確認・修正</h3>
- <div class="status-pills"><span class="pill">夜・明 ${nightCount}件</span><span class="pill">不明 ${unknown}件</span><span class="pill">要確認 ${unconfirmed}件</span><span class="pill">画像なし ${missing}件</span></div>
- <div class="audit"><strong>確認ルール：</strong>赤＝不明（修正が必要）／黄＝夜・明・字形の判定が不確かな勤務（原本と照合して「確認」を押す）／緑＝確認済み。<br>背景色と文字の不一致、前日の夜勤・翌日の明けの不整合も確認対象にします。自動で勤務記号は書き換えません。</div>
+ <div class="status-pills"><span class="pill">夜・明 ${nightCount}件</span><span class="pill">不明 ${unknown}件</span><span class="pill">注意表示 ${reviewCount}件</span><span class="pill">画像なし ${missing}件</span></div>
+ <div class="audit"><strong>確認ルール：</strong>赤＝不明（修正が必要）／黄＝夜・明・字形の判定が不確かな勤務（原本との照合を推奨）。黄色のマスに確認ボタンはなく、作成を妨げません。<br>背景色と文字の不一致、前日の夜勤・翌日の明けの不整合も確認対象にします。自動で勤務記号は書き換えません。</div>
  <div class="table-scroll"><table><thead><tr><th>職員</th>${dates.map((d,i)=>`<th>${shortDate(d)}<br>${days[i]}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
- <div class="corrections"><strong>修正内容は自動保存（この画面内）</strong><div class="manual-saved">勤務記号を変更した内容は「選択した週で作成」のときに使用します。夜勤・明け・不明の確認は引き続き必要です。</div></div>`;
+ <div class="corrections"><strong>修正内容は自動保存（この画面内）</strong><div class="manual-saved">勤務記号を変更した内容は「選択した週で作成」のときに使用します。黄色のマスは確認ボタンなしで作成できます。「不明」は修正が必要です。</div></div>`;
  el.querySelectorAll('select[data-ocrdate]').forEach(sel=>sel.onchange=()=>{
   const cell=ocrRows[sel.dataset.ocrdate][sel.dataset.ocrid];cell.code=sel.value;
   cell.review=cell.code==='夜'||cell.code==='明'||cell.code==='不明'||cell.review;cell.confirmed=cell.code!=='不明';
   syncOcrCorrections();renderOcrReview();
  });
- el.querySelectorAll('button[data-confirmdate]').forEach(btn=>btn.onclick=()=>{
-  const cell=ocrRows[btn.dataset.confirmdate][btn.dataset.confirmid];cell.confirmed=!cell.confirmed;
-  syncOcrCorrections();renderOcrReview();
- });
+
 }
 async function startOcr(){
  if(ocrBusy)return;
@@ -1163,7 +1159,7 @@ async function startOcr(){
    Object.assign(ocrRows,result);
   }
   ocrReadyRows=deep(ocrRows);ocrDrafts.set(weekStart,{rows:deep(ocrRows),ready:deep(ocrReadyRows)});
-  ocrSay('字形照合が完了しました。不明な記号と黄色の確認対象を原本と照合してください。夜勤・明けは必ず確認が必要です。');
+  ocrSay('字形照合が完了しました。黄色のマスは確認ボタンなしで次へ進めます。不明な記号は修正してください。原本との照合を推奨します。');
   renderOcrReview();
  }catch(err){ocrRows=null;ocrReadyRows=null;ocrWeekStart=null;ocrHasPendingCorrections=false;renderOcrReview();ocrSay('OCRを実行できませんでした：'+err.message);console.error(err)}
  finally{btn.disabled=false;ocrBusy=false}
