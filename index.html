@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>病棟週間業務分担表｜固定レイアウト検証版 Ver.1.8</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>病棟週間業務分担表｜運用準備版 Ver.1.9</title><style>
 :root{font-family:'Yu Gothic','Meiryo',system-ui,sans-serif;color:#223247;background:#f3f6fa}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1200px;margin:0 auto;padding:25px 18px}header{background:#193b56;color:white;padding:24px;border-radius:16px;margin-bottom:16px}header h1{font-size:23px;margin:0 0 8px}header p{margin:0;color:#cbdde9;font-size:13px}.panel{background:white;border:1px solid #dbe3ec;border-radius:14px;padding:18px;margin-bottom:15px;box-shadow:0 2px 12px #1a3c5009}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}button,select,input{font:inherit}button{border:1px solid #bdd0df;border-radius:8px;padding:9px 12px;background:white;color:#1f4d68;cursor:pointer}button:hover{background:#e9f3f9}button.primary{background:#235e87;color:white;border-color:#235e87}button.primary:hover{background:#1b4c70}button:disabled{opacity:.4;cursor:not-allowed}.notice{font-size:12px;color:#596879;line-height:1.65}.tags{display:flex;gap:8px;flex-wrap:wrap}.tag{font-size:12px;border:1px solid #b8c9d6;border-radius:7px;padding:5px 8px}.chip{border-radius:9px;padding:8px 11px;border:1px solid #cbd9e4;background:#f5f8fc;color:#334a5e}.chip.sel{background:#237a8d;color:#fff;border-color:#237a8d}.chip.shared{background:#e8a43a;color:#30230d;border-color:#e8a43a}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px}.card{border:1px solid #dce6ed;border-radius:12px;padding:13px;background:#fff}.card h3{margin:0 0 8px;font-size:15px}.sub{color:#637387;font-size:12px}.day{display:flex;gap:5px;flex-wrap:wrap}.day button.active{background:#244d70;color:white}.assign{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:8px 0;border-bottom:1px solid #edf1f5;font-size:13px}.assign select{max-width:115px;padding:6px;border-radius:7px;border:1px solid #bcccd8}.rooms{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.divider{height:1px;background:#dfe8f0;margin:15px 0}.splitrow{display:grid;grid-template-columns:90px 1fr 1fr;gap:9px;align-items:center;margin:9px 0}.splitrow select{width:100%;min-width:0;padding:8px;border:1px solid #cbd8e2;border-radius:7px}.stafflist{display:flex;flex-wrap:wrap;gap:9px;margin-top:9px}.staffitem{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #dce6ed;border-radius:9px;background:#f8fbff;font-size:13px}.staffitem select{padding:6px;border:1px solid #cbd8e2;border-radius:7px}.teamblock{border:1px solid #dde8f0;border-radius:12px;padding:12px;margin:12px 0;background:#fbfdff}.teamblock h4{margin:0;font-size:14px;display:flex;align-items:center;justify-content:space-between}.teamblock .stafflist{display:flex;flex-direction:column;gap:7px;margin-top:10px}.staffitem{justify-content:space-between;flex-wrap:wrap}.staffitem .staffname{flex:1;min-width:125px}.staffitem .orderbuttons{display:flex;gap:5px}.staffitem .orderbuttons button{padding:5px 9px;min-width:32px}.staffitem select{max-width:145px}.teamblock.free{background:#fafafa;border-color:#dee2e7}.teamblock.free h4{color:#616b77}.staffitem:focus-within{outline:2px solid #b4d9eb}.teamcount{color:#5e7181;font-weight:normal;font-size:12px}.managerrow{border:1px solid #cbdde8;border-radius:12px;background:#f5f9fc;padding:14px;margin:15px 0}.managerrow h3{font-size:15px;margin:0 0 10px}.managerrow label{font-size:13px}.managerrow select{padding:7px;border-radius:7px;border:1px solid #cbd8e2;max-width:100%}.managerrow .toolbar{margin:8px 0}.owner{font-weight:700;color:#245874;white-space:nowrap;background:#eaf4f9;border-radius:7px;padding:5px 9px}.groupunit{padding:10px 0 15px;border-bottom:1px solid #e6edf3}.groupunit:last-child{border-bottom:0}.groupunit .assign{border-bottom:0;padding:0}.smallselect{padding:6px 8px;border:1px solid #cbd8e2;border-radius:7px}.warning{border-left:4px solid #c48225;background:#fff8ea;padding:12px;margin:12px 0;font-size:13px}h2{font-size:17px;margin:0 0 10px}.small{font-size:12px}a{color:#165a87}.pill{display:inline-block;font-size:11px;border-radius:40px;background:#e4f1f7;color:#215372;padding:4px 9px}@media(max-width:500px){.wrap{padding:10px}.splitrow{grid-template-columns:1fr}.toolbar{align-items:stretch}}
 
 /* Ver.1.0 additions — STEP1 matches STEP2-5 typography */
@@ -126,7 +126,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 #ocrReview .manual-saved{font-size:12px;color:#246a54;font-weight:600;margin-top:6px}
 
 
-/* Ver.1.8 — 現場スクリーンショット読み取り試験・安全確認 */
+/* Ver.1.9 — 現場スクリーンショット読み取り試験・安全確認 */
 .pilotnote{margin:12px 0;padding:12px 14px;border:1px solid #e7ce87;border-left:5px solid #a97918;border-radius:10px;background:#fffaf0;font-size:13px;line-height:1.6}
 .pilotnote strong{color:#805613}
 .calzone{margin:10px 0;padding:12px;border:1px solid #cfdae7;border-radius:11px;background:#f8fbfe}
@@ -155,9 +155,25 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .ocrcontrols .start-group{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .ocrcontrols #startOcr{min-height:48px}
 @media(max-width:650px){.mapgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.calzone{padding:8px}#ocrReview .review-explain{font-size:10px}}
-</style></head><body><div class="wrap"><header><h1>病棟週間業務分担表 作成アプリ</h1><p>7階病棟・固定レイアウト検証用 Ver.1.8 ｜ 選択週7日間・勤務記号の字形照合・運用前検証版</p></header>
+
+/* Ver.1.9: quiet OCR review, compact readiness check, readable iPad targets */
+#ocrReview .need-check,#ocrReview .uncertain{background:transparent}
+#ocrReview .conflict,#ocrReview .missing{background:#ffe3e0}
+#ocrReview .ocr-diagnostics{margin:10px 0;padding:10px;border:1px solid #d9e4ed;border-radius:9px;background:#fafcff;font-size:12px}
+#ocrReview .ocr-diagnostics summary{cursor:pointer;font-weight:600}
+#ocrReview .ocr-diagnostics ul{padding-left:20px;line-height:1.65}
+.operations-check{border:1px solid #cfdce9;border-radius:11px;background:#f8fbfe;padding:14px;margin:12px 0 16px}
+.operations-check h3{margin:0 0 10px;font-size:15px}
+.operations-check .status-pills .pill{font-size:12px;padding:6px 10px}
+.operation-issues{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.operation-issues .issue-link{text-align:left;padding:7px 10px;font-size:12px;min-height:38px;background:#fff;border:1px solid #cddbe8}
+.operation-issues .issue-link:hover{background:#e8f4fb}
+.pilotnote{border-color:#c9dbe9;border-left-color:#6b94ad;background:#f7fafd}
+.pilotnote strong{color:#2c526d}
+@media(max-width:650px){#ocrReview td{min-width:65px}.operations-check{padding:10px}.operation-issues .issue-link{width:100%}}
+</style></head><body><div class="wrap"><header><h1>病棟週間業務分担表 作成アプリ</h1><p>7階病棟・固定レイアウトOCR Ver.1.9 ｜ 7日間読み取り・運用準備版</p></header>
 <section class="panel" id="step1"><h2>STEP 1　勤務表の読み込み・作成週の選択</h2>
-<div class="pilotnote"><strong>Ver.1.8：勤務記号の字形照合で選択週だけを読み取る検証版</strong><div>文字の読み違いが残る可能性があります。「夜・明」や黄色のマスは原本との照合を推奨しますが、個別の確認ボタンを押す必要はありません。実際の業務に使う前に、勤務表原本とExcel出力を照合してください。</div><div>勤務表画像はJavaScriptによって端末内で解析する設計です（画像をサーバーへ送る処理はありません）。文字認識は画像内の字形と登録済みの見本を端末内で照合します。追加のOCRライブラリへの通信は不要です。院内で実名の勤務表を扱う前に情報管理担当者へご確認ください。</div></div>
+<div class="pilotnote"><strong>Ver.1.9：選択週7日間の読み取り・分担表作成（運用準備版）</strong><div>勤務記号は原本のスクリーンショットと照合してください。通常の「夜・明」などは黄色く表示しません。「不明」や画像不足がある場合は修正が必要です。運用前に、STEP 5のチェック結果とExcel出力も確認してください。</div><div>勤務表画像はJavaScriptによって端末内で解析する設計です（画像をサーバーへ送る処理はありません）。文字認識は画像内の字形と登録済みの見本を端末内で照合します。追加のOCRライブラリへの通信は不要です。院内で実名の勤務表を扱う前に情報管理担当者へご確認ください。</div></div>
 <div class="imagearea"><strong>① 勤務表画像を選択</strong><p class="notice">PNG・JPG・WebPの画像を1枚または複数枚選択できます。月をまたぐ週は、必要な月の勤務表画像を追加してください。</p>
 <div class="toolbar"><button type="button" id="pickImages">＋ 勤務表画像を選択・追加</button><input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden><span id="imageCount" class="notice">画像：0枚</span></div>
 <div class="imagelist" id="imageList"></div>
@@ -169,19 +185,19 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 
 <p class="notice" style="margin:10px 0 0">週はいつでも選び直せます。作成済みの週の編集内容は、この画面を開いている間、一時保持されます。病室グループは前の作成済み日から引き継ぎます。</p><p class="notice">試作版は仮の職員17名（A8名・B9名）と看護師長M01を使用します。主任は仮にA01です。実名・患者情報は含まれていません。</p>
 <div class="toolbar"><label for="chiefMaster" class="small">主任の仮ID：</label><select id="chiefMaster" class="smallselect" aria-label="主任に設定する職員"></select><span class="notice">※試作用。実運用では職員マスターから判定します。</span></div>
-<div class="finalcreate"><h3>⑤ 分担表を作成</h3><p class="notice">勤務記号を一覧で確認・必要に応じて修正したら、このボタンで分担表を作成します。黄色のマスを個別に確認する操作は不要です。画像を選んでいない場合に限り、試験用の仮勤務データで作成します。</p><button type="button" class="primary" id="generate">選択した週で作成</button></div></section>
+<div class="finalcreate"><h3>⑤ 分担表を作成</h3><p class="notice">勤務記号を一覧で確認・必要に応じて修正したら、このボタンで分担表を作成します。確認ボタンを押す操作はありません。画像を選んでいない場合に限り、試験用の仮勤務データで作成します。</p><button type="button" class="primary" id="generate">選択した週で作成</button></div></section>
 <section class="panel"><h2>STEP 2　日付を選択して担当を確認・修正</h2><div class="step-period" id="step2Week"></div><div class="day" id="days"></div><div id="status" class="notice" style="margin-top:10px"></div></section>
-<section class="panel"><h2>STEP 3　病室グループと職員の割り振り</h2><div class="step-period" id="step3Week"></div>
-<div class="managerrow" style="margin-top:0"><h3>当日の管理者・責任者</h3><div class="toolbar"><label for="managerShift">看護師長 M01（仮勤務データ）：</label><select id="managerShift" aria-label="看護師長の当日の出勤状況"><option value="yes">出勤</option><option value="no">不在</option></select></div><div id="leaderArea"></div><p class="notice" style="margin-bottom:0">看護師長が出勤なら管理者、不在なら出勤中の主任が責任者。両者とも不在なら当日の日勤者から選びます。看護師長は病室担当に含めません。</p></div>
+<section class="panel" id="step3"><h2>STEP 3　病室グループと職員の割り振り</h2><div class="step-period" id="step3Week"></div>
+<div class="managerrow" style="margin-top:0"><h3>当日の管理者・責任者</h3><div class="toolbar"><label for="managerShift">看護師長 M01：</label><select id="managerShift" aria-label="看護師長の当日の出勤状況"><option value="yes">出勤</option><option value="no">不在</option></select></div><div id="leaderArea"></div><p class="notice" style="margin-bottom:0">看護師長が出勤なら管理者、不在なら出勤中の主任が責任者。両者とも不在なら当日の日勤者から選びます。</p></div>
 <div id="teamMoves"></div><div class="divider"></div><div id="assignments" class="grid"></div><div class="warning" id="warning" style="display:none"></div>
 <div class="divider"></div><div class="toolbar"><label id="inheritControl" class="inherit-check"><input type="checkbox" id="inherit" checked><span id="inheritText">✓ 前日の病室グループを引き継ぎました</span></label></div><p id="inheritDetail" class="notice" style="margin-top:7px"></p><p class="notice">引き継ぎを解除した日だけ病室ボタンを編集できます。病室ボタンは選択すると色が変わります。青緑＝1人担当、橙＝2人担当。前日の病室グループを引き継ぐと、その日の人数に合わせて必要な分割・統合を行います。担当職員は上のチーム別の並び順（1番目→グループ1、2番目→グループ2…）と連動します。↑↓で並び替えが可能です。</p></section>
 <section class="panel"><h2>STEP 4　2人担当の病室だけ分担範囲を選択</h2><div class="step-period" id="step4Week"></div><div id="splits"></div></section>
 <section class="panel" id="step5"><h2>STEP 5　保存・Excel出力</h2><div class="step-period" id="step5Week"></div>
-<div class="projectactions"><div class="projectaction"><h3>編集内容を保存</h3><p class="notice">チーム配置・職員順・責任者・病室グループと、作成済みの各週の内容を編集再開用のJSONファイルに保存します。</p><button id="saveProject" class="primary">保存する</button></div>
+<div id="operationalCheck" class="operations-check" aria-live="polite"></div><div class="projectactions"><div class="projectaction"><h3>編集内容を保存</h3><p class="notice">チーム配置・職員順・責任者・病室グループと、作成済みの各週の内容を編集再開用のJSONファイルに保存します。</p><button id="saveProject" class="primary">保存する</button></div>
 <div class="projectaction"><h3>Excel形式で出力</h3><p class="notice">選択中の1週間の分担表を、院内様式のExcel（.xlsx）ファイルで出力します。</p><button id="exportXlsx" class="primary">Excel出力する</button></div></div>
 <div class="toolbar"><button id="restoreProject">保存データを読み込む（続きから編集）</button><input type="file" id="restoreInput" accept=".json,application/json" hidden><span id="saveStatus" class="notice">未保存の変更がある場合は「保存する」で編集用ファイルを保存してください。</span></div>
 <div class="safebox">ファイルは使用中の端末のダウンロード先などに保存されます。編集を再開するときは、保存したJSONファイルを「保存データを読み込む」から開いてください。勤務表画像そのものは保存ファイルに含まれません。</div>
-<p class="notice">※Excel出力は共有された院内の週間分担表様式を使用します。現在は仮勤務データを使用しており、予定欄・夜勤助手欄など未入力の項目があります。A・Bチームは各5枠まで出力できます。</p></section>
+<p class="notice">※Excel出力は院内の週間分担表様式を使用します。予定欄・夜勤助手欄など、入力機能がない項目は空欄です。A・Bチーム各5枠を超える場合は、出力前チェックでお知らせします。</p></section>
 <section class="panel"><h2>勤務履歴を考慮した配置ルール</h2><p class="notice">自動生成時は、同じ病室グループを特定の職員が繰り返し担当しないよう過去の日の担当履歴を参考に職員の並び順を決めます。ステップ3でチームを変更したり↑↓で順番を変更すると、その日の担当グループに即座に反映されます。フリー配置の職員に病室は割り当てません。出勤人数に合わせて病室グループを分割・統合します。公平性を保証する最適化ではなく、試作版の簡易ローテーションです。</p><p class="notice">OCRは、登録済みの固定レイアウトで7日間の各セルを切り出し、勤務記号の字形を照合します。画面倍率・ウィンドウ位置・表示形式が異なる画像は誤認識する可能性があるため、位置合わせの検証で条件が合わない場合は読み取りを停止します。行順対応と原本照合は必要です。これは運用前の検証版であり、読み取り精度の保証はありません。</p></section></div>
 <script>
 'use strict';
@@ -422,7 +438,8 @@ function render(){
   document.getElementById('days').innerHTML=days.map((day,i)=>`<button class="${i===current?'active':''}" data-day="${i}">${shortDate(week[i].date)}（${day}）</button>`).join('');
   const w=week[current];
   const leader=dailyLeader(w);
-  document.getElementById('status').textContent=`${w.day}曜日：Aチーム ${w.active.A.length}名 ／ Bチーム ${w.active.B.length}名 ／ フリー ${w.active.free.length}名　｜　${leader.role}：${leader.id||'未選択'}　｜　夜勤欄（仮）：${w.night.join('・')}`;
+  const sourceLabel=w.source==='ocr-confirmed'?'OCR読み取り':w.source==='demo'?'仮勤務データ':'未作成・仮データ';
+  document.getElementById('status').textContent=`${w.day}曜日：Aチーム ${w.active.A.length}名 ／ Bチーム ${w.active.B.length}名 ／ フリー ${w.active.free.length}名　｜　${leader.role}：${leader.id||'未選択'}　｜　夜勤欄：${w.night.join('・')||'なし'}　｜　勤務表：${sourceLabel}`;
   const inheritCheckbox=document.getElementById('inherit');
   inheritCheckbox.checked=w.inherited!==false;
   document.getElementById('inheritControl').classList.toggle('manual',!inheritCheckbox.checked);
@@ -460,7 +477,43 @@ function render(){
     }
   }
   const warn=document.getElementById('warning');warn.style.display=errs.length?'block':'none';warn.textContent=errs.length?'確認が必要：'+errs.join(' ／ '):'';
+  renderOperationalCheck();
 }
+// Ver.1.9: 7日分の配置を出力前に点検（自動修正・強制上書きはしない）。
+function operationalIssues(){
+ const issues=[];
+ for(let index=0;index<week.length;index++){
+  const w=week[index];if(!w)continue;
+  const push=text=>issues.push({index,date:shortDate(w.date),text});
+  if(!dailyLeader(w).id)push('管理者・責任者が未選択');
+  if(!Array.isArray(w.night)||w.night.length===0)push('夜勤欄に職員がいません');
+  for(const t of ['A','B']){
+   if(!w.active[t]?.length)push(`${t}チームの配置が0名`);
+   if(w.groups[t]?.length>5)push(`${t}チームの病室グループが5枠を超えています（Excel様式の上限）`);
+   for(const room of roomSets[t]){
+    const count=(w.groups[t]||[]).filter(group=>group.includes(room)).length;
+    if(count===0)push(`${room}号室の担当グループが未設定`);
+    if(count>2)push(`${room}号室が3グループ以上で重複`);
+   }
+   (w.groups[t]||[]).forEach((group,i)=>{
+    if(!group.length)push(`${t}チームのグループ${i+1}に病室がありません`);
+    if(!w.owners?.[t+':'+i])push(`${t}チームのグループ${i+1}に担当者がいません`);
+   });
+  }
+ }
+ return issues;
+}
+function renderOperationalCheck(){
+ const el=document.getElementById('operationalCheck');if(!el)return;
+ const issues=operationalIssues();
+ const ocrDays=week.filter(w=>w.source==='ocr-confirmed').length;
+ const source=ocrDays===7?'勤務表：OCR結果を使用':ocrDays>0?`勤務表：OCR ${ocrDays}日／未読込 ${7-ocrDays}日`:'勤務表：仮データ（検証用）';
+ const status=issues.length===0?'配置上の未設定・重複：0件':`配置上の確認事項：${issues.length}件`;
+ el.innerHTML=`<h3>出力前の7日間チェック</h3><div class="status-pills"><span class="pill">${source}</span><span class="pill">${status}</span></div>
+ ${issues.length?`<p class="notice">以下の項目を確認してください。該当日を押すとSTEP 3の編集画面に移動できます。</p><div class="operation-issues">${issues.slice(0,18).map(x=>`<button type="button" data-jumpday="${x.index}" class="issue-link">${x.date}　${escapeHtml(x.text)}</button>`).join('')}${issues.length>18?`<span class="notice">ほか ${issues.length-18}件。各曜日のSTEP 3も確認してください。</span>`:''}</div>`:`<p class="notice">自動チェックでは未設定や重複が見つかりませんでした。元の勤務表、病室分担、Excel出力内容を最終確認してください。</p>`}
+ <p class="notice">自動チェックは職員配置の妥当性や患者状態を判定するものではありません。必要な手動調整は主任が確認してください。</p>`;
+}
+
 function renderSplit(){
   const w=week[current],shared=[];
   for(const t of ['A','B'])for(const r of roomSets[t]){
@@ -512,6 +565,7 @@ function reorderStaff(team,index,dir){
 document.addEventListener('click',ev=>{
   const el=ev.target.closest('button');if(!el)return;
   if(el.dataset.day!==undefined){current=+el.dataset.day;render();return}
+  if(el.dataset.jumpday!==undefined){current=+el.dataset.jumpday;render();document.getElementById('step3').scrollIntoView({behavior:'smooth',block:'start'});return}
   if(el.dataset.reorder){const [team,index,dir]=el.dataset.reorder.split('|');reorderStaff(team,Number(index),Number(dir));return}
   if(el.dataset.room){
     const [key,room]=el.dataset.room.split('|'),w=week[current],t=key[0],ix=+key.split(':')[1],g=w.groups[t][ix];
@@ -571,7 +625,7 @@ document.getElementById('generate').onclick=()=>{
  init();
  if(scanned)applyConfirmedOcrToCurrentWeek(ocrRows);
  else week.forEach(w=>{w.source='demo'});
- dirty=true;
+ markDirty();
  weekDrafts.set(weekStart,{week:deep(week),current,dirty});
  renderWeeks();
  document.getElementById('saveStatus').textContent=scanned?'OCR結果を使って、選択した週の分担表を作成しました。':'選択した週の仮勤務データで分担表を作成しました。';
@@ -637,7 +691,7 @@ function downloadBlob(blob,name){
 document.getElementById('saveProject').onclick=()=>{
  const data={app:'病棟週間業務分担表',schema:3,weekStart,roles:{...roles},current,week:deep(week),weeks:Object.fromEntries(allDrafts().map(([start,draft])=>[start,deep(draft.week)])),ocrRowMap:[...ocrRowMap],imageNames:uploadedImages.map(x=>x.file.name),savedAt:new Date().toISOString()};
  downloadBlob(new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'}),`病棟分担表_保存データ_${weekStart}.json`);
- dirty=false;document.getElementById('saveStatus').textContent='編集用JSONをダウンロードしました。ファイルを保管してください。';
+ dirty=false;for(const draft of weekDrafts.values())draft.dirty=false;document.getElementById('saveStatus').textContent='編集用JSONをダウンロードしました。ファイルを保管してください。';
 };
 document.getElementById('restoreProject').onclick=()=>document.getElementById('restoreInput').click();
 document.getElementById('restoreInput').addEventListener('change',async e=>{
@@ -700,7 +754,7 @@ function workbookSheets(){
   for(let i=0;i<n;i++)overview.push([C(`${t}チーム`,t==='A'?5:6),C(`グループ ${i+1}`,t==='A'?5:6),...week.map(w=>w.groups[t][i]?C(`${w.owners[t+':'+i]||'未設定'}\n${w.groups[t][i].join('・')||'病室未設定'}`,t==='A'?5:6):C('—'))]);
  }
  overview.push([C('フリー',7),C(''),...week.map(w=>C(w.active.free.map(s=>s.id).join('・')||'—',7))]);
- overview.push([C('夜勤（仮）',4),C(''),...week.map(w=>C(w.night.join('・'),4))]);
+ overview.push([C('夜勤',4),C(''),...week.map(w=>C(w.night.join('・'),4))]);
  const detail=[[C('病室分担詳細',1)], [C(weekLabel(weekStart),2)], [],['日付','曜日','チーム','グループ','担当職員','担当病室','2人担当の分担','管理者／責任者'].map(x=>C(x,3))];
  for(const w of week){const leader=dailyLeader(w);for(const t of ['A','B'])for(let i=0;i<w.groups[t].length;i++){
   const rooms=w.groups[t][i];const sides=rooms.map(r=>{const s=effectiveSplit(w,t,r);return s?`${r}:${s.mode==='side'?'左側／右側':'廊下側／窓側'}（${s.mode==='side'?'左側':'廊下側'}：${s.first||'未設定'}）`:''}).filter(Boolean).join(' / ');
@@ -831,7 +885,12 @@ function xlsxBlob(){
  return makeZip([...partMap]);
 }
 document.getElementById('exportXlsx').onclick=()=>{
- if(week.some(w=>w.source!=='ocr-confirmed')&&!confirm('この週にはOCRで確認済みではない仮データが含まれています。検証用としてExcel出力しますか？'))return;
+ const issues=operationalIssues();
+ const demoDays=week.filter(w=>w.source!=='ocr-confirmed').length;
+ const notices=[];
+ if(demoDays)notices.push(`OCRの結果が反映されていない日が${demoDays}日あります（仮勤務データまたは復元データ）。`);
+ if(issues.length)notices.push(`7日間の配置チェックに確認事項が${issues.length}件あります。STEP 5の一覧を確認してください。`);
+ if(notices.length&&!confirm(notices.join('\n')+'\nそれでもExcelを出力しますか？'))return;
  const overflow=week.flatMap(w=>['A','B'].filter(t=>w.groups[t].length>5).map(t=>`${shortDate(w.date)} ${t}チーム`));
  if(overflow.length){alert(`院内様式は各チーム5枠までです。次の曜日に6グループ以上あるため、担当情報が欠けないようExcel出力を中止しました。\n${overflow.join('、')}`);return}
  const missing=week.filter(w=>!dailyLeader(w).id);
@@ -1115,33 +1174,36 @@ function syncOcrCorrections(){
 function renderOcrReview(){
  const el=document.getElementById('ocrReview');if(!ocrRows){el.innerHTML='';return}
  const dates=Array.from({length:7},(_,i)=>addDays(weekStart,i));
- let unknown=0,reviewCount=0,missing=0,nightCount=0;
+ let unknown=0,missing=0,nightCount=0,recognized=0;
+ const sequenceNotes=[];
  const rows=ocrRosterOrder.map(id=>{
   const cells=dates.map(date=>{
    const cell=ocrRows[date]?.[id];if(!cell){missing++;return '<td class="missing">画像なし</td>'}
    if(cell.code==='不明'||!cell.code)unknown++;
-   const seq=ocrSequenceWarnings(date,id,cell);
-   const need=cell.review||!!seq;
-   if(need)reviewCount++;
+   else recognized++;
    if(cell.code==='夜'||cell.code==='明')nightCount++;
-   const cls=cell.code==='不明'?'conflict':need?'need-check':'';
+   const seq=ocrSequenceWarnings(date,id,cell);
+   if(seq)sequenceNotes.push(`${shortDate(date)} ${id}：${seq}`);
+   const cls=(cell.code==='不明'||!cell.code)?'conflict':'';
    const opts=ocrCodes.map(code=>`<option value="${escapeHtml(code)}" ${code===cell.code?'selected':''}>${escapeHtml(code||'未設定')}</option>`).join('');
-   return `<td class="${cls}"><select data-ocrdate="${date}" data-ocrid="${id}" title="${escapeHtml(cell.raw||'未認識')}">${opts}</select>${seq?`<small class="review-explain">${escapeHtml(seq)}</small>`:''}</td>`;
+   return `<td class="${cls}"><select data-ocrdate="${date}" data-ocrid="${id}" title="${escapeHtml(cell.raw||'未認識')}">${opts}</select></td>`;
   }).join('');return `<tr><th scope="row">${id}</th>${cells}</tr>`;
  }).join('');
  const dataOK=ocrCheckForWeek(ocrRows);
+ const details=sequenceNotes.length?`<details class="ocr-diagnostics"><summary>参考：夜勤・明けの前後関係を確認（${sequenceNotes.length}件）</summary><p class="notice">前後の勤務記号に差がある箇所です。勤務変更などの可能性もあるため、判定結果は自動修正しません。確認操作は必須ではありません。</p><ul>${sequenceNotes.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul></details>`:'';
  el.innerHTML=`<h3 style="font-size:15px;margin:14px 0 9px">④ OCR結果を確認・修正</h3>
- <div class="status-pills"><span class="pill">夜・明 ${nightCount}件</span><span class="pill">不明 ${unknown}件</span><span class="pill">注意表示 ${reviewCount}件</span><span class="pill">画像なし ${missing}件</span></div>
- <div class="audit"><strong>確認ルール：</strong>赤＝不明（修正が必要）／黄＝夜・明・字形の判定が不確かな勤務（原本との照合を推奨）。黄色のマスに確認ボタンはなく、作成を妨げません。<br>背景色と文字の不一致、前日の夜勤・翌日の明けの不整合も確認対象にします。自動で勤務記号は書き換えません。</div>
+ <div class="status-pills"><span class="pill">読み取り ${recognized}/126マス</span><span class="pill">夜・明 ${nightCount}件</span><span class="pill">不明 ${unknown}件</span><span class="pill">画像なし ${missing}件</span></div>
+ <div class="audit">黄色の注意表示はありません。OCR結果を元画像と照合し、異なる箇所だけ修正してください。<strong>赤いマス（不明）や画像なしのマスは、作成前に解消が必要</strong>です。</div>
  <div class="table-scroll"><table><thead><tr><th>職員</th>${dates.map((d,i)=>`<th>${shortDate(d)}<br>${days[i]}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
- <div class="corrections"><strong>修正内容は自動保存（この画面内）</strong><div class="manual-saved">勤務記号を変更した内容は「選択した週で作成」のときに使用します。黄色のマスは確認ボタンなしで作成できます。「不明」は修正が必要です。</div></div>`;
+ ${details}
+ <div class="corrections"><strong>修正結果はこの画面内で保持します</strong><div class="manual-saved">勤務記号を変更した場合、「選択した週で作成」でSTEP 2以降に反映します。ブラウザを閉じる前にはSTEP 5から編集内容を保存してください。</div></div>`;
  el.querySelectorAll('select[data-ocrdate]').forEach(sel=>sel.onchange=()=>{
   const cell=ocrRows[sel.dataset.ocrdate][sel.dataset.ocrid];cell.code=sel.value;
-  cell.review=cell.code==='夜'||cell.code==='明'||cell.code==='不明'||cell.review;cell.confirmed=cell.code!=='不明';
+  cell.review=cell.code==='不明';cell.confirmed=cell.code!=='不明';
   syncOcrCorrections();renderOcrReview();
  });
-
 }
+
 async function startOcr(){
  if(ocrBusy)return;
  const needed=Array.from({length:7},(_,i)=>{let date=addDays(weekStart,i);return {date,day:parseIso(date).getDate(),month:date.slice(0,7)}});
@@ -1159,12 +1221,14 @@ async function startOcr(){
    Object.assign(ocrRows,result);
   }
   ocrReadyRows=deep(ocrRows);ocrDrafts.set(weekStart,{rows:deep(ocrRows),ready:deep(ocrReadyRows)});
-  ocrSay('字形照合が完了しました。黄色のマスは確認ボタンなしで次へ進めます。不明な記号は修正してください。原本との照合を推奨します。');
+  ocrSay('勤務記号の字形照合が完了しました。元の勤務表と照合し、必要な箇所だけ修正してください。「不明」「画像なし」は修正が必要です。');
   renderOcrReview();
  }catch(err){ocrRows=null;ocrReadyRows=null;ocrWeekStart=null;ocrHasPendingCorrections=false;renderOcrReview();ocrSay('OCRを実行できませんでした：'+err.message);console.error(err)}
  finally{btn.disabled=false;ocrBusy=false}
 }
 document.getElementById('startOcr').onclick=startOcr;
+// iPadのSafariでは終了警告を省略する場合があります。保存ボタンも併用してください。
+window.addEventListener('beforeunload',ev=>{if(dirty||[...weekDrafts.values()].some(d=>d.dirty)){ev.preventDefault();ev.returnValue='';}});
 document.getElementById('imageList').addEventListener('change',e=>{if(e.target.matches('[data-imgmonth]')){const i=Number(e.target.dataset.imgmonth);if(uploadedImages[i]){uploadedImages[i].month=e.target.value;uploadedImages[i].autoMonth=false;renderImages();clearOcrForChangedImages()}}});
 
 renderChiefMaster();
