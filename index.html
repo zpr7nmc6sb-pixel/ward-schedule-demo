@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>病棟週間業務分担表｜氏名照合 Ver.2.2</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>病棟週間業務分担表｜氏名照合 Ver.2.3</title><style>
 :root{font-family:'Yu Gothic','Meiryo',system-ui,sans-serif;color:#223247;background:#f3f6fa}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1200px;margin:0 auto;padding:25px 18px}header{background:#193b56;color:white;padding:24px;border-radius:16px;margin-bottom:16px}header h1{font-size:23px;margin:0 0 8px}header p{margin:0;color:#cbdde9;font-size:13px}.panel{background:white;border:1px solid #dbe3ec;border-radius:14px;padding:18px;margin-bottom:15px;box-shadow:0 2px 12px #1a3c5009}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}button,select,input{font:inherit}button{border:1px solid #bdd0df;border-radius:8px;padding:9px 12px;background:white;color:#1f4d68;cursor:pointer}button:hover{background:#e9f3f9}button.primary{background:#235e87;color:white;border-color:#235e87}button.primary:hover{background:#1b4c70}button:disabled{opacity:.4;cursor:not-allowed}.notice{font-size:12px;color:#596879;line-height:1.65}.tags{display:flex;gap:8px;flex-wrap:wrap}.tag{font-size:12px;border:1px solid #b8c9d6;border-radius:7px;padding:5px 8px}.chip{border-radius:9px;padding:8px 11px;border:1px solid #cbd9e4;background:#f5f8fc;color:#334a5e}.chip.sel{background:#237a8d;color:#fff;border-color:#237a8d}.chip.shared{background:#e8a43a;color:#30230d;border-color:#e8a43a}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px}.card{border:1px solid #dce6ed;border-radius:12px;padding:13px;background:#fff}.card h3{margin:0 0 8px;font-size:15px}.sub{color:#637387;font-size:12px}.day{display:flex;gap:5px;flex-wrap:wrap}.day button.active{background:#244d70;color:white}.assign{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:8px 0;border-bottom:1px solid #edf1f5;font-size:13px}.assign select{max-width:115px;padding:6px;border-radius:7px;border:1px solid #bcccd8}.rooms{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.divider{height:1px;background:#dfe8f0;margin:15px 0}.splitrow{display:grid;grid-template-columns:90px 1fr 1fr;gap:9px;align-items:center;margin:9px 0}.splitrow select{width:100%;min-width:0;padding:8px;border:1px solid #cbd8e2;border-radius:7px}.stafflist{display:flex;flex-wrap:wrap;gap:9px;margin-top:9px}.staffitem{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #dce6ed;border-radius:9px;background:#f8fbff;font-size:13px}.staffitem select{padding:6px;border:1px solid #cbd8e2;border-radius:7px}.teamblock{border:1px solid #dde8f0;border-radius:12px;padding:12px;margin:12px 0;background:#fbfdff}.teamblock h4{margin:0;font-size:14px;display:flex;align-items:center;justify-content:space-between}.teamblock .stafflist{display:flex;flex-direction:column;gap:7px;margin-top:10px}.staffitem{justify-content:space-between;flex-wrap:wrap}.staffitem .staffname{flex:1;min-width:125px}.staffitem .orderbuttons{display:flex;gap:5px}.staffitem .orderbuttons button{padding:5px 9px;min-width:32px}.staffitem select{max-width:145px}.teamblock.free{background:#fafafa;border-color:#dee2e7}.teamblock.free h4{color:#616b77}.staffitem:focus-within{outline:2px solid #b4d9eb}.teamcount{color:#5e7181;font-weight:normal;font-size:12px}.managerrow{border:1px solid #cbdde8;border-radius:12px;background:#f5f9fc;padding:14px;margin:15px 0}.managerrow h3{font-size:15px;margin:0 0 10px}.managerrow label{font-size:13px}.managerrow select{padding:7px;border-radius:7px;border:1px solid #cbd8e2;max-width:100%}.managerrow .toolbar{margin:8px 0}.owner{font-weight:700;color:#245874;white-space:nowrap;background:#eaf4f9;border-radius:7px;padding:5px 9px}.groupunit{padding:10px 0 15px;border-bottom:1px solid #e6edf3}.groupunit:last-child{border-bottom:0}.groupunit .assign{border-bottom:0;padding:0}.smallselect{padding:6px 8px;border:1px solid #cbd8e2;border-radius:7px}.warning{border-left:4px solid #c48225;background:#fff8ea;padding:12px;margin:12px 0;font-size:13px}h2{font-size:17px;margin:0 0 10px}.small{font-size:12px}a{color:#165a87}.pill{display:inline-block;font-size:11px;border-radius:40px;background:#e4f1f7;color:#215372;padding:4px 9px}@media(max-width:500px){.wrap{padding:10px}.splitrow{grid-template-columns:1fr}.toolbar{align-items:stretch}}
 
 /* Ver.1.0 additions — STEP1 matches STEP2-5 typography */
@@ -200,7 +200,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .op-day-group li{margin:2px 0}
 @media(max-width:550px){.op-alert-head{padding:11px}.op-day-button{flex-wrap:wrap}.op-day-issues{max-height:420px}}
 
-/* Ver.2.2：ローカル職員マスタ・助手分担 */
+/* Ver.2.3：ローカル職員マスタ・助手分担 */
 .master-panel details>summary{cursor:pointer;font-weight:700;font-size:16px;padding:6px 0}
 .master-panel .master-notice{background:#fff8e9;border:1px solid #ecd6a2;border-radius:10px;padding:12px;margin:10px 0;font-size:12px;line-height:1.7}
 .master-table-wrap{max-height:480px;overflow:auto;border:1px solid #d9e3eb;border-radius:10px;margin-top:10px}
@@ -238,15 +238,26 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .name-required{color:#a3461b;font-weight:700}
 .name-image-chip{display:inline-block;border-radius:9px;padding:3px 8px;background:#def3eb;color:#246a52;font-size:12px}
 @media(max-width:700px){.master-table{min-width:670px}}
-</style></head><body><div class="wrap"><header><h1>病棟週間業務分担表 作成アプリ</h1><p>7階病棟・固定レイアウトOCR Ver.2.2 ｜ 実名照合・職員属性・助手分担</p></header>
+
+/* Ver.2.3：可変人数の職員マスタ */
+.master-table{min-width:735px}
+.master-table td:first-child{min-width:104px;white-space:nowrap}
+.master-table td:last-child,.master-table th:last-child{text-align:center}
+.master-row-operation{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.master-row-operation button{padding:5px 8px;border-radius:7px;background:#fff3f0;border:1px solid #e2b1a9;color:#973c34;font-size:12px}
+.master-saveinfo{padding:10px 13px;margin-top:12px;border-radius:9px;background:#eef8f4;border:1px solid #c3e1d6;color:#255c4b;font-size:13px;font-weight:600}
+@media(max-width:700px){.master-table{min-width:735px}}
+</style></head><body><div class="wrap"><header><h1>病棟週間業務分担表 作成アプリ</h1><p>7階病棟・固定レイアウトOCR Ver.2.3 ｜ 実名照合・職員属性・助手分担</p></header>
 <section class="panel master-panel" id="staffMasterPanel"><details id="staffMasterDetails"><summary>⚙ 職員マスタ・属性設定（初回登録／変更時）</summary>
 <div class="master-notice"><strong>職員情報の取り扱い：</strong>氏名・熟練度はGitHubのHTMLに含めず、このPCのブラウザ内にのみ保存します。ただし、ブラウザのデータ消去で失われ、共有PCの利用者には閲覧される可能性があります。院内の情報管理ルールに従い、実名入力前に確認してください。<br>OCRは勤務記号の字形照合に加え、最初に登録した氏名欄の画像見本と照合します。初回は画像の行と氏名を確認して見本登録が必要です。</div>
-<div class="toolbar"><span class="notice">あらかじめ姓・名を登録します。分担表には原則として姓だけを表示します。内部の自動管理番号を入力する必要はありません。旧版の「中堅・ベテラン」は新区分を推定せず未設定にするため、再選択してください。</span></div>
-<div class="master-table-wrap"><table class="master-table"><thead><tr><th>登録欄</th><th>姓</th><th>名</th><th>所属</th><th>役職</th><th>熟練度</th><th>対象</th></tr></thead><tbody id="staffMasterRows"></tbody></table></div>
-<div class="master-actions"><button class="primary" type="button" id="saveStaffMaster">職員マスタを保存</button><button type="button" id="exportStaffMaster">職員マスタをバックアップ</button><button type="button" id="importStaffMasterBtn">バックアップを復元</button><input type="file" accept=".json,application/json" id="importStaffMasterFile" hidden><span id="staffMasterStatus" class="notice" role="status"></span></div>
+<div class="toolbar"><span class="notice">あらかじめ姓・名を登録します。分担表には原則として姓だけを表示します。内部の自動管理番号を入力する必要はありません。</span></div>
+<div class="master-actions"><button type="button" class="primary" id="addStaffRow">＋ 職員を追加</button><span class="notice">勤務表の氏名欄は18行固定のため、登録できる職員は最大18名です。</span></div>
+<div class="master-table-wrap"><table class="master-table"><thead><tr><th>職員・操作</th><th>姓</th><th>名</th><th>所属</th><th>役職</th><th>熟練度</th><th>対象</th></tr></thead><tbody id="staffMasterRows"></tbody></table></div>
+<div class="master-saveinfo" id="staffMasterSavedInfo" role="status"></div>
+<div class="master-actions"><button class="primary" type="button" id="saveStaffMaster">職員マスタを保存</button><button type="button" id="exportStaffMaster">バックアップを出力</button><button type="button" id="importStaffMasterBtn">バックアップから復元</button><input type="file" accept=".json,application/json" id="importStaffMasterFile" hidden><span id="staffMasterStatus" class="notice" role="status"></span></div>
+<p class="notice" style="margin:7px 0 0">バックアップには職員氏名・属性と氏名照合用の見本が含まれます。院内で許可された保存場所に保管してください。</p>
 </details></section>
 <section class="panel" id="step1"><h2>STEP 1　勤務表の読み込み・作成週の選択</h2>
-<div class="pilotnote"><strong>Ver.2.2：氏名を登録して勤務表の氏名欄を照合（試験運用版）</strong><div>勤務記号は原本のスクリーンショットと照合してください。通常の「夜・明」などは黄色く表示しません。「不明」や画像不足がある場合は修正が必要です。運用前に、STEP 5のチェック結果とExcel出力も確認してください。</div><div>勤務表画像はJavaScriptによって端末内で解析する設計です（画像をサーバーへ送る処理はありません）。文字認識は画像内の字形と登録済みの見本を端末内で照合します。追加のOCRライブラリへの通信は不要です。院内で実名の勤務表を扱う前に情報管理担当者へご確認ください。</div></div>
 <div class="imagearea"><strong>① 勤務表画像を選択</strong><p class="notice">PNG・JPG・WebPの画像を1枚または複数枚選択できます。月をまたぐ週は、必要な月の勤務表画像を追加してください。</p>
 <div class="toolbar"><button type="button" id="pickImages">＋ 勤務表画像を選択・追加</button><input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden><span id="imageCount" class="notice">画像：0枚</span></div>
 <div class="imagelist" id="imageList"></div>
@@ -307,53 +318,90 @@ let staff=[
 const roomSets={A,B};
 const roles={manager:'M01',chief:'A01'}; // 主任A01は仮設定。実際の主任を意味しない。
 
-// Ver.2.1: staff master is strictly local to this browser and is NOT embedded in GitHub files.
-const NURSE_STORAGE='wardRoster:v2.2:nurse'; // Ver.2.1のデータは初回だけ引き継ぐ
-const ROWMAP_STORAGE='wardRoster:v2.2:rowmap';
+// Ver.2.3: staff master is strictly local to this browser and is NOT embedded in GitHub files.
+const NURSE_STORAGE='wardRoster:v2.3:nurse'; // Ver.2.1のデータは初回だけ引き継ぐ
+const ROWMAP_STORAGE='wardRoster:v2.3:rowmap';
 const SUPPORT_STORAGE='wardRoster:v2.2:support';
 const NURSE_NAME_STORAGE='wardRoster:v2.2:names:nurse';
 const masterIds=['M01',...Array.from({length:8},(_,i)=>`A${String(i+1).padStart(2,'0')}`),...Array.from({length:9},(_,i)=>`B${String(i+1).padStart(2,'0')}`)];
-function defaultNurseMaster(){return masterIds.map(id=>({id,surname:'',given:'',team:id[0]==='B'?'B':'A',role:id==='M01'?'師長':id==='A01'?'主任':'一般',skill:'未設定',enabled:true}))}
+// HTML上に氏名は持たず、IDは内部でのみ利用。固定18行OCRのため登録上限も18名。
+function blankNurse(id){return {id,surname:'',given:'',team:'なし',role:'一般',skill:'未設定',enabled:true}}
+function defaultNurseMaster(){return [blankNurse(masterIds[0])];}
 function safeLocalGet(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(_){return null}}
 function safeLocalSet(k,data){try{localStorage.setItem(k,JSON.stringify(data));return true}catch(err){alert('ブラウザ内に保存できませんでした：'+err.message);return false}}
 function validatedMaster(rows){
- const byId=new Map(Array.isArray(rows)?rows.filter(v=>v&&masterIds.includes(v.id)).map(v=>[v.id,v]):[]);
- return defaultNurseMaster().map(def=>{
-  const r=byId.get(def.id)||{};
-  return {...def,surname:String(r.surname||'').trim().slice(0,24),given:String(r.given||'').trim().slice(0,24),team:['A','B'].includes(r.team)?r.team:def.team,role:def.id==='M01'?'師長':r.role==='主任'?'主任':'一般',skill:['未設定','新人','自立','リーダー'].includes(r.skill)?r.skill:'未設定',enabled:r.enabled!==false};
- });
+ const seen=new Set(),out=[];
+ for(const r of Array.isArray(rows)?rows:[]){
+  if(!r||!masterIds.includes(r.id)||seen.has(r.id))continue;
+  seen.add(r.id);
+  const oldRole=r.role==='師長'?'看護師長':r.role;
+  out.push({id:r.id,surname:String(r.surname||'').trim().slice(0,24),given:String(r.given||'').trim().slice(0,24),
+   team:['なし','A','B'].includes(r.team)?r.team:r.id==='M01'?'なし':r.id.startsWith('B')?'B':'A',
+   role:['看護師長','主任','部署リーダー','一般'].includes(oldRole)?oldRole:'一般',
+   skill:['未設定','新人','自立','リーダー'].includes(r.skill)?r.skill:'未設定',enabled:r.enabled!==false});
+ }
+ return out.length?out:defaultNurseMaster();
 }
-let nurseMaster=validatedMaster(safeLocalGet(NURSE_STORAGE)||safeLocalGet('wardRoster:v2.1:nurse'));
+const savedNurseV23=safeLocalGet(NURSE_STORAGE);
+const oldNurseRows=safeLocalGet('wardRoster:v2.2:nurse')||safeLocalGet('wardRoster:v2.1:nurse');
+// 旧版の固定18行の空登録枠だけを初回移行時に取り除く。実名登録済みの職員は保持する。
+let nurseMaster=validatedMaster(savedNurseV23||(Array.isArray(oldNurseRows)?oldNurseRows.filter(x=>x&& (x.surname||x.given)):null));
+let staffMasterDirty=false;
+const MASTER_SAVED_AT='wardRoster:v2.3:masterSavedAt';
 function nurseFullName(id){const s=nurseMaster.find(x=>x.id===id);return s?[s.surname,s.given].filter(Boolean).join(' '):''}
 function staffLabel(id){
  if(!id)return '';
  const s=nurseMaster.find(x=>x.id===id);
- if(!s)return '未登録';
- if(!s.surname)return s.role==='師長'?'看護師長（未登録）':'未登録';
+ if(!s||!s.surname)return '未登録';
  const same=nurseMaster.filter(p=>p.enabled&&p.surname===s.surname);
  return same.length>1&&s.given?s.surname+s.given.slice(0,1):s.surname;
 }
 function applyNurseMaster(){
- staff=nurseMaster.filter(s=>s.id!=='M01'&&s.enabled&&s.surname).map(s=>({id:s.id,team:s.team}));
- roles.manager='M01';
- const activeChief=nurseMaster.find(s=>s.id!=='M01'&&s.enabled&&s.role==='主任');
- roles.chief=activeChief?.id||staff[0]?.id||'';
+ staff=nurseMaster.filter(s=>s.enabled&&s.surname&&s.role!=='看護師長').map(s=>({id:s.id,team:s.team}));
+ roles.manager=nurseMaster.find(s=>s.enabled&&s.surname&&s.role==='看護師長')?.id||'';
+ const chiefIds=nurseMaster.filter(s=>s.enabled&&s.surname&&s.role==='主任').map(s=>s.id);
+ roles.chief=chiefIds.includes(roles.chief)?roles.chief:chiefIds[0]||'';
+}
+function readNurseMasterDraft(){
+ return [...document.querySelectorAll('#staffMasterRows tr[data-masterid]')].map(tr=>{
+  const def=nurseMaster.find(x=>x.id===tr.dataset.masterid)||blankNurse(tr.dataset.masterid);
+  return {...def,surname:tr.querySelector('[data-surname]')?.value.trim()||'',given:tr.querySelector('[data-given]')?.value.trim()||'',
+   team:tr.querySelector('[data-team]')?.value||'なし',role:tr.querySelector('[data-role]')?.value||'一般',
+   skill:tr.querySelector('[data-skill]')?.value||'未設定',enabled:!!tr.querySelector('[data-enabled]')?.checked};
+ });
+}
+function renderStaffMasterStatus(note=''){
+ const saved=safeLocalGet(MASTER_SAVED_AT),d=saved?new Date(saved):null;
+ const pretty=d&&!isNaN(d)?`${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`:(savedNurseV23||oldNurseRows?'旧版から引継ぎ（日時不明）':'未保存');
+ const count=nurseMaster.filter(s=>s.surname).length;
+ document.getElementById('staffMasterSavedInfo').textContent=`登録職員：${count}名 ／ 最終保存：${pretty}${staffMasterDirty?' ／ 未保存の変更あり':''}`;
+ document.getElementById('staffMasterStatus').textContent=note||'氏名・属性は、このPCのブラウザに保存されます。';
 }
 function renderStaffMaster(){
- document.getElementById('staffMasterRows').innerHTML=nurseMaster.map((x,i)=>`<tr data-masterid="${x.id}"><td>${x.id==='M01'?'看護師長':String(i)}</td><td><input class="namebox" data-surname type="text" autocomplete="off" placeholder="姓" value="${escapeHtml(x.surname)}"></td><td><input class="namebox" data-given type="text" autocomplete="off" placeholder="名" value="${escapeHtml(x.given||'')}"></td><td>${x.id==='M01'?'<span>—</span>':`<select data-team><option value="A" ${x.team==='A'?'selected':''}>Aチーム</option><option value="B" ${x.team==='B'?'selected':''}>Bチーム</option></select>`}</td><td>${x.id==='M01'?'<span>看護師長</span>':`<select data-role><option value="一般" ${x.role==='一般'?'selected':''}>一般</option><option value="主任" ${x.role==='主任'?'selected':''}>主任</option></select>`}</td><td><select data-skill><option value="未設定" ${x.skill==='未設定'?'selected':''}>選択してください</option>${['新人','自立','リーダー'].map(y=>`<option ${x.skill===y?'selected':''}>${y}</option>`).join('')}</select></td><td><input data-enabled type="checkbox" ${x.enabled?'checked':''} ${x.id==='M01'?'disabled':''}></td></tr>`).join('');
- document.getElementById('staffMasterStatus').textContent=`${nurseMaster.filter(s=>s.surname).length}名登録済み。名前はこのブラウザに保存されます。`;
- renderNurseNameStatus();
+ document.getElementById('staffMasterRows').innerHTML=nurseMaster.map((x,i)=>`<tr data-masterid="${x.id}"><td><div class="master-row-operation"><span>${i+1}番</span><button type="button" data-delete-staff="${x.id}" aria-label="${i+1}番の職員を削除">削除</button></div></td><td><input class="namebox" data-surname type="text" autocomplete="off" placeholder="姓" value="${escapeHtml(x.surname)}"></td><td><input class="namebox" data-given type="text" autocomplete="off" placeholder="名" value="${escapeHtml(x.given||'')}"></td><td><select data-team>${[['なし','なし'],['A','Aチーム'],['B','Bチーム']].map(([v,label])=>`<option value="${v}" ${x.team===v?'selected':''}>${label}</option>`).join('')}</select></td><td><select data-role>${['看護師長','主任','部署リーダー','一般'].map(v=>`<option ${x.role===v?'selected':''}>${v}</option>`).join('')}</select></td><td><select data-skill><option value="未設定" ${x.skill==='未設定'?'selected':''}>選択してください</option>${['新人','自立','リーダー'].map(y=>`<option ${x.skill===y?'selected':''}>${y}</option>`).join('')}</select></td><td><input data-enabled type="checkbox" aria-label="${i+1}番を読み取り対象にする" ${x.enabled?'checked':''}></td></tr>`).join('')||'<tr><td colspan="7" class="notice">職員が未登録です。「職員を追加」を押してください。</td></tr>';
+ document.getElementById('addStaffRow').disabled=nurseMaster.length>=18;
+ renderStaffMasterStatus();renderNurseNameStatus();
 }
 function saveNurseMaster(){
- const rows=[...document.querySelectorAll('#staffMasterRows tr')].map(tr=>{const def=nurseMaster.find(x=>x.id===tr.dataset.masterid);return {...def,surname:tr.querySelector('[data-surname]')?.value.trim()||'',given:tr.querySelector('[data-given]')?.value.trim()||'',team:tr.querySelector('[data-team]')?.value||def.team,role:tr.querySelector('[data-role]')?.value||def.role,skill:tr.querySelector('[data-skill]')?.value||'未設定',enabled:tr.querySelector('[data-enabled]')?.checked??true}});
- const active=rows.filter(x=>x.enabled);
- if(active.some(x=>!x.surname)){alert('対象にチェックが入っている職員には、姓を登録してください。使わない登録欄は対象のチェックを外してください。');return}
- if(new Set(active.map(x=>x.surname+x.given)).size!==active.length){alert('同じ氏名が重複しています。職員の姓名を区別できるよう登録してください。');return}
- if(rows.filter(x=>x.id!=='M01'&&x.enabled&&x.role==='主任').length>1&&!confirm('主任が複数名登録されています。自動の責任者判定では、登録順で最初の主任を使います。続けますか？'))return;
- if(week.length===7&&!confirm('職員情報を保存します。現在作成中の分担表の配置は自動で作り直しません。必要に応じてSTEP 1から再作成してください。よろしいですか？'))return;
- const checked=validatedMaster(rows);if(!safeLocalSet(NURSE_STORAGE,checked))return;
- nurseMaster=checked;applyNurseMaster();renderStaffMaster();renderRowMap();renderChiefMaster();if(week.length===7)render();clearOcrForChangedImages();
- document.getElementById('staffMasterStatus').textContent='保存しました。次回も同じブラウザで読み込まれます。氏名を変更した場合は見本登録し直してください。';
+ const rows=readNurseMasterDraft(),active=rows.filter(x=>x.enabled);
+ if(active.some(x=>!x.surname)){alert('「対象」にチェックが入っている職員には、姓を登録してください。');return}
+ if(new Set(active.map(x=>x.surname+'\\u0000'+x.given)).size!==active.length){alert('同じ氏名が重複しています。職員の姓名を区別できるよう登録してください。');return}
+ const managers=active.filter(x=>x.role==='看護師長');
+ if(managers.length>1){alert('看護師長は、対象職員の中で1名まで設定してください。');return}
+ if(active.filter(x=>x.role==='主任').length>1&&!confirm('主任が複数名登録されています。責任者の自動判定では、登録順で最初の主任を使います。続けますか？'))return;
+ if(week.length===7&&!confirm('職員情報を保存します。現在作成中の分担表は自動で作り直しません。必要に応じてSTEP 1から再作成してください。よろしいですか？'))return;
+ const checked=validatedMaster(rows);
+ if(!safeLocalSet(NURSE_STORAGE,checked))return;
+ const ids=new Set(checked.map(x=>x.id));
+ nurseMaster=checked;
+ // 削除された職員の氏名見本を持ち越さない。
+ if(typeof nurseNameTemplates!=='undefined'){
+  nurseNameTemplates=Object.fromEntries(Object.entries(nurseNameTemplates).filter(([id])=>ids.has(id)));
+  safeLocalSet(NURSE_NAME_STORAGE,nurseNameTemplates);
+ }
+ safeLocalSet(MASTER_SAVED_AT,new Date().toISOString());staffMasterDirty=false;
+ applyNurseMaster();renderStaffMaster();renderRowMap();renderChiefMaster();if(week.length===7)render();clearOcrForChangedImages();
+ renderStaffMasterStatus('保存したで。次回も同じブラウザで読み込めます。');
 }
 function renderNurseInitial(){applyNurseMaster();renderStaffMaster()}
 
@@ -491,7 +539,7 @@ function prepareEmptyWeekFromOcr(){
 }
 function dayStaff(w){return [...w.active.A,...w.active.B,...w.active.free]}
 function dailyLeader(w){
-  if(w.managerOn)return {role:'管理者',id:roles.manager,reason:'看護師長が出勤'};
+  if(w.managerOn&&roles.manager)return {role:'管理者',id:roles.manager,reason:'看護師長が出勤'};
   if(dayStaff(w).some(s=>s.id===roles.chief))return {role:'責任者',id:roles.chief,reason:'主任が出勤'};
   const eligible=dayStaff(w).some(s=>s.id===w.leaderChoice);
   return {role:'責任者',id:eligible?w.leaderChoice:'',reason:'看護師長・主任が不在'};
@@ -561,17 +609,17 @@ function renderTeamMoves(){
 }
 function renderLeader(){
   const w=week[current],person=dailyLeader(w);
-  const m=document.getElementById('managerShift');m.value=w.managerOn?'yes':'no';
+  const m=document.getElementById('managerShift');m.disabled=!roles.manager;m.value=w.managerOn&&!!roles.manager?'yes':'no';
   const area=document.getElementById('leaderArea');
-  if(w.managerOn||dayStaff(w).some(s=>s.id===roles.chief)){
+  if(w.managerOn&&!!roles.manager||dayStaff(w).some(s=>s.id===roles.chief)&&!!roles.chief){
     area.innerHTML=`<div class="toolbar"><strong>${person.role}：${escapeHtml(staffLabel(person.id))}</strong><span class="notice">${escapeHtml(person.reason)}のため自動設定</span></div>`;
   }else{
     area.innerHTML=`<div class="toolbar"><label for="dailyLeader"><strong>当日の日勤責任者を選択：</strong></label><select id="dailyLeader" aria-label="日勤責任者"><option value="">選択してください</option>${dayStaff(w).map(s=>`<option value="${escapeHtml(s.id)}" ${w.leaderChoice===s.id?'selected':''}>${escapeHtml(staffLabel(s.id))}</option>`).join('')}</select></div><div class="notice">看護師長・主任ともに不在です。病室担当・フリーの職員から選択できます。</div>`;
   }
 }
 function renderChiefMaster(){
-  document.querySelector('label[for=managerShift]').textContent='看護師長 '+staffLabel(roles.manager)+'：';
-  document.getElementById('chiefMaster').innerHTML=staff.map(s=>`<option value="${escapeHtml(s.id)}" ${s.id===roles.chief?'selected':''}>${escapeHtml(staffLabel(s.id))}</option>`).join('');
+  document.querySelector('label[for=managerShift]').textContent='看護師長 '+(roles.manager?staffLabel(roles.manager):'（未登録）')+'：';
+  document.getElementById('chiefMaster').innerHTML='<option value="">'+(roles.chief?'主任を選択':'主任未登録')+'</option>'+staff.filter(s=>nurseMaster.some(x=>x.id===s.id&&x.role==='主任')).map(s=>`<option value="${escapeHtml(s.id)}" ${s.id===roles.chief?'selected':''}>${escapeHtml(staffLabel(s.id))}</option>`).join('');
 }
 
 function updateCreatedVisibility(){
@@ -759,7 +807,7 @@ document.addEventListener('change',ev=>{
   const el=ev.target;
   if(el.dataset.movestaff){moveStaff(el.dataset.movestaff,el.value);return}
   if(el.id==='chiefMaster'){roles.chief=el.value;markDirty();render();return}
-  if(el.id==='managerShift'){week[current].managerOn=el.value==='yes';markDirty();render();return}
+  if(el.id==='managerShift'){week[current].managerOn=!!roles.manager&&el.value==='yes';markDirty();render();return}
   if(el.id==='dailyLeader'){week[current].leaderChoice=el.value;markDirty();render();return}
   if(el.dataset.splitmode){const k=el.dataset.splitmode;week[current].splits[k]={...(week[current].splits[k]||{}),mode:el.value};week[current].splitCustomized=true;refreshInheritance();markDirty();renderSplit();return}
   if(el.dataset.first){const k=el.dataset.first;week[current].splits[k]={...(week[current].splits[k]||{}),first:el.value};week[current].splitCustomized=true;refreshInheritance();markDirty();renderSplit()}
@@ -769,10 +817,10 @@ function applyConfirmedOcrToCurrentWeek(data){
   const cells=data[w.date];w.active={A:[],B:[],free:[]};w.night=[];
   for(const member of staff){
    const code=cells[member.id]?.code;
-   if(code==='日1')w.active[member.team].push(deep(member));
+   if(code==='日1')w.active[member.team==='A'||member.team==='B'?member.team:'free'].push(deep(member));
    if(code==='夜')w.night.push(member.id);
   }
-  w.managerOn=cells[roles.manager]?.code==='日1';w.leaderChoice='';w.source='ocr-confirmed';
+  w.managerOn=!!roles.manager&&cells[roles.manager]?.code==='日1';w.leaderChoice='';w.source='ocr-confirmed';
  }
  refreshInheritance();for(let d=0;d<7;d++)rotateByHistory(d);refreshInheritance();render();
 }
@@ -902,7 +950,7 @@ document.getElementById('restoreInput').addEventListener('change',async e=>{
   for(const [start,weekData] of checked)weekDrafts.set(start,{week:weekData,current:0,dirty:false});
   weekStart=data.weekStart;week=weekDrafts.get(weekStart).week;generatedFromChangedImage=false;supportByWeek=data.supportWeeks&&typeof data.supportWeeks==='object'?data.supportWeeks:{};supportOpened=new Set(Object.keys(supportByWeek).filter(k=>supportByWeek[k]?.rows));
   current=Math.min(6,Math.max(0,Number(data.current)||0));
-  roles.chief=ids.has(data.roles?.chief)?data.roles.chief:(staff[0]?.id||'');
+  roles.chief=ids.has(data.roles?.chief)&&nurseMaster.some(x=>x.id===data.roles.chief&&x.role==='主任')?data.roles.chief:(nurseMaster.find(x=>x.role==='主任'&&x.enabled&&x.surname)?.id||'');
   uploadedImages.forEach(item=>{if(item.url)URL.revokeObjectURL(item.url)});
   uploadedImages=[];ocrRows=null;ocrReadyRows=null;ocrWeekStart=null;ocrHasPendingCorrections=false;ocrDrafts.clear();
   ocrRowMap=Array.isArray(data.ocrRowMap)&&data.ocrRowMap.length===18?[...data.ocrRowMap]:[...ocrRosterOrder];
@@ -1079,7 +1127,7 @@ document.getElementById('exportXlsx').onclick=()=>{
 // ===== OCR試験版：画像はブラウザ内で読み取り、サーバーへ送信しない =====
 const ocrRosterOrder=['M01','A01','A02','B01','A03','A04','B02','B03','B04','B05','A05','B06','A06','B07','A07','B08','A08','B09'];
 let ocrRowMap=[...ocrRosterOrder];
-const loadedRowMap=safeLocalGet(ROWMAP_STORAGE)||safeLocalGet('wardRoster:v2.1:rowmap');
+const loadedRowMap=safeLocalGet(ROWMAP_STORAGE)||safeLocalGet('wardRoster:v2.2:rowmap')||safeLocalGet('wardRoster:v2.1:rowmap');
 if(Array.isArray(loadedRowMap)&&loadedRowMap.length===18&&new Set(loadedRowMap).size===18&&ocrRosterOrder.every(x=>loadedRowMap.includes(x)))ocrRowMap=[...loadedRowMap];
 function persistRowMap(){safeLocalSet(ROWMAP_STORAGE,ocrRowMap)}
 const DEMO_SHA256=new Set(['7ab03f373168d089ecb6ffaa1a9ab36bf141048c0832fb012819f7e182e4940d','eb24107327983c888f869e989d193cd6c01f5dc3c09ddc1044c9ff1b790ef41b']);
@@ -1091,7 +1139,7 @@ async function sha256File(file){
 function checkRowMap(){return ocrRowMap.length===18&&new Set(ocrRowMap).size===18&&ocrRosterOrder.every(x=>ocrRowMap.includes(x))}
 function renderRowMap(){
  const el=document.getElementById('ocrRowMap');
- el.innerHTML=ocrRowMap.map((id,i)=>`<label>画像の${i+1}行目<select data-maprow="${i}">${ocrRosterOrder.map(x=>`<option value="${x}" ${x===id?'selected':''}>${escapeHtml(staffLabel(x))}</option>`).join('')}</select></label>`).join('');
+ el.innerHTML=ocrRowMap.map((id,i)=>`<label>画像の${i+1}行目<select data-maprow="${i}">${ocrRosterOrder.map(x=>`<option value="${x}" ${x===id?'selected':''}>${escapeHtml(nurseMaster.find(s=>s.id===x)?.surname?staffLabel(x):'空き登録枠 '+(ocrRosterOrder.indexOf(x)+1))}</option>`).join('')}</select></label>`).join('');
  document.getElementById('rowMapStatus').textContent=checkRowMap()?'各行の登録職員の対応に重複はありません。':'同じ職員が複数行に設定されています。読み取り前に修正してください。';
 }
 document.getElementById('ocrRowMap').addEventListener('change',e=>{if(e.target.matches('[data-maprow]')){ocrRowMap[+e.target.dataset.maprow]=e.target.value;renderRowMap();if(checkRowMap())persistRowMap();clearOcrForChangedImages()}});
@@ -1691,8 +1739,26 @@ document.getElementById('verifySupportNames').onclick=async()=>{
 
 renderNurseInitial();
 document.getElementById('saveStaffMaster').addEventListener('click',saveNurseMaster);
+document.getElementById('staffMasterRows').addEventListener('input',()=>{staffMasterDirty=true;renderStaffMasterStatus()});
+document.getElementById('staffMasterRows').addEventListener('change',()=>{staffMasterDirty=true;renderStaffMasterStatus()});
+document.getElementById('addStaffRow').addEventListener('click',()=>{
+ const rows=readNurseMasterDraft();
+ const next=masterIds.find(id=>!rows.some(s=>s.id===id));
+ if(!next){alert('この勤務表は18行のため、職員登録は最大18名です。削除した後に追加してください。');return}
+ nurseMaster=[...rows,blankNurse(next)];staffMasterDirty=true;renderStaffMaster();
+ document.querySelector('#staffMasterRows tr:last-child [data-surname]')?.focus();
+});
+document.getElementById('staffMasterRows').addEventListener('click',e=>{
+ const btn=e.target.closest('[data-delete-staff]');if(!btn)return;
+ const rows=readNurseMasterDraft(),target=rows.find(x=>x.id===btn.dataset.deleteStaff);
+ if(!target)return;
+ const name=[target.surname,target.given].filter(Boolean).join(' ')||'未入力の登録欄';
+ if(!confirm(`「${name}」を職員マスタから削除しますか？\n「職員マスタを保存」を押すまでは、このPCの保存データは変更されません。`))return;
+ nurseMaster=rows.filter(x=>x.id!==target.id);staffMasterDirty=true;renderStaffMaster();
+});
 document.getElementById('exportStaffMaster').addEventListener('click',()=>{
- const data={app:'病棟分担表_職員マスタ',schema:2,master:nurseMaster,rowMap:ocrRowMap,nurseNameTemplates,supportMaster,supportRowMap,supportNameTemplates,savedAt:new Date().toISOString()};
+ if(staffMasterDirty){alert('未保存の変更があります。先に「職員マスタを保存」を押してください。');return}
+ const data={app:'病棟分担表_職員マスタ',schema:3,master:nurseMaster,rowMap:ocrRowMap,nurseNameTemplates,supportMaster,supportRowMap,supportNameTemplates,savedAt:new Date().toISOString()};
  downloadBlob(new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'}),`看護師_職員マスタ_バックアップ.json`);
  alert('職員氏名・属性を含むファイルです。院内の承認済みの場所に保管してください。');
 });
@@ -1701,15 +1767,16 @@ document.getElementById('importStaffMasterFile').addEventListener('change',async
  const file=ev.target.files?.[0];ev.target.value='';if(!file)return;
  try{
   const data=JSON.parse(await file.text());
-  if(data.app!=='病棟分担表_職員マスタ'||![1,2].includes(data.schema)||!Array.isArray(data.master))throw Error('職員マスタ形式ではありません');
+  if(staffMasterDirty&&!confirm('職員マスタに未保存の変更があります。バックアップで置き換えますか？'))return;
+  if(data.app!=='病棟分担表_職員マスタ'||![1,2,3].includes(data.schema)||!Array.isArray(data.master))throw Error('職員マスタ形式ではありません');
   if(!confirm('このPCの職員マスタをバックアップから置き換えますか？'))return;
-  nurseMaster=validatedMaster(data.master);if(!safeLocalSet(NURSE_STORAGE,nurseMaster))return;
+  nurseMaster=validatedMaster(data.schema<3?data.master.filter(x=>x?.surname||x?.given):data.master);if(!safeLocalSet(NURSE_STORAGE,nurseMaster))return;
    nurseNameTemplates=data.schema>=2&&data.nurseNameTemplates&&typeof data.nurseNameTemplates==='object'?data.nurseNameTemplates:{};
    supportNameTemplates=data.schema>=2&&data.supportNameTemplates&&typeof data.supportNameTemplates==='object'?data.supportNameTemplates:{};
    safeLocalSet(NURSE_NAME_STORAGE,nurseNameTemplates);safeLocalSet(SUPPORT_NAME_STORAGE,supportNameTemplates);
   if(Array.isArray(data.rowMap)&&data.rowMap.length===18&&new Set(data.rowMap).size===18&&ocrRosterOrder.every(x=>data.rowMap.includes(x))){ocrRowMap=data.rowMap;persistRowMap();}
   if(Array.isArray(data.supportMaster)){supportMaster=validatedSupportRoster(data.supportMaster);supportRowMap=Array.isArray(data.supportRowMap)&&data.supportRowMap.length===18?data.supportRowMap:[...supportIds];safeLocalSet(SUPPORT_STORAGE,{master:supportMaster,rowMap:supportRowMap});}
-  applyNurseMaster();renderStaffMaster();renderRowMap();renderChiefMaster();render();clearOcrForChangedImages();
+  safeLocalSet(MASTER_SAVED_AT,new Date().toISOString());staffMasterDirty=false;applyNurseMaster();renderStaffMaster();renderRowMap();renderChiefMaster();render();clearOcrForChangedImages();
   alert('職員マスタを復元しました。勤務表の行順と氏名見本を確認してください。');
  }catch(err){alert('読み込みに失敗しました：'+err.message)}
 });
